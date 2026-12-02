@@ -42,6 +42,19 @@ test('importar de novo não duplica nem sobrescreve', pular, async () => {
   assert.equal((await t.como('gabu').get('/api/vagas/v76')).json().dados.titulo, 'Mudado depois');
 });
 
+test('config do backup substitui a padrão gravada antes, e a anterior fica no histórico', pular, async () => {
+  const atual = (await t.como('gabu').get('/api/configuracoes')).json().etapasVaga;
+  await t.como('gabu').put('/api/configuracoes/etapasVaga', { dados: [{ id: 'padrao', nome: 'Padrão' }], versao: atual.versao });
+  const sem = await importarBackup(t.banco, BACKUP);
+  assert.deepEqual(sem.configSubstituidas, []);
+  const r = await importarBackup(t.banco, BACKUP, { configDoBackup: true });
+  assert.deepEqual(r.configSubstituidas, ['etapasVaga']);
+  assert.deepEqual((await t.como('gabu').get('/api/configuracoes')).json().etapasVaga.dados, BACKUP.CONFIG.etapasVaga);
+  const h = (await t.banco.query("select antes from historico where colecao='configuracoes' and registro_id='etapasVaga' order by id desc limit 1")).rows[0];
+  assert.deepEqual(h.antes, [{ id: 'padrao', nome: 'Padrão' }]);
+  assert.equal(r.novos.vagas, 0, 'registros que já existem continuam intocados');
+});
+
 test('carregar: tudo num pedido, filtrado pelo perfil, com o cursor', pular, async () => {
   const g = (await t.como('gabu').get('/api/carregar')).json();
   assert.deepEqual(g.colecoes.vagas.map(x => x.id).sort(), ['v76', 'vSig']);
