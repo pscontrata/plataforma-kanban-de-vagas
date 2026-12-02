@@ -9,3 +9,7 @@ PS Vagas backup*.json
 .DS_Store
 Thumbs.db
 __pycache__/
+
+# servidor
+node_modules/
+

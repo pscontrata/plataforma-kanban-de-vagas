@@ -1,0 +1,15 @@
+// Configuração lida do ambiente (.env no computador ou na VPS). Nenhum valor secreto fica no código.
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+export const config = {
+  porta: Number(process.env.PORTA || 3000),
+  host: process.env.HOST || '127.0.0.1',
+  // endereço do banco: postgres://usuario:senha@servidor:5432/banco (vem do .env)
+  bancoUrl: process.env.DATABASE_URL || '',
+  // pasta da tela (o protótipo montado pelo app/build.py)
+  pastaTela: process.env.PASTA_TELA || path.join(raiz, 'app', 'dist'),
+  ambiente: process.env.AMBIENTE || 'local',
+};

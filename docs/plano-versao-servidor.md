@@ -6,8 +6,8 @@ Decidido com a Gabu em 02/12/2026. A plataforma deixa de gravar no navegador e p
 | Ponto | Decisão | Motivo |
 |---|---|---|
 | Tela | A tela atual continua; passa a gravar no servidor. Reorganizada aos poucos depois. | Tudo o que a Gabu já aprovou fica; é o caminho mais rápido para Bela e Mari usarem. |
-| Servidor | Node.js 22 (LTS) com Fastify | Mesma linguagem da tela (JavaScript): um código só para manter. |
-| Banco | PostgreSQL 16 | Gratuito, robusto, aguenta o banco de talentos (Recrutei, plataforma anterior, SAM) e busca por texto. |
+| Servidor | Node.js 26 (LTS) com Fastify | Mesma linguagem da tela (JavaScript): um código só para manter. |
+| Banco | PostgreSQL 17 (suporte até 2029) | Gratuito, robusto, aguenta o banco de talentos (Recrutei, plataforma anterior, SAM) e busca por texto. |
 | Login | Conta Google @pscontrata.com.br, só quem está em Usuários | Ninguém cria senha; sair da PS = tirar da lista. |
 | Na VPS | Ubuntu 24.04 LTS, Docker Compose (banco + servidor + Caddy) | Instala igual em qualquer VPS; Caddy coloca o cadeado (HTTPS) sozinho. |
 | Endereço | Subdomínio da PS, ex.: `vagas.pscontrata.com.br` e `teste.vagas.pscontrata.com.br` | Precisa de um registro no DNS da PS (passo a passo na fase S4). |
@@ -25,7 +25,7 @@ Cada fase termina com algo que a Gabu vê funcionando e aprova antes da próxima
 
 **S0 · Preparação** (este computador)
 - Instalar Node.js e PostgreSQL neste computador (o Windows vai pedir permissão).
-- Organizar o repositório: `web/` (tela), `server/` (servidor), `deploy/` (VPS). O protótipo atual continua funcionando como está.
+- Organizar o repositório: `app/` (tela, como já é), `server/` (servidor), `deploy/` (VPS). O protótipo atual continua funcionando como está.
 - Entrega: servidor de teste rodando aqui, mostrando a tela atual.
 
 **S1 · Banco de dados e servidor**
