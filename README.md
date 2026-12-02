@@ -2,7 +2,7 @@
 
 Sistema de gestão de vagas e candidatos da PS Contrata, substituto da plataforma anterior. Hoje é um **protótipo que grava no navegador** (arquivo único em HTML), com uma **extensão do Chrome** que captura perfis do LinkedIn e um **backend no Google Apps Script** (página pública de inscrição e API).
 
-Versão atual: **v0.23** (02/12/2026). Histórico completo em [`docs/registro-do-prototipo.md`](docs/registro-do-prototipo.md) e resumo em [`CHANGELOG.md`](CHANGELOG.md).
+Versão atual: **v0.24** (02/12/2026). Histórico completo em [`docs/registro-do-prototipo.md`](docs/registro-do-prototipo.md) e resumo em [`CHANGELOG.md`](CHANGELOG.md).
 
 > Repositório **privado**. Tem regras de negócio, nomes do time e endereços internos. Não tornar público.
 
@@ -15,6 +15,7 @@ app/                      Plataforma (protótipo)
   src/v0.21_lote_a.*      módulo da v0.21: Lote A parte 1 (dica do menu, primeiro nome, sem "YAPP", ordem alfabética)
   src/v0.22_cadastro.*    módulo da v0.22: colunas ajustáveis e formulário da vaga compacto
   src/v0.23_formulario.*  módulo da v0.23: trimestre automático, fechamento da vaga, clicar fora fecha a janela
+  src/v0.24_extensao.*    módulo da v0.24: botão "Extensão LinkedIn" no Pipeline com passo a passo
   build.py                monta o arquivo final
   dist/ps_vagas_prototipo.html   arquivo pronto para abrir no Chrome
 backend/apps-script/      Code.gs (API e página de inscrição) + Inscricao.html
