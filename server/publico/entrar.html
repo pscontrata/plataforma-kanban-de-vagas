@@ -48,7 +48,7 @@ async function mostrarEntrada() {
   if (op.googleClientId) {
     const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
     s.onload = () => {
-      google.accounts.id.initialize({ client_id: op.googleClientId, hd: 'pscontrata.com.br', callback: async r => entrou(await api('/api/entrar/google', { credential: r.credential })) });
+      google.accounts.id.initialize({ client_id: op.googleClientId, callback: async r => entrou(await api('/api/entrar/google', { credential: r.credential })) });
       google.accounts.id.renderButton($('#google'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'pt-BR' });
     };
     document.head.appendChild(s);

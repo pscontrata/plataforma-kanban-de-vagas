@@ -57,7 +57,10 @@ export async function rotasLogin(app, { banco }) {
       dados = ticket.getPayload();
     } catch { return resp.code(401).send({ erro: 'Login do Google inválido. Tente de novo.' }); }
     const email = String(dados.email || '').toLowerCase();
-    if (!dados.email_verified || dados.hd !== config.dominioPermitido || !email.endsWith('@' + config.dominioPermitido))
+    // hd: conta de Google Workspace. A PS é domínio secundário do Workspace da Paola, então o hd pode vir
+    // como o domínio da PS ou como o domínio principal da organização (GOOGLE_ORGANIZACAO).
+    const hdAceitos = [config.dominioPermitido, ...config.organizacoesGoogle];
+    if (!dados.email_verified || !hdAceitos.includes(String(dados.hd || '').toLowerCase()) || !email.endsWith('@' + config.dominioPermitido))
       return resp.code(403).send({ erro: `Use sua conta @${config.dominioPermitido}.` });
     const usuario = await usuarioPorEmail(banco, email);
     if (!usuario) return resp.code(403).send({ erro: 'Seu e-mail ainda não está liberado na plataforma. Fale com a Gabu.' });

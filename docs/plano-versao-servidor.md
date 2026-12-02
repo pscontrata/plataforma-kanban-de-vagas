@@ -23,7 +23,9 @@ Decidido com a Gabu em 02/12/2026. A plataforma deixa de gravar no navegador e p
 ## Fases
 Cada fase termina com algo que a Gabu vê funcionando e aprova antes da próxima.
 
-**Andamento:** S0 pronta (02/12). S1 pronta (02/12): 8 tabelas, API com versão e histórico, 10 testes automáticos. S2 pronta (02/12), menos o botão do Google: login com sessão, permissões no servidor, página de entrada, 24 testes. **Pendente da Gabu:** criar o ID do cliente OAuth no Google da PS (passo a passo na conversa de 02/12); obrigatório antes da S4.
+**Andamento:** S0 pronta (02/12). S1 pronta (02/12): 8 tabelas, API com versão e histórico, 10 testes automáticos. S2 pronta (02/12): login com sessão, permissões no servidor, página de entrada e "Entrar com Google" funcionando. S3 quase pronta (02/12): a tela (v0.25) grava no servidor, recebe as mudanças das colegas e junta edições simultâneas; 28 testes. Falta importar o backup da Gabu no banco deste computador.
+
+**Login Google (feito em 02/12):** a PS é domínio secundário do Google Workspace da Paola, então o projeto fica na organização dela. Projeto "PS Contrata Vagas" no Google Cloud, público Interno, cliente Web "PS Contrata Vagas" com as origens `http://localhost:3000` e `https://vagas.pscontrata.com.br`. O servidor aceita o hd do Google como `DOMINIO_PERMITIDO` ou `GOOGLE_ORGANIZACAO`, mas o e-mail precisa ser @pscontrata.com.br e estar em Usuários. Mexer no Google exige a conta admin da Paola. Se o endereço final mudar, é preciso adicionar a nova origem no cliente.
 
 **S0 · Preparação** (este computador)
 - Instalar Node.js e PostgreSQL neste computador (o Windows vai pedir permissão).

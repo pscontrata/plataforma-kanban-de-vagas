@@ -21,7 +21,13 @@ export async function montarApp(opcoes = {}) {
 
   await app.register(fastifyCookie);
   // Cabeçalhos de segurança. A política de conteúdo (CSP) fica desligada enquanto a tela atual usa scripts dentro do HTML.
-  await app.register(fastifyHelmet, { contentSecurityPolicy: false, crossOriginEmbedderPolicy: false });
+  // O botão "Fazer login com o Google" abre uma janela do Google que precisa conversar com esta página:
+  // por isso "same-origin-allow-popups" (e não "same-origin") e o endereço de origem enviado ao Google.
+  await app.register(fastifyHelmet, {
+    contentSecurityPolicy: false, crossOriginEmbedderPolicy: false,
+    crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  });
   await app.register(fastifyRateLimit, { global: false });
 
   // Proteção contra pedidos forjados por outro site: tudo que grava precisa do cabeçalho X-Kanban,

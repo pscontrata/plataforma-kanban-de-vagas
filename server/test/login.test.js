@@ -119,10 +119,10 @@ test('"Ver como": Master vê com os olhos da outra pessoa; quem não é Master n
   assert.equal((await t.como('bela', { headers: { 'x-ver-como': 'gabu' } }).get('/api/vagas')).statusCode, 403);
 });
 
-test('sair encerra a sessão; Google sem ID configurado avisa', pular, async () => {
+test('sair encerra a sessão; Google recusa token falso (ou avisa que falta o ID)', pular, async () => {
   const r = await t.como('mari').post('/api/sair', {});
   assert.equal(r.statusCode, 200);
   assert.equal((await t.como('mari').get('/api/eu')).statusCode, 401);
   const g = await t.app.inject({ method: 'POST', url: '/api/entrar/google', headers: { 'x-kanban': '1' }, payload: { credential: 'x' } });
-  assert.equal(g.statusCode, 503);
+  assert.equal(g.statusCode, process.env.GOOGLE_CLIENT_ID ? 401 : 503);
 });

@@ -15,6 +15,8 @@ export const config = {
   // Login com Google: ID do cliente OAuth (não é segredo) e o domínio aceito
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',
   dominioPermitido: (process.env.DOMINIO_PERMITIDO || 'pscontrata.com.br').toLowerCase(),
+  // domínio principal do Google Workspace em que a PS está (o hd do Google pode vir com ele)
+  organizacoesGoogle: (process.env.GOOGLE_ORGANIZACAO || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean),
   // Entrar só com o e-mail, sem Google: para testar neste computador. Nunca vale fora do ambiente local.
   get loginLocal() { return this.ambiente === 'local' && process.env.LOGIN_LOCAL === '1'; },
 };

@@ -38,6 +38,12 @@ Coleções: `vagas`, `candidatos`, `indicacoes`, `usuarios`.
   - Configurações e integrações só para quem acessa Configurações; recrutadora não cria pessoa nem muda o próprio perfil.
 - "Ver como" (cabeçalho `X-Ver-Como: id`): só Master; a alteração fica registrada como "gabu (como bela)".
 - Primeira pessoa: `npm run usuario -- --email nome@pscontrata.com.br --nome "Nome" --perfil Master --id gabu`.
+- Google: a PS é domínio secundário de um Google Workspace. O `hd` do token é aceito se for `DOMINIO_PERMITIDO` ou um dos domínios em `GOOGLE_ORGANIZACAO`; o e-mail sempre precisa terminar em `@DOMINIO_PERMITIDO`. A página `/entrar` envia `Cross-Origin-Opener-Policy: same-origin-allow-popups`, sem o que a janela do Google fica em branco.
+
+## A tela ligada ao servidor (fase S3)
+- `GET /api/carregar`: tudo de uma vez (vagas, candidatos, indicações, usuários, configurações e, para quem acessa Configurações, auditoria), já filtrado pelo perfil, com o `cursor` do histórico.
+- A tela (módulo `app/src/v0.25_servidor.js`) só entra no modo servidor quando aberta por http(s) e `/api/saude` responde com banco. Grava só o que mudou, com a versão; em conflito, junta campo a campo. Busca `/api/mudancas` a cada 8 s.
+- Importar um backup da tela: `npm run importar -- "arquivo.json" --simular` (mostra o que faria) e depois sem `--simular`. Não sobrescreve o que já existe; pessoas existentes mantêm e-mail, perfil e situação do banco.
 
 ## Estrutura
 ```

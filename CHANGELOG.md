@@ -2,6 +2,16 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.25 · 02/12/2026 · A tela grava no servidor (fase S3)
+- Aberta pelo servidor, a tela carrega tudo de `/api/carregar` (já filtrado pelo perfil de quem entrou) e grava cada alteração no banco, com versão e histórico.
+- Duas pessoas no mesmo registro: campos diferentes se juntam; o mesmo campo fica com quem gravou por último e a versão anterior fica no histórico. Histórico, anotações e testes somam os itens das duas.
+- A cada 8 s busca o que as colegas mudaram; se a pessoa está digitando ou com uma janela aberta, espera para redesenhar.
+- Sem conexão ou com a sessão vencida, o que não foi enviado fica guardado no navegador (`psvagas_pendentes_v1`) e vai depois, mesmo se a página for recarregada.
+- Rodapé mostra "Salvo no servidor às…", quem entrou e "sair". "Ver como" só para Master. Códigos de candidato únicos entre várias pessoas.
+- "Dados e backup" no servidor: baixar cópia continua; restaurar e apagar ficam só pelo servidor. Lista das alterações que não entraram.
+- Aberta como arquivo (file://), nada muda.
+- Servidor: login com Google funcionando (projeto "PS Contrata Vagas" no Workspace da Paola); `GOOGLE_ORGANIZACAO`; cabeçalhos ajustados para a janela do Google.
+
 ## v0.24 · 02/12/2026 · Extensão LinkedIn
 - A14.5: botão "Extensão LinkedIn" na linha do Pipeline de vagas, com o link da pasta da extensão no Drive e o passo a passo para instalar no Chrome.
 

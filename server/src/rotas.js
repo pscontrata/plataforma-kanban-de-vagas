@@ -1,6 +1,6 @@
 // API dos registros. Cada pedido já chega com req.ctx = { usuario, perms, quem } (ver auth.js).
 // Conflito de versão = 409 com o que está no banco, para a tela avisar sem perder nada.
-import { COLECOES, Conflito, idValido, listar, ler, gravar, excluir, lerConfig, gravarConfig, mudancasDesde, historicoDe, registrarAuditoria, listarAuditoria } from './registros.js';
+import { COLECOES, Conflito, idValido, listar, ler, gravar, excluir, lerConfig, gravarConfig, mudancasDesde, historicoDe, cursorAtual, registrarAuditoria, listarAuditoria } from './registros.js';
 import { REGRAS, podeVerVaga, ocultar, preservar } from './permissoes.js';
 
 const ehObjeto = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -44,6 +44,26 @@ export async function rotasRegistros(app, { banco }) {
       return true;
     };
     return { cursor: r.cursor, mudancas: r.mudancas.filter(ok).map(m => (m.colecao in COLECOES ? { ...m, dados: ocultar(m.colecao, m.dados, ctx.perms) } : m)) };
+  });
+
+  // Tudo o que a tela precisa ao abrir, num pedido só, já filtrado pelo perfil.
+  // O cursor é lido antes dos dados: o que mudar enquanto carrega aparece depois em /api/mudancas (no máximo repetido, nunca perdido).
+  app.get('/api/carregar', async req => {
+    const ctx = req.ctx;
+    const cursor = await cursorAtual(banco);
+    const visiveis = await vagasVisiveis(ctx);
+    const out = { cursor, colecoes: {} };
+    for (const colecao of Object.keys(COLECOES)) {
+      if (!REGRAS[colecao].ler(ctx.perms)) { out.colecoes[colecao] = []; continue; }
+      let lista = await listar(banco, colecao);
+      if (colecao === 'vagas') lista = lista.filter(x => visiveis.has(x.id));
+      if (colecao === 'candidatos') lista = lista.filter(x => !x.dados.vagaId || visiveis.has(x.dados.vagaId));
+      out.colecoes[colecao] = lista.map(x => ({ id: x.id, versao: x.versao, dados: ocultar(colecao, x.dados, ctx.perms) }));
+    }
+    out.configuracoes = await lerConfig(banco);
+    if (!ctx.perms.config) for (const k of CONFIG_RESTRITA) delete out.configuracoes[k];
+    out.auditoria = ctx.perms.config ? await listarAuditoria(banco) : [];
+    return out;
   });
 
   app.get('/api/configuracoes', async req => {

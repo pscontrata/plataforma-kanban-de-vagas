@@ -1,0 +1,6 @@
+/* ===== v0.25 · modo servidor ===== */
+#srvCarga{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F9F8F4}
+#srvCarga .srvCx{background:#fff;border:1px solid var(--line,#E4E1D8);border-radius:16px;padding:22px 28px;text-align:center;color:#24272B;box-shadow:0 8px 30px rgba(12,54,100,.06)}
+#srvCarga .srvCx b{display:block;color:#0C3664;margin-bottom:6px}
+.srvAlerta{color:#B3261E;font-weight:600}
+.side .foot a{color:inherit}

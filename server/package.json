@@ -12,7 +12,8 @@
     "start": "node --env-file-if-exists=.env src/index.js",
     "test": "node --env-file-if-exists=.env --test --test-concurrency=1 test/",
     "migrar": "node --env-file-if-exists=.env src/migrar.js",
-    "usuario": "node --env-file-if-exists=.env src/usuario.js"
+    "usuario": "node --env-file-if-exists=.env src/usuario.js",
+    "importar": "node --env-file-if-exists=.env src/importar.js"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",

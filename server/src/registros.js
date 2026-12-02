@@ -6,7 +6,8 @@ export const COLECOES = {
   vagas: { tabela: 'vagas', extras: {} },
   candidatos: { tabela: 'candidatos', extras: { vaga_id: d => d.vagaId ?? null } },
   indicacoes: { tabela: 'indicacoes', extras: {} },
-  usuarios: { tabela: 'usuarios', extras: { email: d => (d.email ? String(d.email).trim() : null) } },
+  // só e-mail de verdade vai para a coluna de login ("(a confirmar)" ou vazio ficam de fora)
+  usuarios: { tabela: 'usuarios', extras: { email: d => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim()) ? String(d.email).trim() : null) } },
 };
 
 export class Conflito extends Error {
@@ -84,10 +85,12 @@ export async function gravarConfig(banco, chave, dados, versaoEsperada, quem) {
     const atual = (await c.query('select * from configuracoes where chave = $1 for update', [chave])).rows[0];
     if ((atual ? atual.versao : 0) !== versaoEsperada) throw new Conflito(atual ? { id: chave, versao: atual.versao, dados: atual.dados } : null);
     const versao = atual ? atual.versao + 1 : 1;
-    if (atual) await c.query('update configuracoes set dados=$2, versao=$3, atualizado_em=now(), atualizado_por=$4 where chave=$1', [chave, dados, versao, quem]);
-    else await c.query('insert into configuracoes (chave, dados, atualizado_por) values ($1,$2,$3)', [chave, dados, quem]);
+    // JSON.stringify: listas (ex.: etapas) precisam ir como JSON, não como lista do PostgreSQL
+    const json = JSON.stringify(dados), antes = atual ? JSON.stringify(atual.dados) : null;
+    if (atual) await c.query('update configuracoes set dados=$2, versao=$3, atualizado_em=now(), atualizado_por=$4 where chave=$1', [chave, json, versao, quem]);
+    else await c.query('insert into configuracoes (chave, dados, atualizado_por) values ($1,$2,$3)', [chave, json, quem]);
     await c.query(`insert into historico (colecao, registro_id, operacao, versao, antes, depois, quem) values ('configuracoes',$1,$2,$3,$4,$5,$6)`,
-      [chave, atual ? 'alterar' : 'criar', versao, atual ? atual.dados : null, dados, quem]);
+      [chave, atual ? 'alterar' : 'criar', versao, antes, json, quem]);
     return { chave, versao };
   });
 }
@@ -101,6 +104,11 @@ export async function mudancasDesde(banco, cursor, limite = 500) {
     cursor: r.rows.length ? Number(r.rows.at(-1).id) : cursor,
     mudancas: r.rows.map(x => ({ colecao: x.colecao, id: x.registro_id, operacao: x.operacao, versao: x.versao, dados: x.depois, quem: x.quem, quando: x.quando })),
   };
+}
+
+export async function cursorAtual(banco) {
+  const r = await banco.query('select coalesce(max(id), 0) as id from historico');
+  return Number(r.rows[0].id);
 }
 
 export async function historicoDe(banco, colecao, id) {
