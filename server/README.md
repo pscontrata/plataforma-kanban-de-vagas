@@ -11,12 +11,34 @@ Precisa de Node.js 24 ou mais novo e PostgreSQL 17.
 
 `npm test` roda os testes. `GET /api/saude` diz se o servidor e o banco estão ok e qual versão da tela está no ar.
 
+`npm test` usa um banco só de teste (`DATABASE_URL_TESTE` no `.env`), zerado a cada rodada. `npm run migrar` aplica as mudanças de estrutura do banco (o servidor também aplica ao iniciar).
+
+## API (fase S1)
+Coleções: `vagas`, `candidatos`, `indicacoes`, `usuarios`.
+
+| Pedido | O que faz |
+|---|---|
+| `GET /api/{coleção}` | lista os registros não excluídos (`?vagaId=` em candidatos) |
+| `GET /api/{coleção}/{id}` | um registro: `{ id, versao, dados, atualizadoEm, atualizadoPor, excluido }` |
+| `PUT /api/{coleção}/{id}` | grava `{ dados, versao }`; `versao` é a que a tela tinha (0 = novo). Se outra pessoa gravou antes: **409** com o que está no banco, nada é sobrescrito |
+| `DELETE /api/{coleção}/{id}?versao=N` | marca como excluído (o registro e o histórico ficam) |
+| `GET /api/{coleção}/{id}/historico` | todas as alterações: quem, quando, antes e depois |
+| `GET /api/mudancas?desde=N` | o que mudou depois do ponto N, para a tela mostrar o que as colegas alteraram |
+| `GET /api/configuracoes`, `PUT /api/configuracoes/{chave}` | blocos de configuração, com a mesma regra de versão |
+| `GET/POST /api/auditoria` | registro de auditoria (só acrescenta) |
+
+Até o login (fase S2), a API só responde com `AMBIENTE=local`; em qualquer outro ambiente devolve 401.
+
 ## Estrutura
 ```
 server/
   src/index.js    inicia o servidor
   src/app.js      monta a API e serve a tela (app/dist)
+  src/rotas.js    pedidos da API
+  src/registros.js gravação com versão e histórico
+  src/migrar.js   aplica migracoes/NNN_*.sql em ordem, uma vez cada
   src/config.js   configuração lida do ambiente (.env)
+  migracoes/      estrutura do banco, sempre por script
   test/           testes automáticos (node --test)
 ```
 A tela continua sendo montada por `app/build.py` em `app/dist/`; o servidor só a entrega.

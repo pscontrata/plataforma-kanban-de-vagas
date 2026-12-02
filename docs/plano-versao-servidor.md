@@ -23,6 +23,8 @@ Decidido com a Gabu em 02/12/2026. A plataforma deixa de gravar no navegador e p
 ## Fases
 Cada fase termina com algo que a Gabu vê funcionando e aprova antes da próxima.
 
+**Andamento:** S0 pronta (02/12). S1 pronta (02/12): 8 tabelas, API com versão e histórico, 10 testes automáticos.
+
 **S0 · Preparação** (este computador)
 - Instalar Node.js e PostgreSQL neste computador (o Windows vai pedir permissão).
 - Organizar o repositório: `app/` (tela, como já é), `server/` (servidor), `deploy/` (VPS). O protótipo atual continua funcionando como está.
