@@ -119,6 +119,18 @@ test('"Ver como": Master vê com os olhos da outra pessoa; quem não é Master n
   assert.equal((await t.como('bela', { headers: { 'x-ver-como': 'gabu' } }).get('/api/vagas')).statusCode, 403);
 });
 
+test('LOGIN_SOMENTE: só os e-mails da lista entram, e quem já tinha sessão perde o acesso', pular, async () => {
+  process.env.LOGIN_SOMENTE = 'GABU.teste@pscontrata.com.br';
+  try {
+    assert.equal((await t.como('gabu').get('/api/eu')).statusCode, 200);
+    assert.equal((await t.como('bela').get('/api/eu')).statusCode, 401);
+    const r = await t.app.inject({ method: 'POST', url: '/api/entrar/local', headers: { 'x-kanban': '1' }, payload: { email: 'bela.teste@pscontrata.com.br' } });
+    assert.equal(r.statusCode, 403);
+    assert.equal((await t.banco.query("select dados from usuarios where id='bela'")).rows[0].dados.ativo, true, 'o cadastro não muda');
+  } finally { delete process.env.LOGIN_SOMENTE; }
+  assert.equal((await t.como('bela').get('/api/eu')).statusCode, 200, 'sem a lista, volta a valer para todos');
+});
+
 test('sair encerra a sessão; Google recusa token falso (ou avisa que falta o ID)', pular, async () => {
   const r = await t.como('mari').post('/api/sair', {});
   assert.equal(r.statusCode, 200);

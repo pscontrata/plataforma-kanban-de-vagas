@@ -17,6 +17,8 @@ export const config = {
   dominioPermitido: (process.env.DOMINIO_PERMITIDO || 'pscontrata.com.br').toLowerCase(),
   // domínio principal do Google Workspace em que a PS está (o hd do Google pode vir com ele)
   organizacoesGoogle: (process.env.GOOGLE_ORGANIZACAO || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean),
+  // Só estes e-mails entram (separados por vírgula); vazio = todos os cadastrados e ativos
+  get loginSomente() { return (process.env.LOGIN_SOMENTE || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean); },
   // Entrar só com o e-mail, sem Google: para testar neste computador. Nunca vale fora do ambiente local.
   get loginLocal() { return this.ambiente === 'local' && process.env.LOGIN_LOCAL === '1'; },
 };

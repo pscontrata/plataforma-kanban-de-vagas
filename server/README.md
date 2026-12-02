@@ -37,6 +37,7 @@ Coleções: `vagas`, `candidatos`, `indicacoes`, `usuarios`.
   - faturamento e comissão só para quem tem "financeiro"; salário e anotações conforme o perfil. Quem não recebe um campo também não consegue apagá-lo ao gravar;
   - Configurações e integrações só para quem acessa Configurações; recrutadora não cria pessoa nem muda o próprio perfil.
 - "Ver como" (cabeçalho `X-Ver-Como: id`): só Master; a alteração fica registrada como "gabu (como bela)".
+- `LOGIN_SOMENTE` (lista de e-mails, separados por vírgula): enquanto o acesso não é liberado para o time, só essas pessoas entram; quem não está na lista perde a sessão. Não muda o cadastro. Vazio = todos os cadastrados e ativos.
 - Primeira pessoa: `npm run usuario -- --email nome@pscontrata.com.br --nome "Nome" --perfil Master --id gabu`.
 - Google: a PS é domínio secundário de um Google Workspace. O `hd` do token é aceito se for `DOMINIO_PERMITIDO` ou um dos domínios em `GOOGLE_ORGANIZACAO`; o e-mail sempre precisa terminar em `@DOMINIO_PERMITIDO`. A página `/entrar` envia `Cross-Origin-Opener-Policy: same-origin-allow-popups`, sem o que a janela do Google fica em branco.
 

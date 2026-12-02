@@ -11,7 +11,12 @@ async function perfisGravados(banco) {
   return r.rows[0]?.dados ?? null;
 }
 
+// LOGIN_SOMENTE (lista de e-mails): enquanto o acesso não é liberado para o time, só essas pessoas entram.
+// Vazio = todo mundo que está em Usuários e ativo. Não muda nada no cadastro das pessoas.
+const liberado = email => !config.loginSomente.length || config.loginSomente.includes(String(email || '').toLowerCase());
+
 async function usuarioPorEmail(banco, email) {
+  if (!liberado(email)) return null;
   const r = await banco.query('select id, dados from usuarios where lower(email) = lower($1) and excluido_em is null', [email]);
   const u = r.rows[0];
   return u && u.dados.ativo !== false ? { id: u.id, ...u.dados } : null;
@@ -22,7 +27,7 @@ const cookieOpcoes = maxAge => ({ path: '/', httpOnly: true, sameSite: 'lax', se
 // Monta o contexto do pedido: quem é, o que pode, e em nome de quem a alteração fica registrada
 export async function contextoDe(banco, req) {
   const usuario = await usuarioDaSessao(banco, req.cookies?.[NOME_COOKIE]);
-  if (!usuario) throw erro(401, 'login necessário');
+  if (!usuario || !liberado(usuario.email)) throw erro(401, 'login necessário');
   const perfis = await perfisGravados(banco);
   let efetivo = usuario, quem = usuario.id;
   // "Ver como": só Master. Lê e vê com as permissões da outra pessoa; a alteração fica registrada como "gabu (como bela)".
