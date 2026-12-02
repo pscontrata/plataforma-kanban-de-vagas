@@ -18,6 +18,7 @@ Sistema de gestão de vagas e candidatos da PS Contrata (substituto da plataform
 
 ## Regras que não podem ser quebradas
 - Nada apaga o que a pessoa está digitando; nada apaga dado sem perguntar; mudança de Kanban ou pipeline nunca perde histórico.
+- O repositório é público. Nenhum dado real no código nem nos documentos: candidatos (nome, LinkedIn, telefone, e-mail, comentários), clientes e números de faturamento ou comissão. Exemplos sempre fictícios. Antes de cada push, conferir o que vai junto.
 - Nenhum segredo no repositório (token, chaves de IA, senhas). Token do backend fica em Propriedades do script (`TOKEN_PS`); na plataforma, em Configurações › Integrações.
 - Toda vaga é visível para o time todo, exceto vaga sigilosa.
 - Pessoas aparecem só pelo primeiro nome (inicial do sobrenome só quando o nome se repete). Listas em ordem alfabética.

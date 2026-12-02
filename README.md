@@ -4,7 +4,7 @@ Sistema de gestão de vagas e candidatos da PS Contrata, substituto da plataform
 
 Versão atual: **v0.24** (02/12/2026). Histórico completo em [`docs/registro-do-prototipo.md`](docs/registro-do-prototipo.md) e resumo em [`CHANGELOG.md`](CHANGELOG.md).
 
-> Repositório **privado**. Tem regras de negócio, nomes do time e endereços internos. Não tornar público.
+> Repositório **público** desde 02/12/2026 (decisão da Gabu). Nunca entra aqui: credencial (token, chave, senha) nem dado real de candidato, cliente ou faturamento. Os exemplos do protótipo são fictícios. O histórico antigo, que tinha dados reais, ficou no arquivo privado `pscontrata/plataforma-kanban-de-vagas-privado`.
 
 ## Estrutura
 

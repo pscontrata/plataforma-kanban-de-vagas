@@ -176,6 +176,18 @@ Módulo `app/src/v0.24_extensao.js` + `.css`.
 - Decisão da Gabu no mesmo dia: a publicação será pelo GitHub, não pelo Apps Script (registrado em `docs/fase-4-plano-e-decisoes.md`). Vertex fica para mais à frente.
 - Testado no Chrome (Playwright): sem erro; botão só no Pipeline; clicar fora fecha a janela.
 
+## Repositório público (02/12/2026)
+Pedido da Gabu: sair do repositório privado e ir para o público, sem nenhuma credencial.
+- Varredura de todas as versões: nenhuma credencial (token, chave de IA, senha, chave privada). O token do backend continua fora do código.
+- Havia dados reais no código e no histórico, que saíram de todas as versões (histórico reescrito, mantendo as versões v0.20.1 a v0.24):
+  - os 181 candidatos da lista de hunting da vaga interna Headhunter Sênior, com nome, LinkedIn, telefones e comentários;
+  - os nomes dos clientes das vagas da plataforma anterior;
+  - um telefone real usado como exemplo;
+  - dois documentos antigos já apagados, um deles com números de faturamento e comissão.
+- No lugar: 12 candidatos fictícios e clientes fictícios (Alfa Holding, Construtora Exemplo…). O protótipo funciona igual. Os dados já gravados no navegador de quem usa não mudam: os exemplos só entram num navegador sem nada salvo.
+- O repositório antigo virou `pscontrata/plataforma-kanban-de-vagas-privado` (arquivo, continua privado, com o histórico original). O público `pscontrata/plataforma-kanban-de-vagas` tem só o histórico limpo, conferido de novo depois de baixado do GitHub.
+- Ficam no código, por não serem credenciais: e-mails do time @pscontrata, endereço da página de inscrição (Apps Script; a API exige token) e identificadores de documentos do Drive (só abre quem tem permissão no Drive).
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.
