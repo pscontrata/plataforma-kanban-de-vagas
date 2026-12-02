@@ -54,4 +54,13 @@ function ajustesV21(){
     if(t){b.dataset.dica=t;b.removeAttribute('title');}});
   const r=document.getElementById('btnRecolher');if(r){r.dataset.dica=r.getAttribute('title')||'';r.removeAttribute('title');}
   limparYapp(document.body);}
-
+// dica que aparece na hora, ao lado do item, só com o menu recolhido (o próprio nome já aparece com o menu aberto)
+(function(){let dica=null;
+  const esconder=()=>{if(dica)dica.style.display='none';};
+  document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.app.recolhido .nav button, .app.recolhido #btnRecolher');
+    if(!b||!b.dataset.dica){esconder();return;}
+    if(!dica){dica=document.createElement('div');dica.className='dicaMenu';document.body.appendChild(dica);}
+    if(!dica.isConnected)document.body.appendChild(dica);
+    const r=b.getBoundingClientRect();dica.textContent=b.dataset.dica;dica.style.display='block';
+    dica.style.left=(r.right+8)+'px';dica.style.top=(r.top+r.height/2)+'px';});
+  document.addEventListener('scroll',esconder,true);})();

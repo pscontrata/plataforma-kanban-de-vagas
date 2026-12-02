@@ -3641,7 +3641,16 @@ function ajustesV21(){
     if(t){b.dataset.dica=t;b.removeAttribute('title');}});
   const r=document.getElementById('btnRecolher');if(r){r.dataset.dica=r.getAttribute('title')||'';r.removeAttribute('title');}
   limparYapp(document.body);}
-
+// dica que aparece na hora, ao lado do item, só com o menu recolhido (o próprio nome já aparece com o menu aberto)
+(function(){let dica=null;
+  const esconder=()=>{if(dica)dica.style.display='none';};
+  document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.app.recolhido .nav button, .app.recolhido #btnRecolher');
+    if(!b||!b.dataset.dica){esconder();return;}
+    if(!dica){dica=document.createElement('div');dica.className='dicaMenu';document.body.appendChild(dica);}
+    if(!dica.isConnected)document.body.appendChild(dica);
+    const r=b.getBoundingClientRect();dica.textContent=b.dataset.dica;dica.style.display='block';
+    dica.style.left=(r.right+8)+'px';dica.style.top=(r.top+r.height/2)+'px';});
+  document.addEventListener('scroll',esconder,true);})();
 
 // ===================== v0.22: cadastro de vagas (A7 colunas ajustáveis, A8.1, A8.3, A8.4, A8.5) =====================
 // ---------- A7: largura das colunas da lista do cadastro, arrastando a borda do título ----------
@@ -3717,17 +3726,6 @@ function equipeUnica(fv,hEq){const gEq=hEq&&hEq.nextElementSibling;const sel=fv.
     const lista=apoios();escolhidas.filter(id=>id!==princ).forEach(id=>{if(!lista.some(c=>c.value===id)){const c=document.createElement('input');c.type='checkbox';c.name='apoio';c.value=id;c.hidden=true;gEq.appendChild(c);}});
     apoios().forEach(c=>{const q=escolhidas.includes(c.value)&&c.value!==princ;if(c.checked!==q){c.checked=q;c.dataset.sujo='1';}});
     sel.dispatchEvent(new Event('change',{bubbles:true}));});}
-// dica que aparece na hora, ao lado do item, só com o menu recolhido (o próprio nome já aparece com o menu aberto)
-(function(){let dica=null;
-  const esconder=()=>{if(dica)dica.style.display='none';};
-  document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.app.recolhido .nav button, .app.recolhido #btnRecolher');
-    if(!b||!b.dataset.dica){esconder();return;}
-    if(!dica){dica=document.createElement('div');dica.className='dicaMenu';document.body.appendChild(dica);}
-    if(!dica.isConnected)document.body.appendChild(dica);
-    const r=b.getBoundingClientRect();dica.textContent=b.dataset.dica;dica.style.display='block';
-    dica.style.left=(r.right+8)+'px';dica.style.top=(r.top+r.height/2)+'px';});
-  document.addEventListener('scroll',esconder,true);})();
-
 // depois de cada tela
 const _renderV22=render;
 render=function(){_renderV22();if(S.view==='cadastro')colunasAjustaveis();arrumaFormVaga();};
