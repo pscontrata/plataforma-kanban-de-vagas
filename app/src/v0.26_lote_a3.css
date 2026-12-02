@@ -1,0 +1,8 @@
+/* ===== v0.26 · Lote A, parte 3 ===== */
+.arrastando{opacity:.45}
+.emG{display:grid;grid-template-columns:240px 1fr;gap:14px;margin-top:12px}
+.emL{display:flex;flex-direction:column;gap:4px;max-height:520px;overflow:auto;padding-right:4px}
+.emI{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--graf)}
+.emI:hover{border-color:#006DC7}
+.emI.on{background:#E8F1FA;border-color:#006DC7;color:#0C3664;font-weight:600}
+@media (max-width:800px){.emG{grid-template-columns:1fr}}

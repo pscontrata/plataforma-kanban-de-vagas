@@ -200,6 +200,15 @@ Módulo `app/src/v0.25_servidor.js` + `.css`. Só age quando a tela é aberta pe
 - Login Google configurado com a Gabu: a PS é domínio secundário do Workspace da Paola; projeto "PS Contrata Vagas", público Interno. Servidor passou a aceitar o hd da organização (`GOOGLE_ORGANIZACAO`) e a enviar `Cross-Origin-Opener-Policy: same-origin-allow-popups` (a janela do Google ficava em branco).
 - Testado no Chrome (Playwright) com duas pessoas ao mesmo tempo (Master e recrutadora) num banco de teste com dados fictícios: criar, receber, campos diferentes juntados, mesmo campo com histórico, digitação preservada, sem conexão e volta, recarregar, excluir. Testes da v0.21 a v0.24 repetidos no modo arquivo sem erro. Servidor: 28 testes.
 
+## v0.26 (02/12/2026) · Lote A, parte 3 (A2, A7, A8.9, A14.1, A14.2)
+Módulo `app/src/v0.26_lote_a3.js` + `.css`; o código curto da vaga é uma troca no `build.py`.
+- A2: a rolagem lateral do Kanban é a da área principal da tela (`#ct`), e o redesenho só guardava a vertical. Agora guarda as duas, no pipeline, no Kanban da vaga e em Configurações. Card arrastado fica com 45% de opacidade (leve, sem efeito pesado).
+- A7: `cod(v)` passa a "PS 76" com espaço que não quebra. O servidor de inscrições já ignora o que não é número, então links e inscrições continuam iguais.
+- A8.9: opção "Verificar" no "Vale para o atingimento de SLA?". No cálculo conta como Sim (a regra `validaSLA` só exclui "Não"), até a Gabu decidir.
+- A14.1: depois de "Duplicar como novo modelo", se a cópia sai da tela com as mesmas colunas (nome, checklist e tipo) do original e sem vaga usando, a plataforma pergunta: Confirmar exclui a cópia; Cancelar mantém; "Manter e editar agora" volta para ela.
+- A14.2: Modelos de e-mail em duas colunas: lista alfabética à esquerda, com filtro por título que não redesenha a tela (o que se digita não se perde), e o editor do modelo escolhido à direita. "+ Novo modelo" já abre com o título selecionado. "Excluir modelo" pergunta antes e fica na auditoria.
+- Testado no Chrome (Playwright): os cinco itens; testes da v0.21 a v0.24 no modo arquivo; teste do modo servidor com duas pessoas (v0.25) repetido no banco de teste. Sem erro.
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.

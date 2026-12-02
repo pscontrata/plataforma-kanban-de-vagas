@@ -11,9 +11,9 @@ reconhece a plataforma aberta no Chrome.
 import pathlib, sys
 
 AQUI = pathlib.Path(__file__).resolve().parent
-VERSAO = 'v0.25'
+VERSAO = 'v0.26'
 # Módulos aplicados por cima da base, em ordem (cada um tem um .js e, se precisar, um .css com o mesmo nome).
-MODULOS = ['v0.20_plataforma', 'v0.21_lote_a', 'v0.22_cadastro', 'v0.23_formulario', 'v0.24_extensao', 'v0.25_servidor']
+MODULOS = ['v0.20_plataforma', 'v0.21_lote_a', 'v0.22_cadastro', 'v0.23_formulario', 'v0.24_extensao', 'v0.25_servidor', 'v0.26_lote_a3']
 
 s = (AQUI / 'src' / 'legado_v0.19.html').read_text(encoding='utf-8')
 
@@ -34,6 +34,9 @@ troca("const uNome=id=>{const u=USERS.find(x=>x.id===id);return u?u.nome:(id||'�
       "const uNome=id=>{const u=USERS.find(x=>x.id===id);if(!u)return id||'–';try{return nomePessoa(id);}catch(e){return u.nome;}};")
 troca("const apelido=id=>{if(id===ELIGIA)return 'EligIA';",
       "const apelido=id=>{if(id===ELIGIA)return 'EligIA';if(USERS.some(x=>x.id===id)){try{return nomePessoa(id);}catch(e){}}")
+# v0.26 (A7): código da vaga curto e numa linha só ("PS 76" em vez de "#PS 000076"); o espaço não quebra
+troca("const cod=v=>'#PS '+String(v.codigo).padStart(6,'0')+(v.codigoProvisorio?' (provisório)':'');",
+      "const cod=v=>'PS\\u00a0'+(Number(v.codigo)||v.codigo)+(v.codigoProvisorio?' (provisório)':'');")
 s = s.replace('PS Vagas', 'Plataforma Kanban de Vagas')   # nome oficial desde 01/12/2026
 
 css = ''.join((AQUI / 'src' / f'{m}.css').read_text(encoding='utf-8') for m in MODULOS if (AQUI / 'src' / f'{m}.css').exists())

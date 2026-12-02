@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.26 · 02/12/2026 · Lote A, parte 3
+- A2: no Pipeline de vagas e no Kanban de candidatos, mover um card não leva mais a tela de volta para a primeira coluna; o card fica meio transparente enquanto é arrastado.
+- A7: código da vaga curto e numa linha só ("PS 76" em vez de "#PS 000076").
+- A8.9: "Vale para o atingimento de SLA?" ganhou a opção "Verificar" (conta como Sim até a Gabu decidir).
+- A14.1: ao duplicar um modelo de Kanban e sair sem mudar nada, a plataforma pergunta se vai mudar algo; dá para excluir a cópia ou mantê-la.
+- A14.2: Modelos de e-mail com lista em ordem alfabética, filtro por título, "+ Novo modelo" e "Excluir modelo" com confirmação.
+
 ## v0.25 · 02/12/2026 · A tela grava no servidor (fase S3)
 - Aberta pelo servidor, a tela carrega tudo de `/api/carregar` (já filtrado pelo perfil de quem entrou) e grava cada alteração no banco, com versão e histórico.
 - Duas pessoas no mesmo registro: campos diferentes se juntam; o mesmo campo fica com quem gravou por último e a versão anterior fica no histórico. Histórico, anotações e testes somam os itens das duas.
