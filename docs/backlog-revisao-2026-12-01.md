@@ -9,6 +9,7 @@ Fonte: revisão gravada da Gabu, tela por tela, em 01/12/2026 (protótipo v0.20)
 - Guarda de dados de candidatos: 20 anos.
 - Prompt Mestre de EligIA: continua com o nome EligIA; atualizar o conteúdo para dizer que ela atua também na Plataforma Kanban de Vagas. Prompts ficam acessíveis em Configurações › IA e prompts.
 - Nova Fase 10: integração com o financeiro/comercial para "vagas para entrar" (o app de contratos do financeiro sabe antes quando a proposta é enviada e assinada; candidato tem ~10 dias para responder).
+- Máquina virtual (ZeroTier, não Tailscale): fica ligada 24/7 para o Claude executar tarefas mesmo com o computador da Gabu desligado e avisar por WhatsApp quando algo falhar. Não substitui nem tem relação com o Vertex.
 - Planejamento da vaga: Gabu já revisou; o próximo olhar é das meninas.
 - Gabu quer, no futuro, código no GitHub e API para conectar Claude, ChatGPT e outros sistemas (entrada e saída de dados). Decisão de arquitetura antes de começar a Fase 4.
 

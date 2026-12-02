@@ -2,7 +2,7 @@
 
 Sistema de gestão de vagas e candidatos da PS Contrata, substituto da plataforma anterior. Hoje é um **protótipo que grava no navegador** (arquivo único em HTML), com uma **extensão do Chrome** que captura perfis do LinkedIn e um **backend no Google Apps Script** (página pública de inscrição e API).
 
-Versão atual: **v0.21** (02/12/2026). Histórico completo em [`docs/registro-do-prototipo.md`](docs/registro-do-prototipo.md) e resumo em [`CHANGELOG.md`](CHANGELOG.md).
+Versão atual: **v0.22** (02/12/2026). Histórico completo em [`docs/registro-do-prototipo.md`](docs/registro-do-prototipo.md) e resumo em [`CHANGELOG.md`](CHANGELOG.md).
 
 > Repositório **privado**. Tem regras de negócio, nomes do time e endereços internos. Não tornar público.
 
@@ -12,6 +12,8 @@ Versão atual: **v0.21** (02/12/2026). Histórico completo em [`docs/registro-do
 app/                      Plataforma (protótipo)
   src/legado_v0.19.html   tudo o que foi feito até a v0.19, consolidado num arquivo
   src/v0.20_plataforma.*  módulo da v0.20: nome novo, visual claro, menu recolhível, painel da EligIA
+  src/v0.21_lote_a.*      módulo da v0.21: Lote A parte 1 (dica do menu, primeiro nome, sem "YAPP", ordem alfabética)
+  src/v0.22_cadastro.*    módulo da v0.22: colunas ajustáveis e formulário da vaga compacto
   build.py                monta o arquivo final
   dist/ps_vagas_prototipo.html   arquivo pronto para abrir no Chrome
 backend/apps-script/      Code.gs (API e página de inscrição) + Inscricao.html

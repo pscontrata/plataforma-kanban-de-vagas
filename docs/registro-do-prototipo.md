@@ -146,6 +146,17 @@ Módulo `app/src/v0.21_lote_a.js` + `.css`; o código antigo só recebeu duas tr
 - **A14.4:** "Fases do projeto" sempre como último item do menu de Configurações (ficava antes de "IA e prompts" e "Dados e backup").
 - Testado no Chrome (Playwright): sem erro no console; nenhuma ocorrência de "YAPP" na tela em todas as páginas, abas da vaga e abas de Configurações; dica do menu aparece em 120 ms.
 - Em aberto: Maria Eduarda (que saiu) aparece como "Maria"; se a Gabu preferir "Duda", é só confirmar.
+- Gabu aprovou A1, A4, A5, A6 e A14.4 em 02/12.
+
+## v0.22 (02/12/2026) · Cadastro de vagas (pedido da Gabu em 02/12, itens A7, A8.1, A8.3, A8.4, A8.5)
+Módulo `app/src/v0.22_cadastro.js` + `.css`. O formulário só tem os campos mudados de lugar e de tamanho: os nomes dos campos são os mesmos, então salvar, rascunho e "não perder o que está sendo digitado" continuam iguais.
+- **A7 · colunas ajustáveis na lista do cadastro:** arrastar a borda direita do título da coluna. A largura fica guardada no navegador (`kv_cad_colunas`); duplo clique na borda volta ao padrão. Sem ajuste, a tabela fica como estava (a Gabu achou o formato atual bom). Arrastar não abre a vaga.
+- **A8.1 · Identificação:** título, cliente e segmento como estavam (3 colunas largas). Abaixo, 4 colunas com caixas menores: Senioridade · Tipo de contratação · Modelo de trabalho · Localização / Gestor responsável · Visível para · Vaga sigilosa · Publicar localização / Publicar modelo de trabalho · Publicar tipo de contratação. Sim/Não com caixa do tamanho da resposta. A seção "Quem vê e publicação" deixou de existir (o aviso "o nome do cliente nunca aparece" veio junto). "Unidade" saiu da tela; o valor continua gravado.
+- **A8.3 · Equipe:** um campo "Recrutadora(s) responsável(is)", com as pessoas em ordem alfabética para marcar uma ou mais (até 3; a 4ª é recusada com aviso). Sem "recrutadoras de apoio / contam para a comissão". Por dentro continua igual: a primeira vira a responsável principal (a que já era responsável continua principal se seguir marcada) e as outras entram como apoio, então comissão e dashboard não mudam.
+- **A8.4 · Prazos:** 2 linhas × 4 colunas: Início · SLA1 (dias) · Data do SLA1 · SLA1 real / Garantia · SLA2 (dias) · Data do SLA2 · SLA2 real. A explicação dos dias corridos fica numa linha abaixo.
+- **A8.5 · Classificação:** 4 colunas; "Problema do cliente" e "Observação" continuam na largura toda. "Status do SLA2" ficou como estava (Gabu: "é isso aqui mesmo").
+- Testado no Chrome (Playwright): sem erro; coluna "Vaga" de 93 para 173 px, mantida depois de redesenhar; marcar 3 recrutadoras e salvar grava a principal + 2 de apoio e reabre com as 3 marcadas; 4ª recusada; texto digitado continua depois de redesenhar; vaga nova abre com quem está usando já marcada.
+- Ainda do formulário, para as próximas partes: A8.2 (senioridade Júnior/Pleno/Sênior e "Outro"), A8.6 (trimestre automático), A8.7 (comissão perto do Status do SLA2), A8.8 (fechamento da vaga) e, na lista, A7 tirar o botão "Importar planilha de planejamento".
 
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.

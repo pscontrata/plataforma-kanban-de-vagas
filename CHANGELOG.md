@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.22 · 02/12/2026 · Cadastro de vagas
+- A7: colunas da lista do cadastro com largura ajustável (arrastar a borda do título; duplo clique volta ao padrão).
+- A8.1: Identificação em 4 colunas, com "Visível para", vaga sigilosa e as opções de publicação; "Unidade" sai da tela.
+- A8.3: Equipe com um campo só, "Recrutadora(s) responsável(is)", até 3 pessoas marcadas.
+- A8.4: Prazos em 2 linhas × 4 colunas, com caixas menores.
+- A8.5: Classificação em 4 colunas.
+
 ## v0.21 · 02/12/2026 · Lote A, parte 1
 - A1: com o menu recolhido, o nome do item aparece na hora ao passar o mouse.
 - A4: primeiro nome em toda a plataforma, inclusive planejamento, agenda, EligIA, filtros e textos de e-mail.

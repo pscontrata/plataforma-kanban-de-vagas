@@ -1,0 +1,17 @@
+/* ===== v0.22 · cadastro de vagas ===== */
+/* A7: borda arrastável nos títulos da lista do cadastro */
+.tablewrap.rasc table.t th{position:relative}
+.tablewrap.rasc table.t th .rz{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:2}
+.tablewrap.rasc table.t th .rz:hover,.arrastandoCol .rz{background:linear-gradient(to right,transparent 2px,var(--blue) 2px,var(--blue) 4px,transparent 4px)}
+.tablewrap.rasc table.t.colsFixas td,.tablewrap.rasc table.t.colsFixas th{overflow:hidden;text-overflow:ellipsis}
+.arrastandoCol,.arrastandoCol *{cursor:col-resize!important;user-select:none}
+/* A8: formulário da vaga compacto, 4 colunas com caixas do tamanho do conteúdo */
+#fv .grid3.g4{grid-template-columns:repeat(4,minmax(150px,230px));gap:10px 16px}
+#fv .grid3.ident{margin-top:10px}
+#fv .grid3.ident+.grid3{margin-top:10px}
+#fv select.curto{width:auto;min-width:96px}
+#fv .grid3.equipe{grid-template-columns:1fr}
+#fv .equipeV22 .tagl{max-width:720px}
+#fv .equipeV22 .tag{cursor:pointer;padding:5px 12px;border:1px solid transparent}
+#fv .equipeV22 .tag.on{background:var(--soft);border-color:var(--softb);color:var(--blue);font-weight:700}
+@media(max-width:900px){#fv .grid3.g4{grid-template-columns:repeat(2,1fr)}}
