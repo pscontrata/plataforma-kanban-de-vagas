@@ -2,7 +2,7 @@
 
 Sistema de gestão de vagas e candidatos da PS Contrata, substituto da plataforma anterior. Hoje é um **protótipo que grava no navegador** (arquivo único em HTML), com uma **extensão do Chrome** que captura perfis do LinkedIn e um **backend no Google Apps Script** (página pública de inscrição e API).
 
-Versão atual: **v0.20.1** (01/12/2026). Histórico completo em [`docs/registro-do-prototipo.md`](docs/registro-do-prototipo.md) e resumo em [`CHANGELOG.md`](CHANGELOG.md).
+Versão atual: **v0.21** (02/12/2026). Histórico completo em [`docs/registro-do-prototipo.md`](docs/registro-do-prototipo.md) e resumo em [`CHANGELOG.md`](CHANGELOG.md).
 
 > Repositório **privado**. Tem regras de negócio, nomes do time e endereços internos. Não tornar público.
 

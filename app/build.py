@@ -11,9 +11,9 @@ reconhece a plataforma aberta no Chrome.
 import pathlib, sys
 
 AQUI = pathlib.Path(__file__).resolve().parent
-VERSAO = 'v0.20.1'
+VERSAO = 'v0.21'
 # Módulos aplicados por cima da base, em ordem (cada um tem um .js e, se precisar, um .css com o mesmo nome).
-MODULOS = ['v0.20_plataforma']
+MODULOS = ['v0.20_plataforma', 'v0.21_lote_a']
 
 s = (AQUI / 'src' / 'legado_v0.19.html').read_text(encoding='utf-8')
 
@@ -26,8 +26,14 @@ def troca(antigo, novo, vezes=1):
 
 troca('<title>PS Vagas · protótipo</title>', '<title>Plataforma Kanban de Vagas</title>')
 troca("APP_VERSAO='v0.19'", f"APP_VERSAO='{VERSAO}'")
+# v0.21 (A4 e A6): recrutadoras da vaga pelo primeiro nome e em ordem alfabética
 troca("recrutadorasTxt=v=>[uNome(v.recrutador),...(v.apoio||[]).filter(x=>x!==v.recrutador).map(uNome)].join(' / ');",
-      "recrutadorasTxt=v=>[nomePessoa(v.recrutador),...(v.apoio||[]).filter(x=>x!==v.recrutador).map(nomePessoa)].join(' / ');")
+      "recrutadorasTxt=v=>[v.recrutador,...(v.apoio||[]).filter(x=>x!==v.recrutador)].filter(Boolean).map(nomePessoa).sort((a,b)=>a.localeCompare(b,'pt',{sensitivity:'base'})).join(' / ');")
+# v0.21 (A4): nome de exibição curto em toda a plataforma. O nome completo continua gravado e aparece em Configurações › Usuários.
+troca("const uNome=id=>{const u=USERS.find(x=>x.id===id);return u?u.nome:(id||'–');};",
+      "const uNome=id=>{const u=USERS.find(x=>x.id===id);if(!u)return id||'–';try{return nomePessoa(id);}catch(e){return u.nome;}};")
+troca("const apelido=id=>{if(id===ELIGIA)return 'EligIA';",
+      "const apelido=id=>{if(id===ELIGIA)return 'EligIA';if(USERS.some(x=>x.id===id)){try{return nomePessoa(id);}catch(e){}}")
 s = s.replace('PS Vagas', 'Plataforma Kanban de Vagas')   # nome oficial desde 01/12/2026
 
 css = ''.join((AQUI / 'src' / f'{m}.css').read_text(encoding='utf-8') for m in MODULOS if (AQUI / 'src' / f'{m}.css').exists())

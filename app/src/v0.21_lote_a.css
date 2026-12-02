@@ -1,0 +1,4 @@
+/* ===== v0.21 · Lote A, parte 1 ===== */
+/* A1: dica imediata ao lado do item do menu recolhido */
+.dicaMenu{position:fixed;z-index:60;transform:translateY(-50%);background:var(--graf);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(36,39,43,.18);display:none}
+.dicaMenu::before{content:'';position:absolute;left:-4px;top:50%;margin-top:-4px;border:4px solid transparent;border-left:0;border-right-color:var(--graf)}

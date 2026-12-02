@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.21 · 02/12/2026 · Lote A, parte 1
+- A1: com o menu recolhido, o nome do item aparece na hora ao passar o mouse.
+- A4: primeiro nome em toda a plataforma, inclusive planejamento, agenda, EligIA, filtros e textos de e-mail.
+- A5: "YAPP" não aparece mais na tela; vira "plataforma anterior" (os dados gravados não mudam).
+- A6: listas de pessoas em ordem alfabética (filtros, seleções e recrutadoras da vaga).
+- A14.4: "Fases do projeto" é o último item do menu de Configurações.
+
 ## v0.20.1 · 01/12/2026
 - Pessoas aparecem só pelo primeiro nome; inicial do sobrenome apenas quando dois nomes se repetem.
 - Tabela do cadastro de vagas mais compacta.
