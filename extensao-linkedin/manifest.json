@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Captura LinkedIn · PS Contrata",
+  "version": "0.3.2",
+  "description": "Botão no perfil do LinkedIn que manda a pessoa, com todo o histórico, para o Hunt de uma vaga do sistema de vagas da PS Contrata.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "action": { "default_popup": "popup.html", "default_title": "Captura LinkedIn · PS Contrata", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "content_scripts": [
+    { "matches": ["https://www.linkedin.com/*"], "js": ["extrator.js", "linkedin.js"], "run_at": "document_idle" },
+    { "matches": ["file:///*", "http://localhost/*", "http://127.0.0.1/*"], "include_globs": ["*ps_vagas*"], "js": ["ps_bridge.js"], "run_at": "document_idle" }
+  ]
+}

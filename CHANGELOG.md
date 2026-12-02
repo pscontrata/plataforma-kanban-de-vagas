@@ -1,0 +1,42 @@
+# Changelog
+
+Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
+
+## v0.20.1 · 01/12/2026
+- Pessoas aparecem só pelo primeiro nome; inicial do sobrenome apenas quando dois nomes se repetem.
+- Tabela do cadastro de vagas mais compacta.
+
+## v0.20 · 01/12/2026
+- Nome oficial: Plataforma Kanban de Vagas.
+- Visual claro pelo manual de marca PS, menu lateral recolhível.
+- EligIA etapa 1: painel fixo com "Seu dia" (sem IA).
+
+## v0.19 · 10/11/2026
+- Desfazer/Refazer, histórico de 5 dias, versões do cronograma, cronograma em Excel, "Conferir de novo".
+
+## v0.18 · 10/11/2026
+- Modelo de cronograma revisto; EligIA fora do previsto; pontos de atenção (capacidade x agenda).
+
+## v0.17 · 10/11/2026
+- Divisória arrastável entre Previsto x real e Agenda.
+
+## v0.16 · 10/11/2026
+- Critério do SLA2 com ajuste à mão justificado; nomes das recrutadoras antigas.
+
+## v0.15 · 10/11/2026
+- Formulário não perde o que está sendo digitado; rascunho do cadastro; datas do SLA calculadas e editáveis.
+
+## v0.14 · 05/11/2026
+- Inscrições da página entram na plataforma (backend v0.5).
+
+## v0.13 · 05/11/2026
+- Hunting / Inscrições ativas como 1ª lista fixa do Kanban de candidatos.
+
+## v0.9 a v0.12 · 21/10 a 04/11/2026
+- Cadastro completo de vagas, planejamento, agenda Google, cadastro de pessoas, filtros.
+
+## Backend
+- v0.5 (05/11/2026): ação `inscricoes`. v0.4 (03/11): `agenda`. v0.3: `ping`, `statusVaga`, `prompt`.
+
+## Extensão do LinkedIn
+- v0.3.2 (11/2026): carreira completa do perfil, painel de conferência, nome do sistema vindo da plataforma.

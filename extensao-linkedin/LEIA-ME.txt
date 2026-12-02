@@ -1,0 +1,32 @@
+Captura LinkedIn · PS Contrata (extensão do Chrome) · v0.3.2
+
+O QUE FAZ
+Em qualquer perfil do LinkedIn aparece uma aba azul "+" na lateral direita. Um clique lê o perfil
+inteiro (topo, Sobre, TODA a experiência com datas e descrições, formação, certificados, idiomas,
+competências e dados de contato), mostra tudo para você conferir, e com "Adicionar à vaga" a pessoa
+entra no Hunting da vaga escolhida, com a carreira completa na ficha (aba "Carreira (LinkedIn)").
+
+INSTALAR (uma vez por computador, 2 minutos)
+1. Descompacte este .zip numa pasta fixa (ex.: Documentos\PS Contrata\extensao-linkedin). Não apague a pasta depois.
+2. No Chrome, abra chrome://extensions e ligue "Modo do desenvolvedor" (canto superior direito).
+3. Se a versão antiga (PS Vagas – LinkedIn v0.2) estiver instalada, clique em "Remover" nela.
+4. Clique em "Carregar sem compactação" e escolha a pasta.
+5. Em "Detalhes" da extensão, ligue "Permitir acesso a URLs de arquivo" (é o que liga a extensão ao
+   sistema de vagas, que hoje é um arquivo no seu computador).
+6. Abra o sistema de vagas (ps_vagas_prototipo.html) uma vez: isso carrega a lista de vagas na extensão.
+
+USAR
+1. Abra o perfil da pessoa no LinkedIn (endereço linkedin.com/in/...).
+2. Clique na aba azul "+" na lateral direita. A leitura leva de 15 a 30 segundos.
+3. Confira os campos, escolha a vaga, escreva uma observação se quiser e clique "Adicionar à vaga".
+4. Se o sistema estiver aberto, a pessoa entra na hora; se não, fica na fila e entra quando você abrir.
+
+LIMITES
+- Lê só o que você já pode ver logada no LinkedIn. Telefone e e-mail só vêm quando a pessoa deixou
+  visíveis para você (geralmente conexões de 1º grau).
+- Um perfil por clique; a extensão não navega sozinha nem faz busca em massa.
+- O LinkedIn muda o layout de tempos em tempos. Se algum campo vier vazio ou trocado, corrija no painel
+  e avise a Gabu: a seção que não foi organizada vai junto como texto bruto para não perder nada.
+
+ATUALIZAR
+Substitua os arquivos da pasta pelos da versão nova e clique no botão de recarregar da extensão em chrome://extensions.

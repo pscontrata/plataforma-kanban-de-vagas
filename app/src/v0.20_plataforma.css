@@ -1,0 +1,78 @@
+/* ===== v0.20 · visual claro (manual de marca PS) ===== */
+:root{--bg:#F9F8F4;--line:#E6E3DB;--soft:#E8F1FB;--softb:#CFE2F6;--r:12px;--rb:8px;--sh:0 1px 2px rgba(36,39,43,.05),0 4px 14px rgba(36,39,43,.05)}
+body{background:var(--bg)}
+/* menu lateral claro e recolhível */
+.side{background:#fff;color:var(--graf);border-right:1px solid var(--line);transition:width .18s ease}
+.brand{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:16px 14px 14px}
+.brand .lg{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;letter-spacing:.3px}
+.brand .tx{min-width:0;overflow:hidden}
+.brand .tx b{display:block;color:var(--navy);font-size:14px;font-weight:900;letter-spacing:0;white-space:nowrap}
+.brand .tx small{color:var(--muted);opacity:1;font-size:11px;white-space:nowrap}
+.nav button{color:var(--graf);opacity:1;border-radius:10px;margin-bottom:2px}
+.nav button svg{color:#5E6670}
+.nav button:hover{background:#F2F5F9}
+.nav button.on{background:var(--soft);color:var(--blue);font-weight:700}
+.nav button.on svg{color:var(--blue)}
+.nav button.lock{opacity:.35}
+.side .foot{color:var(--muted);opacity:1;border-top:1px solid var(--line)}
+.side .foot b{color:var(--graf)}
+.recolher{margin:6px 8px 4px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;cursor:pointer;color:var(--muted);display:flex;align-items:center;gap:8px;font-size:12px}
+.recolher:hover{color:var(--blue);border-color:var(--softb)}
+.app.recolhido .side{width:64px}
+.app.recolhido .brand{justify-content:center;padding:16px 0 14px}
+.app.recolhido .brand .tx,.app.recolhido .nav button span,.app.recolhido .side .foot,.app.recolhido .recolher span{display:none}
+.app.recolhido .nav button{justify-content:center;padding:11px 0}
+.app.recolhido .recolher{justify-content:center}
+/* topo levemente translúcido */
+.top{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.proto{background:#F3ECDD;color:#7A6338}
+/* formas: cantos arredondados, sombra suave no lugar de borda dura */
+.panel,.kpi,.tablewrap{border-radius:var(--r);border-color:#EEEBE4;box-shadow:var(--sh)}
+.panel{padding:16px 18px}
+table.t{border-radius:var(--r)}
+table.t th{background:#FAF9F6}
+.btn{border-radius:var(--rb)}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri:hover{color:#fff}
+.btn.dk{background:var(--soft);border-color:var(--softb);color:var(--blue)}
+.btn.dk:hover{background:#DCEBFA}
+.in,select.in,textarea.in{border-radius:10px}
+.seg{border-radius:10px}.seg button.on{background:var(--soft);color:var(--blue);font-weight:700}
+.col{background:#F1EFEA;border-radius:14px}
+.col.end{background:#EDEBE5}
+.colh{color:var(--graf)}
+.vcard,.ccard{border-radius:12px;box-shadow:0 1px 2px rgba(36,39,43,.06),0 2px 8px rgba(36,39,43,.04)}
+.mod{border-radius:16px;box-shadow:0 24px 60px rgba(36,39,43,.22)}
+.ov{background:rgba(36,39,43,.28);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.tabs button.on{color:var(--blue)}
+h1{color:var(--navy)}
+.note{border-radius:10px}
+/* ===== painel da EligIA ===== */
+.eli{width:340px;flex-shrink:0;border-left:1px solid var(--line);background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;min-height:0}
+.eli .eh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.eli .eh b{color:var(--navy);font-size:14px}
+.eli .eb{flex:1;overflow:auto;padding:14px 16px}
+.eli .ola{font-size:15px;font-weight:700;color:var(--graf);margin-bottom:2px}
+.eli .ctx{color:var(--muted);font-size:12px;margin-bottom:12px}
+.eli .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.eli .chips button{border:1px solid var(--softb);background:var(--soft);color:var(--blue);border-radius:16px;padding:5px 11px;cursor:pointer;font-size:12px;font-weight:600}
+.eli .chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.eli .card{background:#fff;border:1px solid #EEEBE4;border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--sh)}
+.eli .card h4{margin:0 0 6px;font-size:12px;color:var(--navy);display:flex;align-items:center;gap:6px}
+.eli .card h4 .n{margin-left:auto;background:var(--soft);color:var(--blue);border-radius:10px;padding:1px 8px;font-size:11px}
+.eli .card h4 .n.alto{background:var(--bad);color:var(--badt)}
+.eli .it{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 6px;border-radius:8px;cursor:pointer;font-size:12px;color:var(--graf)}
+.eli .it:hover{background:#F2F5F9}
+.eli .it small{display:block;color:var(--muted);font-size:11px}
+.eli .vazio{color:var(--muted);font-size:12px;padding:4px 6px}
+.eli .ef{border-top:1px solid var(--line);padding:10px 16px 12px}
+.eli .ef .in{width:100%;background:#F7F7F4}
+.eli .ef .lema{font-size:11px;color:var(--muted);margin-top:6px;text-align:center}
+.eliBtn{border:1px solid var(--softb);background:var(--soft);color:var(--blue);border-radius:16px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:12px;display:flex;align-items:center;gap:6px}
+.eliBtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media(max-width:1200px){.eli{position:fixed;right:0;top:0;bottom:0;z-index:40;box-shadow:-10px 0 30px rgba(36,39,43,.12)}}
+/* cadastro de vagas: tabela mais compacta */
+.tablewrap.rasc table.t{font-size:12px}
+.tablewrap.rasc table.t td{padding:5px 7px}
+.tablewrap.rasc table.t td:nth-child(4){white-space:nowrap}
+.tablewrap.rasc table.t td:nth-child(1){white-space:nowrap}

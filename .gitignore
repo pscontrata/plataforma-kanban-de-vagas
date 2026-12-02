@@ -1,0 +1,11 @@
+# segredos e dados locais: nunca versionar
+.env
+*.env
+.clasprc.json
+backup*.json
+*backup*.json
+PS Vagas backup*.json
+# sistema
+.DS_Store
+Thumbs.db
+__pycache__/

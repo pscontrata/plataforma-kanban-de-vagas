@@ -1,0 +1,161 @@
+# Plataforma Kanban de Vagas (ex-"PS Vagas", substituto da YAPP): registro do protótipo
+
+Atualizado em 01/12/2026. Situação: **protótipo v0.20.1 (arquivo ps_vagas_prototipo.html), que grava no navegador** + extensão do Chrome v0.3.2 + backend Apps Script v0.5 (página de inscrição, API com token, agenda e inscrições). Nome oficial desde 01/12: **Plataforma Kanban de Vagas**. Formato de importação da YAPP: ver "PS Vagas - formato de importacao da YAPP (prompt)".
+
+## Peças reais (conta gabriela@pscontrata.com.br)
+- Projeto Apps Script **"PS Vagas - Link para inscrever"**: https://script.google.com/home/projects/1z6EULGrV6g1YXTEZoWPgZYaU6YM4svx0HxaCmFLtpZoSSXlouf6wA27Y/edit . Será o backend inteiro na Fase 4.
+- Link público: https://script.google.com/macros/s/AKfycbxs2yUxZXUIOhj9_YE3vxVnx2rLTS9BPVoQ-u4Ky0ni3xWraEkJ7FjzNyzEc0pjgZQ/exec + parâmetros (v, t, l, m, k, d). "c" é reservado pelo Google; cliente nunca aparece.
+- API v0.3 (mesmo endereço, ?acao=...&token=...): ping, statusVaga, prompt. Token nas Propriedades do script (TOKEN_PS) ou padrão no código; o mesmo token fica no PS Vagas (Configurações › Integrações).
+- Base: planilha **"PS Vagas - Base de dados"** (https://docs.google.com/spreadsheets/d/1wRb5bWbRb1RVCzbcVeO6tLlkQRZEILI_ARWuZxmRLCA/edit), abas Vagas e Matriz. Currículos: pasta **"PS Vagas - Currículos"**.
+- Publicar mudança de código: Implantar › Gerenciar implantações › lápis › Versão: Nova versão › Implantar (mesmo link). Escopo novo exige rodar uma função no editor (autorizar) e aceitar.
+
+## Fases (reorganizadas na v0.9)
+1. **Protótipo clicável**: feito (v0.9).
+2. **Captura de candidatos**: extensão LinkedIn, página de inscrição no ar, Gemini, link que fecha com a vaga, prompt do Drive. Fechando.
+3. **Cadastro e planejamento das vagas**: cadastro completo (feito na v0.9), cronograma a partir do Modelo_Cronograma, previsto x real, capacidade por recrutadora com Google Agenda, dashboards de planejamento e gestão. Em andamento, a desenhar juntas.
+4. **Versão publicada para o time**: tudo no Apps Script, login @pscontrata, perfis reais, base Google, Gmail e Agenda.
+5. **Monitoramento e controle financeiro**: D0, D15 e a cada ~30 dias até a garantia; motivos de saída; reposição; visão do financeiro. Substitui a planilha "Controle Geral e Monitoramento".
+6. **Banco único da PS** (Recrutei + YAPP + Indicações + monitoramento).
+7. **EligIA dentro do sistema**.
+8. **Painel de pré-seleção da 1ª lista** (ideia de 10/11, em aberto; definir com o time como e quando). Botão na vaga que abre um painel com todas as pessoas de Hunting / Inscrições ativas (principalmente hunting) para filtrar e puxar por headline, palavras-chave, tempo de experiência, senioridade, empresa etc., e mandar as escolhidas em lote para a próxima lista (ex.: WhatsApp). Depende dos dados de carreira da extensão (headline, experiências) e conversa com a EligIA (Fase 7) para filtros por significado.
+9. **Central de testes e integração com plataformas** (ideia de 10/11, refinamento para depois). Aba "Testes" no menu lateral: todos os testes, pessoas e resultados centralizados. Na ficha do candidato, aba Testes com duas opções: (a) teste externo, escolher e enviar pela plataforma integrada (primeira candidata: Vora; DISC etc.), resultado volta para o card; (b) teste aplicado ou de plataforma sem integração (TSP, BFP), subir resultado, escrever parecer e anexar arquivo, como hoje. Validar antes: a Vora tem API ou integração, custo, e como o resultado volta.
+
+## v0.9 (21/10/2026)
+- Menu: **Cadastro de vagas** (acima do Pipeline; o botão Nova vaga mora aqui) e **Monitoramento** (antes do Dashboard).
+- Abas da vaga: Detalhes da vaga · Planejamento da vaga · Hunt (antigo Rascunho) · Inscrições ativas (antiga Matriz) · Análise de teste · Kanban de candidatos · Pipeline da vaga.
+- Cadastro (6 seções): identificação; equipe (responsável + apoio); prazos (início SLA, SLA1 25 d, SLA2 30 d, garantia 45 d padrão; metas calculadas; datas reais); classificação (prioridade, Nova vaga/Reposição, C-level/Estratégica/Usual, Tradicional/Especialista, trimestre planejado, situação especial Abrindo/Aguardando cliente/Paralisada/Cancelada/Perda, Paola entrou?, problema do cliente obrigatório com SLA2 atrasado, observação); financeiro (só Master/Financeiro: faturamento % ou fixo, cobrar cancelamento, comissão sugerida 2,5% até 2 recrutadoras e 1,5% com mais, nada em reposição, nada com SLA2 atrasado salvo atraso do cliente); publicação.
+- Calculados: metas SLA1/SLA2, status SLA2 (Em andamento/Atrasado/Atingido + variações), status final, trimestre de entrada, aberta/fechada.
+- Reposição: escolhe a vaga reposta e copia todo o hunt e histórico para um card novo marcado como reposição (contratado da original vira rejeitado "contratado na vaga original").
+- Situação "Perda" move a vaga para Cancelada com motivo.
+- Planejamento da vaga: previsto x real (real automático do Hunt e do Kanban), alerta abaixo de 70%, datas do SLA, modelo do cronograma listado.
+- Dashboard com 4 abas: Pipeline das vagas, Planejamento das vagas, Gestão das vagas (1ª versão: KPIs, status SLA2, status final, classificação, trimestre), Monitoramento.
+- Monitoramento: estrutura (acompanhamento pós-admissão e controle financeiro) e lista de contratados com pontos D0/D15/D45...
+
+## v0.9.1 (21/10/2026)
+- Cadastro de vagas › **Importar planilha de planejamento** (só Master): lê o CSV da aba "Cadastro de Vagas" da planilha Planejamento Vagas PS (Arquivo › Fazer download › .csv). Casa cada linha com a vaga do PS Vagas por nome + cliente (pares mais parecidos primeiro), mostra prévia editável (casar, criar nova, ignorar) e o que conferir. Vagas casadas recebem datas, SLA, recrutadoras, classificações e financeiro; etapa do pipeline não muda. Linhas sem par viram vagas de histórico (origem "Planilha"). Reimportar não duplica (chave nome+cliente).
+- Teste com a planilha baixada em 21/10: 72 linhas, 20 casadas, 52 novas, 17 para conferir (12 com status ATINGIDO e fechamento depois do SLA2; SLA formatado como data; data em 2028; sem início).
+- Campos novos: "Status do SLA2 fixado à mão" (renegociado) e "Vale para o atingimento de SLA?". Gestão usa a regra do Data Studio: atingidas ÷ (concluídas + abertas com SLA2 vencido), sem reposição e sem não válidas; meta 80%.
+- Atingimento no teste: 34% pelas datas e 50% com o status da planilha (Data Studio mostrava 65,22% com seus filtros). A diferença é a decisão em aberto "critério de SLA atingido".
+- Recrutadoras: IM Isabela Monteiro (Bela), MM Mariana Makaluf (Mari), MG Maria Eduarda Gomes (Duda); LS/RC/LA supostas Luana/Regina/Lívia (inativas, confirmar); Victtoria inativa.
+
+## v0.10 e extensão v0.3 (03/11/2026)
+- Base limpa (uma vez por navegador): ficaram só Gerente Financeiro TESTE e Gestor de Controladoria e Contabilidade TESTE (Alfa Holding) e Engenheiro de Planejamento TESTE (Construtora Exemplo). Cópia completa de antes (inclui Hunt da Headhunter Sênior) em Configurações › Dados e backup. Motivo: evitar duplicidade quando os dados da YAPP forem importados.
+- Backend Apps Script publicado como versão 2 (03/11, 12:32): API ativa (statusVaga funciona). A leitura do prompt pelo Drive ainda dá erro de permissão de Docs: falta a Gabu rodar a função `autorizar` no editor e aceitar.
+- Extensão "Captura LinkedIn · PS Contrata" v0.3: aba azul "+" dentro do perfil; lê topo, Sobre, experiência completa (páginas "ver tudo" num quadro invisível, duas por vez), formação, certificados, idiomas, competências e contato (abre e fecha a janela de contato). Painel para conferir e escolher a vaga; entra no Hunt com a carreira completa na ficha (aba "Carreira (LinkedIn)"). Nome do sistema vem do próprio sistema (troca de nome não exige nova extensão).
+- LinkedIn mudou o layout em 2026 (classes embaralhadas, sem h1); a leitura usa estrutura e texto, não classes. Validado em perfis públicos reais (topo, experiência, formação, contato) e em teste automatizado completo.
+- Distribuição hoje: .zip + "Carregar sem compactação" (grátis). Para instalar com um clique e atualizar sozinha: Chrome Web Store como privada para o domínio, taxa única de US$ 5 da conta de desenvolvedor + política de privacidade.
+- v0.3.1 (03/11): corrigido painel em branco (perfil com acento no endereço + troca de URL ao abrir o contato). **Gabu instalou e validou a captura em perfil real no mesmo dia.**
+- Limite estrutural: a extensão entrega no sistema aberto no mesmo computador; para o time usar com base comum, falta a Fase 4 (ou um passo intermediário: gravar capturas na base Google).
+
+## v0.11 (03/11/2026) · Planejamento da vaga
+- Segmento ganhou "Outros (escrever)"; o texto vira opção da lista.
+- Cronograma da vaga editável: uma linha por tarefa (macrotarefa saiu da tela); colunas posição, tarefa, data, quantidade, quem executa. Incluir, excluir, inserir abaixo, mover arrastando, digitando a posição ou com ↑↓. "Quem executa" = responsáveis da vaga (recrutadora + apoio) e EligIA "por ordem de" uma delas. Data e quantidade opcionais.
+- "Gerar pelo modelo": 33 linhas a partir do Modelo_Cronograma, Hunting em 5 linhas (12 perfis/dia), Busca ativa e Triagem em 3, datas em dias úteis a partir do início do SLA, SLA1/SLA2 nas metas.
+- Topo: Previsto x real (com as datas da vaga compactas embaixo) e, ao lado, Agenda das responsáveis: calendário do mês (navega meses, "Hoje"), liga/desliga cada pessoa, mostra tarefas do cronograma e compromissos do Google; clicar no dia abre o detalhe.
+- Backend v0.4 salvo no editor (ação `agenda`: lê CalendarApp das agendas @pscontrata compartilhadas com a Gabu). Publicação da nova versão bloqueada para o Claude (deploy de produção): Gabu roda `autorizar` e publica a versão nova.
+- Backend v0.4 publicado pela Gabu em 03/11; agenda testada em 04/11: 342 compromissos de novembro lidos (Bela, Mari, Gabu), nenhuma agenda sem acesso.
+- E-mails: isabela@ = Bela, mariana@ = Mari, gabriela@, paola@. **Duda saiu da PS** (04/11): inativa, fica só no histórico.
+- **Regra do SLA (04/11):** dias corridos; se a meta cair em sábado, domingo ou feriado, vai para o próximo dia útil. Feriados: nacionais (inclui Carnaval seg/ter, Sexta-feira Santa, Corpus Christi, 20/11) + Belo Horizonte (15/08 e 08/12), calculados para qualquer ano.
+- Próximo no planejamento: gerar o cronograma olhando a agenda e a carga das outras vagas (capacidade por pessoa), integração com a Agenda de Vagas.
+
+## v0.12 (04/11/2026) · Cadastro de pessoas
+- Configurações › Usuários e permissões: nome, apelido, e-mail (só @pscontrata.com.br, sem repetir), área, perfil, agenda, situação. Suspender (mantém histórico) ou excluir (só quem não está em nenhuma vaga).
+- Área Headhunter (ou perfil Recrutador) com e-mail = entra sozinha na agenda do Planejamento da vaga; teste automático ao salvar e botão "Testar" (Agenda ligada / Sem acesso / Erro).
+- Previsto x real (v0.12.1): o previsto sai sozinho do cronograma (soma das quantidades das linhas Hunting, Primeiras e Segundas entrevistas, Dinâmica, SLA1), com período previsto (primeira – última data), previsto total, previsto até hoje, real até hoje e situação (vermelho abaixo de 70% do previsto até hoje). Campos manuais saíram.
+- Agenda para apresentar o planejamento (v0.12.2): cada tarefa aparece uma vez por pessoa, na cor dela, com rótulo curto e quantidade (Hunting-6, E1-3, E2-2, Dinâmica-3, Apresentação cliente). Botão "Destacar só a vaga" deixa os compromissos do Google bem clarinhos.
+- Quantidade do cronograma passou a ser **por pessoa** (o previsto multiplica pelo número de executoras); o modelo divide o funil entre a dupla (Hunting 5 linhas de 6 cada, E1 em 3 dias de 3, E2 em 3 dias de 2, Dinâmica 3). SLA1 é marco da dupla (3 no total, não multiplica).
+- v0.12.3: cronograma com coluna **Real** por linha (automático para Hunting, Triagem, Busca ativa, E1, E2, Dinâmica e SLA1, lido pela data e por quem fez; manual para as demais) e campo **Observação** em cada linha. Triagem = inscrições ativas avaliadas (aprovadas ou descartadas); Busca ativa = selecionadas na triagem. Previsto x real ganhou as linhas Triagem e Busca ativa.
+- "Entrevista online" virou "Apresentação para o cliente" no modelo e nos cronogramas existentes.
+- Planejamento: responsáveis da vaga aparecem ligadas; demais headhunters ficam disponíveis como "outras headhunters" (desligadas, um clique para ver).
+
+## v0.12.4 (04/11/2026) · Filtros
+- Ano, mês, situação, headhunter, cliente, vaga (e segmento e unidade no pipeline e cadastro) aceitam várias escolhas ao mesmo tempo, no pipeline, no cadastro e no dashboard.
+- Filtro de headhunter mostra só pessoas ativas e pega vagas em que ela é responsável ou apoio.
+
+## v0.13 (05/11/2026) · Hunting / Inscrições ativas dentro do Kanban (feedback do time)
+- Sub-abas Hunting e Inscrições ativas saíram da vaga. Viraram a **1ª lista fixa do Kanban de candidatos**, "Hunting / Inscrições ativas", em todas as vagas e qualquer modelo (desenhada antes da 1ª coluna do modelo; editar ou trocar o modelo não a remove). Aparece travada no topo em Configurações › Kanban e em "Colunas desta vaga".
+- Captura da extensão, "+ Pessoa", banco de indicações e inscrições da página caem direto nessa lista. Card com origem (Hunting, Inscrição, Indicação), status editável no card (mesma lista e cores de Configurações › Status do hunting), aviso de falta de telefone e de inscrição incompleta. Status vermelho = "não segue" (esmaecido, aparece com "Mostrar rejeitados").
+- Sai da lista: status "Ok · movido para o Kanban" (vai para a 1ª coluna do modelo) ou arrastar para qualquer coluna (regra do telefone vale). Arrastar de volta devolve à lista, com histórico.
+- Filtro por origem no topo do Kanban (botões com contagem; a dica mostra quantos estão na 1ª lista e nas etapas seguintes). Filtro por status dentro da lista. Botão "Tabela" abre a antiga visão em tabela (Hunting e Inscrições) por cima, para edição em massa.
+- Dados não mudaram: previsto x real, pipeline da vaga e downloads contam igual.
+- Ordem combinada: 1ª Hunting / Inscrições ativas (fixa), 2ª WhatsApp (Gabu cria no modelo), 3ª Entrevista 1; o resto varia por modelo.
+
+- v0.13.1 (05/11): Triagem e Busca ativa saíram do modelo do cronograma ("Gerar pelo modelo" agora faz 31 linhas) e do quadro Previsto x real (ficam Hunting, E1, E2, Dinâmica, SLA1). Linhas com esses nomes em cronogramas já gerados continuam lá como tarefas manuais.
+
+## v0.14 (05/11/2026) · Inscrições da página entram no sistema
+- Problema: a página de inscrição gravava na planilha "PS Vagas - Base de dados" (aba Matriz), mas o protótipo nunca lia essa aba. Teste do time em 05/11: 4 inscrições na PS000134 "vaga teste" (Gabu 2x, Bela, Agata) estavam na planilha e não apareciam.
+- Backend v0.5: nova ação `inscricoes` (só leitura da aba Matriz, com token). Precisa colar o Code.gs novo e publicar nova versão (mesmo link).
+- Protótipo v0.14: busca as inscrições ao abrir, a cada 5 min e no botão "Buscar inscrições" da lista Hunting / Inscrições ativas. Não duplica (id da inscrição; mesma pessoa com mesmo e-mail ou LinkedIn na mesma vaga vira registro no histórico do card existente). Inscrição de vaga que não existe naquele navegador é ignorada.
+- Limite até a Fase 4: cada navegador importa para a sua própria base local; a vaga precisa existir (mesmo código) no navegador que vai receber.
+
+## v0.15 (10/11/2026) · Estabilidade do formulário e datas do SLA
+- Bug grave relatado pela Gabu: cadastro de vaga apagado no meio da digitação. Causa: a busca automática de inscrições (v0.14, a cada 5 min) e a leitura do prompt do Drive redesenhavam a tela, e o formulário voltava ao que estava salvo.
+- Correção: segundo plano não redesenha com formulário aberto ou campo em edição (espera fechar); se houver redesenho, o que foi digitado e o foco voltam; cadastro de vaga guarda rascunho a cada tecla neste navegador, pergunta antes de fechar sem salvar (×, Cancelar) e oferece "Recuperar o que eu estava escrevendo" ao reabrir; fechar a aba com cadastro aberto avisa.
+- Regra fixa daqui em diante: nada apaga o que a pessoa está digitando, e nada apaga dado sem perguntar.
+- Prazos no cadastro: Início · SLA1 (dias) · Data do SLA1 e SLA2 (dias) · Data do SLA2, calculadas na hora (dias corridos; sábado, domingo ou feriado vai para o próximo dia útil) e editáveis. Ajuste à mão fica gravado (sla1Meta/sla2Meta) só se diferente da calculada, com registro no histórico e link "voltar para a calculada". Todo o sistema (planejamento, status, dashboards) usa a data ajustada.
+- Exemplo: início 11/11/2026 → SLA1 25 dias = 06/12 (domingo) → 07/12; SLA2 30 dias = 11/12.
+
+## v0.16 (10/11/2026) · Critério do SLA2 e decisões
+- **Critério do SLA2 (decidido pela Gabu):** vale a data. Proposta feita e aceita até a data do SLA2 = Atingido; passou da data sem contratação = Atrasado (automático). Exceção quando o atraso é do cliente (enrolou, viajou): a vaga é marcada à mão como Atingido, sempre com justificativa escrita (ex.: Agro Lambda Gestor de Confinamento, Alfa Holding Coord. FP&A, shortlist entregue e cliente atrasando).
+- Cadastro ganhou o bloco "Status do SLA2": Automático pelas datas / Atingido / Atrasado, mostra o resultado automático ao lado e exige justificativa quando à mão (gravada na vaga e no histórico). Corrigido: o campo de status fixado à mão e "Vale para o atingimento" (v0.9.1) não apareciam no formulário; e salvar com campo obrigatório faltando não grava mais pedaços do cadastro.
+- LS, RC, LA = Luana Souza, Regina Costa, Lívia Andrade (recrutadoras antigas que aparecem nas vagas da YAPP; nomes confirmados pelos comentários do Banco de Talentos). Ficam suspensas, só no histórico.
+- Nome da plataforma: PS Vagas por enquanto (Elegível e outros em aberto). **Atualizado em 01/12: Plataforma Kanban de Vagas.**
+- IA: começar com o Gemini do Workspace (uso manual, copiar e colar, como o botão "Copiar para o Claude"). IA automática dentro do sistema exige Vertex AI (Google Cloud, pago por uso, sem treino com os dados); decidir quando precisar.
+- Fase 3 restante (capacidade por pessoa, dashboards, fluxo financeiro): refinar com as meninas.
+- Planejamento da vaga tem que ser feito pelas meninas, não pela Gabu; isso reforça a Fase 4 como prioridade.
+
+- v0.16.2 (10/11): backend v0.5 publicado pela Gabu e validado (4 inscrições da vaga teste entraram no Kanban). Corrigido: salário digitado como texto ("1000 + va 420 + plano...") virava "R$ 1.000.420"; agora aparece o texto como foi escrito.
+- **Decidido (10/11):** depois que as meninas usarem o PS Vagas, a Agenda de Vagas para de ser atualizada; planejamento só no PS Vagas.
+- **Decidido (10/11):** IA paga via Vertex AI (Google Cloud) deve ficar pronta na Fase 4 para ligar após a publicação, se o custo for baixo. Estimativa com Gemini 2.5 Flash (US$ 0,30 por 1M tokens de entrada, US$ 2,50 de saída, tabela de 10/11/2026): parecer ~US$ 0,01; busca da EligIA lendo ~100 perfis ~US$ 0,03 a 0,04; uso típico do time na casa de US$ 10 a 20 por mês. Sem cota grátis no Vertex.
+- Nomes: nunca mostrar iniciais de pessoas; sempre nome (ou apelido).
+
+- v0.17 (10/11): Planejamento da vaga com barra arrastável entre Previsto x real e Agenda das responsáveis (padrão 38% / 62%, duplo clique volta ao padrão, posição lembrada no navegador). Nomes de quem saiu sem "(saiu)" no nome (o chip mostrava "saiu"); continuam suspensas.
+- Vaga real em teste: **Executivo de Prospecção** (cadastrada pela Gabu em 10/11, etapa Abertura da vaga, Bela e Mari; responsável pode trocar entre as duas). Planejamento gerado pelo modelo, a revisar com as meninas.
+
+## v0.18 (10/11/2026) · Modelo de cronograma revisto com a Gabu + pontos de atenção
+- **Regras do modelo (Gabu, vaga Executivo de Prospecção):** início do SLA = passagem de bastão (não vira tarefa). Estudo sobre o processo no dia útil anterior ao início. D+1: preenchimento do planejamento, abrir vaga nas plataformas, documento p/ MKT, postar e divulgar, **fazer estudo de mercado** (novo). D+2: **apresentar estudo de mercado e planejamento** (novo) e começa o Hunting (5 dias, 6 por pessoa = 60 com duas). E1 a partir do 3º dia de hunting, feita só pela responsável (2, 3, 2, 3, 3 = 13); E2 pela apoio (2, 2, 2, 1 = 7); definição de case D+6; dinâmica pela apoio (3 + 2 = 5); análise dos candidatos e pedido de agenda ao cliente D+12; apresentação ao cliente 3 em D+15 e 2 na data do SLA1 (shortlist = 5); SLA1 e SLA2 são marcos (só data, cinza, sem quantidade nem executora); relatório final SLA2 + 2 dias úteis.
+- **EligIA não conta no previsto** (é o mecanismo do hunting, traz 20 por rodada; as meninas validam ao menos 6 cada por dia). "Por ordem de" ganhou "a decidir". Corrigido o hunting de 84 (somava a EligIA).
+- Previsto com quantidade por pessoa lado a lado (ex.: Bela 6 · Mari 6, total 12); Real mostra "feito de previsto". Apresentação ao cliente conta para a dupla. Indicador Shortlist passa a ser "apresentados ao cliente". Nomes de entrevista aceitos com variações (Entrevista 2, 2ª entrevista).
+- Data em fim de semana ou feriado fica marcada em vermelho na linha.
+- **Pontos de atenção do planejamento** (fim da aba, com atalho no topo): por pessoa e dia, horas livres (jornada − almoço − compromissos do Google) contra horas das tarefas (1h por tarefa; 1h por entrevista, dinâmica ou apresentação; 1h de validação do hunting por dia; 15 min para abrir vaga/documento/divulgar). Avisa também férias/folga o dia todo, dia não útil, tarefa sem executora, tarefa antes do início e entrevistas depois do SLA1. Jornadas editáveis no painel: Bela 8h–16h, Mari 8h–18h, almoço 12h–13h.
+- Agenda: "+N ver tudo" e "ver dia" levam ao detalhe do dia. Leitura da agenda não redesenha mais a tela enquanto alguém digita no cronograma (era a instabilidade relatada).
+
+## v0.19 (10/11/2026) · Desfazer, histórico de 5 dias, Excel do cronograma
+- **↶ Desfazer / ↷ Refazer** no topo (e Ctrl+Z fora de campo de texto): até 40 passos na sessão.
+- **Histórico de 5 dias** neste computador (IndexedDB): cópia a cada 10 min de uso com alteração, ao abrir o sistema e sempre antes de ações grandes (refazer cronograma pelo modelo, voltar versão, restaurar backup). Botão "Histórico" no topo volta o sistema inteiro (o estado atual vira cópia antes). No Planejamento, **"Versões do cronograma"** volta só o cronograma daquela vaga.
+- Pontos de atenção: **"Conferir de novo"** relê a agenda do Google e mostra antes x agora (quantos pontos, resolvidos, novos, lista). Toda mudança no cronograma já é gravada e reconferida na hora.
+- **"Baixar em Excel"** no cronograma: posição, tarefa, observação, data, dia da semana, dia útil, quem executa, EligIA por ordem de, previsto total e por pessoa, real, tipo (marco/da dupla).
+- Lembrete da Gabu (10/11): o planejamento tem que ir para as meninas; reforça começar a Fase 4.
+
+## v0.20 (01/12/2026) · Plataforma Kanban de Vagas: visual claro, menu recolhível e EligIA etapa 1
+- **Nome oficial** em toda a tela: Plataforma Kanban de Vagas (título da aba, marca no menu "Kanban de Vagas · Plataforma · PS Contrata", rodapé, textos e nome enviado à extensão). Arquivo continua **ps_vagas_prototipo.html**: a extensão v0.3.2 só conversa com arquivos cujo nome contém "ps_vagas" (include_globs do manifest). Trocar o nome do arquivo exige extensão nova com o glob do nome novo. Os dados do navegador valem para qualquer nome de arquivo local (chaves internas "psvagas" mantidas de propósito). Não há link: o protótipo é um arquivo local até a Fase 4, quando vira link fixo de produção.
+- **Visual pelo manual de marca:** fundo off-white, menu lateral branco com item ativo em azul claro (#E8F1FB / #006DC7), marinho só no logo e títulos, cantos 10 a 16 px, sombra suave no lugar de borda dura, topo e painel da EligIA levemente translúcidos (blur só ali), modal com fundo esfumado.
+- **Menu recolhível:** botão "Recolher menu"; recolhido fica só com ícones e o nome aparece ao passar o mouse. Escolha lembrada no navegador.
+- **EligIA etapa 1 (sem IA, custo zero):** painel fixo à direita, botão "EligIA" no topo abre e fecha. Saudação + contexto da página; visão Meu / Time (Master abre em Time). "Seu dia": tarefas de hoje do cronograma, prazos de SLA nos próximos 3 dias úteis (ou vencidos), linhas abaixo do previsto nos últimos 7 dias, pontos de atenção do planejamento, pareceres pendentes (checklist da entrevista), inscrições sem status, candidatos parados há 5 dias ou mais. Cada item abre a vaga na aba certa. Dentro da vaga: chips Resumo desta vaga (SLA, funil, próximas tarefas), Quem está parado, Pontos de atenção, Meu dia. Campo de pergunta desligado até a etapa 2 (Vertex). Rodapé: "A EligIA orienta a decisão. A decisão é sua."
+- Vagas importadas da YAPP ou da planilha ficam fora das filas (histórico), como pedido no documento da SAM.
+- Fonte desta versão guardada em outputs/.fonte_kanban (base v0.19 + v22.js + v22.css + build.py); os módulos antigos v02 a v21 se perderam com o reinício do ambiente e estão consolidados na base.
+
+- v0.20.1 (01/12): nomes das pessoas na tela = só o primeiro nome (Isabela, Mariana, Gabriela); a inicial do sobrenome entra só quando duas pessoas têm o mesmo primeiro nome (Isabela M / Isabela S). Vale para recrutadoras no cadastro, no topo da vaga, no pipeline e nas planilhas. Tabela do cadastro mais compacta (letra 12 px, código e recrutadoras sem quebrar linha). Chips do planejamento e da agenda continuam com apelido (Bela, Mari) até a Gabu decidir.
+
+## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
+- A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
+- Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.
+
+## Decidido (acumulado)
+- Protótipo grava tudo no navegador do computador da Gabu (localStorage), com backup .json em Configurações › Dados e backup. Outros computadores só na Fase 4.
+- Trocar ou excluir modelo de Kanban não perde ninguém (coluna equivalente ou anterior; histórico). Estratégica E1+E2 é o modelo base protegido.
+- Paralisar ou cancelar pede motivo; paralisada/cancelada/finalizada fecham o link de inscrição.
+- Prompt do parecer lido do Drive (maior versão sem [OBSOLETO]); cópia v1.5 de reserva.
+- Hunt: recentes em cima, cabeçalho fixo, "Ok · movido para o Kanban" move na hora; telefone exigido com exceção.
+- Colunas próprias por vaga, coluna de reserva (ex.: Júnior), origem no card, busca no Kanban, Gerar parecer, rejeição esmaecida, Pipeline da vaga, "já está na PS", Pesquisa, Banco de indicações, filtros, perfis.
+
+## Em aberto
+- Desenhar juntas: cronograma da vaga e capacidade (Google Agenda de isabela@, mariana@, paola@, gabriela@), dashboards de planejamento/gestão/monitoramento, fluxo do financeiro.
+- Vagas antigas da YAPP não têm SLA real: aparecem como atrasadas pelo cálculo; precisam de data real ou importação da planilha de planejamento.
+- Confirmar se o "parecer" é o Briefing de Candidato.
+- Chave do Gemini (LGPD no plano gratuito); stack de dados da Fase 4.
+
+## Achados
+- YAPP: salário e pretensão aparecem R$ 0,00 nos cards.
+- Planilhas de hunting e de controle têm dados pessoais e financeiros sensíveis: não importar sem decidir perfis de acesso.
+- Dados digitados antes da v0.7 não foram gravados.

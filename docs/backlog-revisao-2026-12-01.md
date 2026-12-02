@@ -1,0 +1,79 @@
+# Plataforma Kanban de Vagas: revisão completa da Gabu (01/12/2026) · backlog organizado
+
+Fonte: revisão gravada da Gabu, tela por tela, em 01/12/2026 (protótipo v0.20). Cada item tem um código para ser citado. "Lote A" = ajustes no protótipo antes da Fase 4. "Fase 4" = entra na versão publicada. "Depois" = desenhar com o time.
+
+## Decisões tomadas na revisão
+- Nomes de pessoas: só o primeiro nome em toda a plataforma (inclusive planejamento e agenda); inicial do sobrenome só quando houver nomes repetidos (Isabela M).
+- "YAPP" sai da tela: vira "plataforma anterior".
+- Primeiras a usar a versão publicada: Bela e Mari. Paola pode entrar e ver (mexe pouco). Financeiro não entra por enquanto.
+- Guarda de dados de candidatos: 20 anos.
+- Prompt Mestre de EligIA: continua com o nome EligIA; atualizar o conteúdo para dizer que ela atua também na Plataforma Kanban de Vagas. Prompts ficam acessíveis em Configurações › IA e prompts.
+- Nova Fase 10: integração com o financeiro/comercial para "vagas para entrar" (o app de contratos do financeiro sabe antes quando a proposta é enviada e assinada; candidato tem ~10 dias para responder).
+- Máquina virtual (ZeroTier, não Tailscale): fica ligada 24/7 para o Claude executar tarefas mesmo com o computador da Gabu desligado e avisar por WhatsApp quando algo falhar. Não substitui nem tem relação com o Vertex.
+- Planejamento da vaga: Gabu já revisou; o próximo olhar é das meninas.
+- Gabu quer, no futuro, código no GitHub e API para conectar Claude, ChatGPT e outros sistemas (entrada e saída de dados). Decisão de arquitetura antes de começar a Fase 4.
+
+## Lote A · ajustes no protótipo
+**Geral**
+- A1. Menu recolhido: nome do item aparece na hora ao passar o mouse (hoje demora).
+- A2. Kanban do pipeline e Kanban de candidatos: ao mover um card, a tela fica onde estava (hoje volta para o início); mover mais leve. Translucidez só se não pesar.
+- A3. Qualquer card ou janela fecha ao clicar fora; se houve alteração não salva, pergunta antes.
+- A4. Primeiro nome em todo lugar (ver decisões).
+- A5. Trocar "YAPP" por "plataforma anterior" em toda a tela.
+- A6. Listas sempre em ordem alfabética (recrutadoras e demais listas).
+
+**Cadastro de vagas (lista)**
+- A7. Tirar o botão "Importar planilha de planejamento". Código da vaga numa linha só. Colunas redimensionáveis arrastando; padrão: Vaga e Cliente mais largos, Recrutadoras médio (cabe dois nomes).
+
+**Formulário da vaga**
+- A8.1 Identificação: título, cliente, segmento, senioridade, tipo de contratação, modelo de trabalho, vaga sigilosa e as opções de publicação (local, modelo, contratação) sobem para cá. Tirar "Unidade". Localização da vaga fica.
+- A8.2 Senioridade: trocar "Analista júnior/pleno/sênior" por "Júnior", "Pleno", "Sênior" (serve para advogado, engenheiro etc.); manter Especialista e cargos de liderança; incluir "Outro (escrever)". Tipo de contratação também com "Outro (escrever)". Tudo que for escrito em "Outro" entra na lista de Configurações (vale para todas as listas).
+- A8.3 Equipe: um campo "Recrutadora(s) responsável(is)", lista com várias escolhas (até 3, em ordem alfabética), sem "apoio conta para comissão". Ao lado: "Visível para" (todo o time ou só escolhidas).
+- A8.4 Prazos compactos, 4 colunas ou mais, campos do tamanho do conteúdo: Início · SLA1 (dias) · Data do SLA1 · SLA1 real / SLA2 (dias) · Data do SLA2 · SLA2 real · Garantia (dias).
+- A8.5 Classificação compacta (campos menores, mais colunas).
+- A8.6 Trimestre planejado automático pela data do SLA2 (meta); quando o SLA2 real é preenchido, mostra o trimestre real.
+- A8.7 Comissão mais visível: hoje está na seção "5. Faturamento e comissão" (só Master), com "Comissão a pagar" Automático/Sim/Não/Verificar seguindo a regra (reposição = não; não fechou = verificar; SLA2 vencido = não, salvo atraso do cliente = sim). Levar para perto do Status do SLA2 e deixar claro o fluxo "Verificar → Gabu valida → Sim/Não".
+- A8.8 Fechamento da vaga: candidato em "Contratado" já leva a vaga a Finalizada; propor preencher o SLA2 real com a data do movimento (editável) e pedir a observação de fechamento.
+
+**Ficha do candidato**
+- A9.1 Três colunas: (1) abas Perfil resumido | Carreira LinkedIn ou Currículo (o que a pessoa enviou); (2) Histórico · Entrevistas · Testes.
+- A9.2 Entrevistas: no topo botão "+ Anotação"; logo abaixo o checklist (já preenchido se houver); anotações em lista, a mais nova em cima (triagem, E1, E2, case, retorno do cliente...). Cada anotação abre para leitura ao clicar, recolhe, tem altura ajustável pelo canto e vira edição ao clicar em editar. Dá para ler as anteriores enquanto escreve a nova.
+- A9.3 Checklist em Configurações: só "aparece" e "obrigatório" (sem separar E1/E2).
+
+**EligIA (painel)**
+- A10.1 Primeira opção e padrão em toda página: "Conversar com a EligIA" (campo em branco estilo chat: "Boa tarde, Gabu. Como posso ajudar?"). Responder de verdade depende da IA ligada (etapa 2); até lá, avisa.
+- A10.2 Cards do "Seu dia" recolhem e expandem; caminho de volta depois de clicar num item.
+
+**Banco de talentos**
+- A11. Filtros com várias escolhas: ano, vaga; cargo; empresa atual; cidade/local; faixa de salário e de pretensão (de… até…); origem (Recrutei, plataforma anterior, SAM, Indicação, Kanban de Vagas). Busca livre continua.
+
+**Banco de indicações**
+- A12. Indicação entra no banco de talentos com a tag "Indicação" (no lugar da vaga), com cargo, empresa e cidade.
+
+**Dashboard**
+- A13. Filtros novos: classificação da vaga (Usual/Estratégica/C-level), tipo (Nova vaga/Reposição), classificação do cliente. Totais mostram vagas ativas por padrão. Refazer o gráfico "vagas por mês de abertura".
+
+**Configurações**
+- A14.1 Kanban: ao duplicar modelo e salvar igual ao original, perguntar se vai mudar algo.
+- A14.2 Modelos de e-mail: lista/filtro por título no topo, novo modelo, excluir com confirmação.
+- A14.3 IA e prompts vira biblioteca: lista com filtro de todos os prompts (parecer, e-mails, busca/hunting, pipeline, dossiê do candidato, dossiê do cliente, atualização, kickoff, template Ibra...), "adicionar" e "buscar versão vigente no Drive"; conferência automática a cada 20 dias.
+- A14.4 "Fases do projeto" sempre como último item do menu de Configurações.
+- A14.5 Botão "Instalar extensão do LinkedIn" no topo do Pipeline (ao lado de Quadro/Lista/Baixar planilha), com passo a passo.
+
+**Minha área**
+- A15. Campo temporário "Feedback da plataforma" (texto e print), para as meninas registrarem o que querem mudar; a resposta padrão é "recebido, vamos avaliar".
+
+## Fase 4 (entra na versão publicada)
+- Primeiro acesso / Meu cadastro: a pessoa recebe o link, já vê nome e e-mail, completa os dados (telefone, link do WhatsApp) e conecta Drive, Agenda e Gmail (etapa de "plugins").
+- Gmail da PS para envio de feedback e e-mails dos modelos.
+- API de entrada e saída com token (Claude, ChatGPT, outros sistemas leem e escrevem com permissão).
+- Código versionado no GitHub (decisão de arquitetura: ver resposta de 01/12).
+- "Ver como" só para Master.
+
+## Fase 6 (banco único)
+- Importar Recrutei no formato da plataforma (vagas, candidatos, recrutadora, cliente, comentários; sem e-mail/telefone quando não houver), plataforma anterior e SAM; cada pessoa com a origem marcada. O banco de talentos deixa de depender da planilha externa.
+
+## Depois (desenhar com o time)
+- Monitoramento (sentar com calma).
+- Dashboard completo de planejamento/gestão.
+- Pesquisa da EligIA com a base toda (etapas 2 e 3 do plano da EligIA).
