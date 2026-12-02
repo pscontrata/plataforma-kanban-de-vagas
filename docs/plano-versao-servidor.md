@@ -1,0 +1,65 @@
+# Versão servidor: plano por fases
+
+Decidido com a Gabu em 02/12/2026. A plataforma deixa de gravar no navegador e passa a ter servidor (back-end), tela (front-end) e banco de dados, com o código no GitHub (público, sem dados reais nem credenciais) e o sistema rodando numa VPS Ubuntu. Substitui o caminho do Apps Script descrito em `fase-4-plano-e-decisoes.md`; as regras de lá continuam valendo (dois endereços, backup diário, voltar versão, login @pscontrata).
+
+## Decisões
+| Ponto | Decisão | Motivo |
+|---|---|---|
+| Tela | A tela atual continua; passa a gravar no servidor. Reorganizada aos poucos depois. | Tudo o que a Gabu já aprovou fica; é o caminho mais rápido para Bela e Mari usarem. |
+| Servidor | Node.js 22 (LTS) com Fastify | Mesma linguagem da tela (JavaScript): um código só para manter. |
+| Banco | PostgreSQL 16 | Gratuito, robusto, aguenta o banco de talentos (Recrutei, plataforma anterior, SAM) e busca por texto. |
+| Login | Conta Google @pscontrata.com.br, só quem está em Usuários | Ninguém cria senha; sair da PS = tirar da lista. |
+| Na VPS | Ubuntu 24.04 LTS, Docker Compose (banco + servidor + Caddy) | Instala igual em qualquer VPS; Caddy coloca o cadeado (HTTPS) sozinho. |
+| Endereço | Subdomínio da PS, ex.: `vagas.pscontrata.com.br` e `teste.vagas.pscontrata.com.br` | Precisa de um registro no DNS da PS (passo a passo na fase S4). |
+| VPS | Ainda não contratada: indicação na fase S4 | Tamanho sugerido: 2 vCPU, 4 GB de memória, 80 GB de disco, data center no Brasil (LGPD). |
+| Segredos | Só no `.env` da VPS e nos Secrets do GitHub | Nada de credencial no repositório. |
+
+## Como os dados ficam guardados
+- Cada vaga, candidato, indicação, usuário e configuração é um registro com número de versão. Duas pessoas mexendo ao mesmo tempo: quem salva por último é avisada, e nada do que ela digitou se perde.
+- Toda alteração gera uma linha de histórico (quem, quando, antes e depois). Nada é apagado de verdade: excluir marca como excluído. Atende "nunca perde histórico".
+- Vaga sigilosa e salário são filtrados no servidor: quem não pode ver não recebe o dado.
+- Guarda dos dados de candidatos: 20 anos (decisão da Gabu).
+
+## Fases
+Cada fase termina com algo que a Gabu vê funcionando e aprova antes da próxima.
+
+**S0 · Preparação** (este computador)
+- Instalar Node.js e PostgreSQL neste computador (o Windows vai pedir permissão).
+- Organizar o repositório: `web/` (tela), `server/` (servidor), `deploy/` (VPS). O protótipo atual continua funcionando como está.
+- Entrega: servidor de teste rodando aqui, mostrando a tela atual.
+
+**S1 · Banco de dados e servidor**
+- Tabelas, migrações (mudança de estrutura sempre por script), API para ler e gravar cada tipo de registro, histórico de alterações.
+- Testes automáticos do servidor.
+- Entrega: a API grava e devolve vagas e candidatos; histórico registrado.
+
+**S2 · Login e permissões**
+- Entrar com Google (@pscontrata), lista de Usuários, perfis (Master, Recrutador…) aplicados no servidor; "Ver como" só para Master.
+- Entrega: cada pessoa entra com a própria conta e só vê o que pode.
+
+**S3 · Tela atual ligada ao servidor**
+- A tela grava no servidor em vez do navegador: salva só o que mudou, mostra o que as colegas alteraram, avisa conflito sem perder o que está sendo digitado. Rascunho local continua como proteção.
+- Importar os dados de hoje (backup .json do navegador da Gabu) para o banco.
+- Entrega: Gabu usa a plataforma pelo servidor, aqui no computador, com os dados dela.
+
+**S4 · VPS e endereço**
+- Contratar a VPS (comparação de provedores com preço do dia). Segurança: acesso só por chave, sem login de root, firewall, bloqueio de tentativas, atualizações automáticas.
+- Docker Compose com banco, servidor e Caddy; registro no DNS da PS; HTTPS.
+- Backup diário do banco (30 diárias + 12 mensais), com cópia fora da VPS; teste de restauração.
+- Entrega: plataforma no ar em `vagas.pscontrata.com.br`, com backup funcionando.
+
+**S5 · Publicação pelo GitHub**
+- A cada envio ao GitHub: testes automáticos. Publicação no endereço de teste e, com aprovação da Gabu, na produção. Voltar para a versão anterior em um clique.
+- Entrega: versão nova vai ao ar sem ninguém entrar na VPS.
+
+**S6 · Integrações**
+- Extensão do LinkedIn gravando direto no servidor; página de inscrição (sai do Apps Script); Primeiro acesso / Meu cadastro com Drive, Agenda e Gmail; envio de e-mail pelo Gmail da PS.
+- Entrega: captura e inscrição chegando sozinhas na vaga.
+
+**S7 · Time usando**
+- Liberar Bela e Mari; campo "Feedback da plataforma" (A15) para elas registrarem o que querem mudar.
+
+**Depois** (ordem a combinar): banco de talentos com Recrutei, plataforma anterior e SAM, e a busca; IA da EligIA (Vertex ou Claude); API de entrada e saída para outros sistemas; integração com o financeiro/comercial (Fase 10).
+
+## E o Lote A?
+Os itens pequenos que faltam (Kanban que não volta ao início, modelos de e-mail, código da vaga) podem entrar já, porque a tela continua a mesma. Os maiores (ficha do candidato, filtros do banco de talentos, EligIA conversando) ficam para depois da S3, para serem feitos uma vez só, já com dados no servidor.
