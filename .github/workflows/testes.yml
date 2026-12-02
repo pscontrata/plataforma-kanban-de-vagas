@@ -25,14 +25,14 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U kanban_app" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: A tela montada (app/dist) está atualizada com app/src
         run: |
           python3 app/build.py
           git diff --exit-code app/dist || (echo "Rode python3 app/build.py e envie o app/dist atualizado." && exit 1)
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -44,7 +44,7 @@ jobs:
           DATABASE_URL_TESTE: postgres://kanban_app:so_para_teste@localhost:5432/kanban_vagas_teste
         run: |
           npm ci
-          node --test --test-concurrency=1 test/
+          node --test --test-concurrency=1 "test/*.test.js"
 
       - name: A imagem do servidor monta
         run: docker build -f deploy/Dockerfile -t kanban-app:teste .
