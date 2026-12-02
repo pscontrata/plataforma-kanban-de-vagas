@@ -158,6 +158,17 @@ Módulo `app/src/v0.22_cadastro.js` + `.css`. O formulário só tem os campos mu
 - Testado no Chrome (Playwright): sem erro; coluna "Vaga" de 93 para 173 px, mantida depois de redesenhar; marcar 3 recrutadoras e salvar grava a principal + 2 de apoio e reabre com as 3 marcadas; 4ª recusada; texto digitado continua depois de redesenhar; vaga nova abre com quem está usando já marcada.
 - Ainda do formulário, para as próximas partes: A8.2 (senioridade Júnior/Pleno/Sênior e "Outro"), A8.6 (trimestre automático), A8.7 (comissão perto do Status do SLA2), A8.8 (fechamento da vaga) e, na lista, A7 tirar o botão "Importar planilha de planejamento".
 
+## v0.23 (02/12/2026) · Formulário da vaga, parte 2 (A3, A7 botão, A8.2, A8.6, A8.7, A8.8)
+Módulo `app/src/v0.23_formulario.js` + `.css`.
+- **A3 · clicar fora fecha a janela:** só fecha quando o clique começa e termina fora da janela (selecionar texto e soltar fora não fecha). Se nada foi mexido, fecha direto; se algo foi mexido, pergunta "fechar sem salvar?". No cadastro da vaga usa a mesma pergunta do ×, e o que foi escrito continua guardado como rascunho.
+- **A7 · botão "Importar planilha de planejamento"** sai da lista do cadastro.
+- **A8.2 · senioridade:** "Analista júnior/pleno/sênior" viram "Júnior/Pleno/Sênior" (na lista, nas vagas e nos indicadores). Senioridade e tipo de contratação têm "Outro (escrever)"; o texto escrito vira opção da lista para as próximas vagas.
+- **A8.6 · trimestre de entrega automático:** calculado pela data do SLA2 (meta); quando o SLA2 real é preenchido, passa a valer o real. Aparece no formulário como informação e muda na hora ao mexer nas datas. O trimestre escolhido à mão antes da v0.23 fica guardado (`triEntregaAntigo`) e sai numa coluna própria da planilha.
+- **A8.7 · comissão junto do Status do SLA2:** seção "Status do SLA2 e comissão", com a explicação: Automático segue a regra; Verificar → a Gabu valida → Sim/Não. Só aparece para quem vê o financeiro.
+- **A8.8 · fechamento da vaga:** ao mover uma candidata para Contratado numa vaga sem SLA2 real, abre a janela "Fechamento da vaga" com SLA2 real (hoje como sugestão) e observação; "Agora não" fecha sem mudar nada. O fechamento entra no histórico da vaga. Campo "Observação de fechamento" também no formulário.
+- **Correção:** vaga cuja recrutadora não estava na lista de pessoas (ex.: inativa) não salvava ("recrutadora é obrigatória"); agora a pessoa aparece marcada.
+- Testado no Chrome (Playwright): sem erro no console; testes da v0.21 e v0.22 repetidos sem erro.
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.

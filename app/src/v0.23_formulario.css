@@ -1,0 +1,8 @@
+/* ===== v0.23 · trimestre de entrega automático ===== */
+#fv .triAuto{display:flex;flex-direction:column;gap:1px;min-height:34px;padding:5px 11px;border-radius:10px;background:#F2F5F9;border:1px solid var(--line)}
+#fv .triAuto b{color:var(--graf);white-space:nowrap;font-size:13px}
+#fv .triAuto .mini{font-size:11px}
+/* A8.7: comissão junto do Status do SLA2 */
+#fv .grid3.comissaoV23{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FAF9F6;border:1px solid var(--line)}
+#fv .comissaoV23 .fluxoCom .mini{line-height:1.5}
+#fv .comissaoV23 label.row{grid-column:1/-1}

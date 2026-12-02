@@ -2,6 +2,15 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.23 · 02/12/2026 · Formulário da vaga
+- A3: clicar fora de uma janela fecha; se algo foi mexido, pergunta antes "fechar sem salvar?".
+- A7: sai o botão "Importar planilha de planejamento" do cadastro.
+- A8.2: senioridade simplificada (Júnior, Pleno, Sênior); senioridade e tipo de contratação aceitam "Outro (escrever)".
+- A8.6: trimestre de entrega automático pela data do SLA2 (meta, e real quando preenchida). O valor escolhido à mão antes fica guardado e vai na planilha.
+- A8.7: comissão junto do Status do SLA2, com explicação de como funciona.
+- A8.8: ao mover candidata para Contratado, a plataforma pede o fechamento (SLA2 real e observação). Campo "Observação de fechamento" no formulário.
+- Correção: vaga com recrutadora fora da lista (ex.: inativa) voltou a salvar.
+
 ## v0.22 · 02/12/2026 · Cadastro de vagas
 - A7: colunas da lista do cadastro com largura ajustável (arrastar a borda do título; duplo clique volta ao padrão).
 - A8.1: Identificação em 4 colunas, com "Visível para", vaga sigilosa e as opções de publicação; "Unidade" sai da tela.

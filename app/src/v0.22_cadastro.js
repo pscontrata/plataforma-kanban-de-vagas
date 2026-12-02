@@ -54,6 +54,11 @@ function arrumaFormVaga(){const fv=document.getElementById('fv');if(!fv||fv.data
 // A8.3: as caixas antigas (responsável + apoio) continuam no formulário, escondidas, e são elas que vão para o salvar.
 // A principal é a que já era responsável pela vaga, se continuar marcada; senão, a primeira em ordem alfabética.
 function equipeUnica(fv,hEq){const gEq=hEq&&hEq.nextElementSibling;const sel=fv.querySelector('select[name="recrutador"]');if(!gEq||!sel)return;
+  // v0.23: quem já está na vaga aparece sempre, mesmo fora da lista (ex.: pessoa inativa); sem isso o salvar recusava a vaga
+  const vg=fv.dataset.vid?vagaById(fv.dataset.vid):null;
+  if(vg){[vg.recrutador,...(vg.apoio||[])].filter(Boolean).forEach(id=>{if(![...sel.options].some(o=>o.value===id)){const o=document.createElement('option');o.value=id;o.textContent=nomePessoa(id);sel.appendChild(o);}});
+    if(vg.recrutador&&!sel.value&&!sel.dataset.sujo){sel.value=vg.recrutador;[...sel.options].forEach(o=>o.defaultSelected=o.value===vg.recrutador);}
+    (vg.apoio||[]).forEach(id=>{if(![...fv.querySelectorAll('input[name="apoio"]')].some(c=>c.value===id)){const c=document.createElement('input');c.type='checkbox';c.name='apoio';c.value=id;c.checked=true;c.hidden=true;gEq.appendChild(c);}});}
   const origPrinc=([...sel.options].find(o=>o.defaultSelected&&o.value)||{}).value||'';
   const apoios=()=>[...fv.querySelectorAll('input[name="apoio"]')];
   const pessoas=[...sel.options].filter(o=>o.value).map(o=>o.value).sort((a,b)=>nomePessoa(a).localeCompare(nomePessoa(b),'pt',{sensitivity:'base'}));
