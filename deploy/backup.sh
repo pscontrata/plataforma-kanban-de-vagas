@@ -12,7 +12,8 @@ $COMPOSE exec -T banco pg_dump -U kanban_app -d kanban_vagas -Fc > "$ARQ.tmp"
 $COMPOSE exec -T banco pg_restore --list < "$ARQ.tmp" > /dev/null
 mv "$ARQ.tmp" "$ARQ"
 chmod 600 "$ARQ"
-[ "$(date +%d)" = "01" ] && cp "$ARQ" "$PASTA/mensais/kanban_$(date +%Y-%m).dump"
-ls -1t "$PASTA"/diarios/kanban_*.dump | tail -n +31 | xargs -r rm -f
-ls -1t "$PASTA"/mensais/kanban_*.dump | tail -n +13 | xargs -r rm -f
+if [ "$(date +%d)" = "01" ]; then cp "$ARQ" "$PASTA/mensais/kanban_$(date +%Y-%m).dump"; fi
+# apaga os mais antigos (nomes com data: a ordem alfabética é a ordem do tempo)
+find "$PASTA/diarios" -name 'kanban_*.dump' | sort -r | tail -n +31 | xargs -r rm -f
+find "$PASTA/mensais" -name 'kanban_*.dump' | sort -r | tail -n +13 | xargs -r rm -f
 echo "backup ok: $ARQ ($(du -h "$ARQ" | cut -f1))"
