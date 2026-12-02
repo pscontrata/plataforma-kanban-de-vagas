@@ -11,11 +11,16 @@
     "dev": "node --env-file-if-exists=.env --watch src/index.js",
     "start": "node --env-file-if-exists=.env src/index.js",
     "test": "node --env-file-if-exists=.env --test --test-concurrency=1 test/",
-    "migrar": "node --env-file-if-exists=.env src/migrar.js"
+    "migrar": "node --env-file-if-exists=.env src/migrar.js",
+    "usuario": "node --env-file-if-exists=.env src/usuario.js"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/rate-limit": "^11.3.0",
     "@fastify/static": "^11.0.0",
     "fastify": "^5.12.8",
+    "google-auth-library": "^11.3.4",
     "pg": "^8.23.1"
   }
 }

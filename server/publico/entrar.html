@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Plataforma Kanban de Vagas</title>
+<style>
+  :root { --fundo:#F9F8F4; --azul:#006DC7; --marinho:#0C3664; --graf:#24272B; --linha:#E4E1D8; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--fundo); color:var(--graf); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cx { width:min(420px, 92vw); background:#fff; border:1px solid var(--linha); border-radius:18px; padding:32px 30px; box-shadow:0 8px 30px rgba(12,54,100,.06); }
+  .logo { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .logo b { display:inline-flex; width:38px; height:38px; border-radius:10px; background:var(--marinho); color:#fff; align-items:center; justify-content:center; font-weight:800; }
+  h1 { margin:0; font-size:18px; color:var(--marinho); }
+  .sub { font-size:12px; color:#6B6F76; }
+  p { margin:0 0 16px; }
+  .btn { display:inline-block; text-decoration:none; border:0; border-radius:10px; padding:10px 16px; background:var(--azul); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  .btn.claro { background:#fff; color:var(--graf); border:1px solid var(--linha); }
+  input { width:100%; padding:10px 12px; border:1px solid var(--linha); border-radius:10px; font:inherit; margin:6px 0 10px; }
+  .teste { margin-top:22px; padding-top:18px; border-top:1px dashed var(--linha); }
+  .teste .mini { font-size:12px; color:#8A6D1F; background:#FBF6E8; border-radius:8px; padding:6px 10px; margin-bottom:10px; }
+  .erro { color:#B3261E; font-size:13px; min-height:20px; margin-top:8px; }
+  .ok { background:#F2F7FC; border-radius:12px; padding:14px 16px; }
+  .ok ul { margin:8px 0 0; padding-left:18px; font-size:13px; }
+  #google { min-height:44px; }
+</style>
+</head>
+<body>
+<div class="cx">
+  <div class="logo"><b>PS</b><div><h1>Plataforma Kanban de Vagas</h1><div class="sub">PS Contrata</div></div></div>
+  <div id="area"><p>Carregando…</p></div>
+  <div class="erro" id="erro"></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const api = (url, corpo) => fetch(url, corpo === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Kanban': '1' }, body: JSON.stringify(corpo) })
+  .then(async r => ({ ok: r.ok, status: r.status, dados: await r.json().catch(() => ({})) }));
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const NOMES = { pipeline: 'Pipeline de vagas', candidatos: 'Candidatos das vagas', verSalario: 'Salário e pretensão', verComentarios: 'Anotações de entrevista', banco: 'Banco de talentos', dashboard: 'Dashboard', config: 'Configurações', todasVagas: 'Vagas restritas de outras pessoas', financeiro: 'Faturamento e comissão', indicacoes: 'Banco de indicações' };
+
+async function mostrarEntrada() {
+  const op = (await api('/api/entrar/opcoes')).dados;
+  let h = '<p>Entre com a sua conta Google da PS.</p><div id="google"></div>';
+  if (!op.googleClientId) h = '<p>O botão "Entrar com Google" aparece aqui quando o cadastro no Google da PS estiver feito.</p>';
+  if (op.loginLocal) h += `<div class="teste"><div class="mini">Modo de teste, só neste computador: entra só com o e-mail.</div>
+    <input id="email" type="email" placeholder="seu.email@pscontrata.com.br" autocomplete="email"><button class="btn" id="entrarLocal">Entrar</button></div>`;
+  $('#area').innerHTML = h;
+  if (op.googleClientId) {
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => {
+      google.accounts.id.initialize({ client_id: op.googleClientId, hd: 'pscontrata.com.br', callback: async r => entrou(await api('/api/entrar/google', { credential: r.credential })) });
+      google.accounts.id.renderButton($('#google'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'pt-BR' });
+    };
+    document.head.appendChild(s);
+  }
+  const b = $('#entrarLocal');
+  if (b) { b.onclick = async () => entrou(await api('/api/entrar/local', { email: $('#email').value.trim() })); $('#email').onkeydown = e => { if (e.key === 'Enter') b.click(); }; }
+}
+function entrou(r) { if (r.ok) mostrarQuem(); else $('#erro').textContent = r.dados.erro || 'Não foi possível entrar.'; }
+
+async function mostrarQuem() {
+  const r = await api('/api/eu');
+  if (!r.ok) return mostrarEntrada();
+  $('#erro').textContent = '';
+  const { usuario, permissoes } = r.dados;
+  const tem = Object.keys(NOMES).filter(k => permissoes[k]).map(k => NOMES[k]);
+  $('#area').innerHTML = `<div class="ok"><b>Você entrou como ${esc(usuario.nome)}</b> (${esc(usuario.perfil)})<br>
+    <span class="sub">Seu perfil vê:</span><ul>${tem.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    <p style="margin-top:16px"><a class="btn" href="/">Abrir a plataforma</a> <button class="btn claro" id="sair">Sair</button></p>`;
+  $('#sair').onclick = async () => { await api('/api/sair', {}); mostrarEntrada(); };
+}
+mostrarQuem();
+</script>
+</body>
+</html>

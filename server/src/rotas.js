@@ -1,54 +1,109 @@
-// API dos registros. Respostas em JSON. Conflito de versão = 409 com o que está no banco, para a tela avisar sem perder nada.
+// API dos registros. Cada pedido já chega com req.ctx = { usuario, perms, quem } (ver auth.js).
+// Conflito de versão = 409 com o que está no banco, para a tela avisar sem perder nada.
 import { COLECOES, Conflito, idValido, listar, ler, gravar, excluir, lerConfig, gravarConfig, mudancasDesde, historicoDe, registrarAuditoria, listarAuditoria } from './registros.js';
+import { REGRAS, podeVerVaga, ocultar, preservar } from './permissoes.js';
 
 const ehObjeto = v => v && typeof v === 'object' && !Array.isArray(v);
 const CHAVE_CONFIG = /^[a-zA-Z0-9_]{1,60}$/;
+const CONFIG_RESTRITA = new Set(['integr']);   // integrações (endereços e chaves): só quem acessa Configurações
+const proibido = resp => resp.code(403).send({ erro: 'Seu perfil não tem acesso a isto.' });
+const naoEncontrado = resp => resp.code(404).send({ erro: 'não encontrado' });
 
-export async function rotasRegistros(app, { banco, quemE }) {
-  // quemE(req) devolve quem está fazendo a alteração; sem login válido, responde 401 antes de chegar aqui
-  const quem = req => quemE(req);
+export async function rotasRegistros(app, { banco }) {
+  // vagas que a pessoa pode ver (para filtrar vagas e os candidatos delas)
+  async function vagasVisiveis(ctx) {
+    const r = await banco.query('select id, dados from vagas');
+    return new Set(r.rows.filter(x => podeVerVaga(x.dados, ctx.usuario, ctx.perms)).map(x => x.id));
+  }
+  async function vagaVisivel(ctx, vagaId) {
+    if (!vagaId) return true;   // candidato sem vaga (ex.: banco de talentos)
+    const r = await banco.query('select dados from vagas where id = $1', [vagaId]);
+    return r.rows[0] ? podeVerVaga(r.rows[0].dados, ctx.usuario, ctx.perms) : true;
+  }
+  // a pessoa pode ver este registro? (dados = como está no banco)
+  async function podeVer(ctx, colecao, dados) {
+    if (!REGRAS[colecao].ler(ctx.perms)) return false;
+    if (colecao === 'vagas') return podeVerVaga(dados, ctx.usuario, ctx.perms);
+    if (colecao === 'candidatos') return vagaVisivel(ctx, dados?.vagaId);
+    return true;
+  }
+  const entregar = (ctx, colecao, reg) => reg && ({ ...reg, dados: ocultar(colecao, reg.dados, ctx.perms) });
+  const conflito = (ctx, colecao, resp, e) => resp.code(409).send({
+    erro: 'conflito', mensagem: 'Outra pessoa alterou este registro antes. Nada foi sobrescrito.', atual: entregar(ctx, colecao, e.atual) });
 
-  const conflito = (resp, e) => resp.code(409).send({ erro: 'conflito', mensagem: 'Outra pessoa alterou este registro antes. Nada foi sobrescrito.', atual: e.atual });
-
+  // O que mudou desde o último ponto, já filtrado e sem os campos que a pessoa não pode ver
   app.get('/api/mudancas', async req => {
-    const desde = Number(req.query.desde || 0);
-    return mudancasDesde(banco, Number.isFinite(desde) && desde >= 0 ? desde : 0);
+    const ctx = req.ctx, desde = Number(req.query.desde || 0);
+    const r = await mudancasDesde(banco, Number.isFinite(desde) && desde >= 0 ? desde : 0);
+    const visiveis = await vagasVisiveis(ctx);
+    const ok = m => {
+      if (m.colecao === 'configuracoes') return !CONFIG_RESTRITA.has(m.id) || ctx.perms.config;
+      if (!REGRAS[m.colecao]?.ler(ctx.perms)) return false;
+      if (m.colecao === 'vagas') return visiveis.has(m.id);
+      if (m.colecao === 'candidatos') return !m.dados?.vagaId || visiveis.has(m.dados.vagaId) || !m.dados;
+      return true;
+    };
+    return { cursor: r.cursor, mudancas: r.mudancas.filter(ok).map(m => (m.colecao in COLECOES ? { ...m, dados: ocultar(m.colecao, m.dados, ctx.perms) } : m)) };
   });
 
-  app.get('/api/configuracoes', async () => lerConfig(banco));
+  app.get('/api/configuracoes', async req => {
+    const cfg = await lerConfig(banco);
+    if (!req.ctx.perms.config) for (const k of CONFIG_RESTRITA) delete cfg[k];
+    return cfg;
+  });
   app.put('/api/configuracoes/:chave', async (req, resp) => {
     const { chave } = req.params, { dados, versao } = req.body || {};
     if (!CHAVE_CONFIG.test(chave) || dados === undefined || !Number.isInteger(versao)) return resp.code(400).send({ erro: 'pedido inválido' });
-    try { return await gravarConfig(banco, chave, dados, versao, quem(req)); }
-    catch (e) { if (e instanceof Conflito) return conflito(resp, e); throw e; }
+    if (!req.ctx.perms.config) return proibido(resp);
+    try { return await gravarConfig(banco, chave, dados, versao, req.ctx.quem); }
+    catch (e) { if (e instanceof Conflito) return resp.code(409).send({ erro: 'conflito', atual: e.atual }); throw e; }
   });
 
-  app.get('/api/auditoria', async () => listarAuditoria(banco));
+  app.get('/api/auditoria', async (req, resp) => (req.ctx.perms.config ? listarAuditoria(banco) : proibido(resp)));
   app.post('/api/auditoria', async (req, resp) => {
     if (!ehObjeto(req.body)) return resp.code(400).send({ erro: 'pedido inválido' });
-    return registrarAuditoria(banco, quem(req), req.body);
+    return registrarAuditoria(banco, req.ctx.quem, req.body);
   });
 
   for (const colecao of Object.keys(COLECOES)) {
-    app.get(`/api/${colecao}`, async req => listar(banco, colecao, { vagaId: req.query.vagaId }));
+    const regra = REGRAS[colecao];
+
+    app.get(`/api/${colecao}`, async (req, resp) => {
+      const ctx = req.ctx;
+      if (!regra.ler(ctx.perms)) return proibido(resp);
+      let lista = await listar(banco, colecao, { vagaId: req.query.vagaId });
+      if (colecao === 'vagas') lista = lista.filter(x => podeVerVaga(x.dados, ctx.usuario, ctx.perms));
+      if (colecao === 'candidatos') { const vis = await vagasVisiveis(ctx); lista = lista.filter(x => !x.dados.vagaId || vis.has(x.dados.vagaId)); }
+      return lista.map(x => entregar(ctx, colecao, x));
+    });
 
     app.get(`/api/${colecao}/:id`, async (req, resp) => {
       const r = idValido(req.params.id) ? await ler(banco, colecao, req.params.id) : null;
-      return r ? r : resp.code(404).send({ erro: 'não encontrado' });
+      if (!r || !(await podeVer(req.ctx, colecao, r.dados))) return naoEncontrado(resp);
+      return entregar(req.ctx, colecao, r);
     });
 
     app.get(`/api/${colecao}/:id/historico`, async (req, resp) => {
       if (!idValido(req.params.id)) return resp.code(400).send({ erro: 'id inválido' });
-      return historicoDe(banco, colecao, req.params.id);
+      const r = await ler(banco, colecao, req.params.id);
+      if (!r || !(await podeVer(req.ctx, colecao, r.dados))) return naoEncontrado(resp);
+      const h = await historicoDe(banco, colecao, req.params.id);
+      return h.map(x => ({ ...x, antes: ocultar(colecao, x.antes, req.ctx.perms), depois: ocultar(colecao, x.depois, req.ctx.perms) }));
     });
 
     // corpo: { dados: {...}, versao: N }  (versao 0 = registro novo)
     app.put(`/api/${colecao}/:id`, async (req, resp) => {
-      const { id } = req.params, { dados, versao } = req.body || {};
+      const ctx = req.ctx, { id } = req.params, { dados, versao } = req.body || {};
       if (!idValido(id) || !ehObjeto(dados) || !Number.isInteger(versao) || versao < 0) return resp.code(400).send({ erro: 'pedido inválido' });
-      try { return await gravar(banco, colecao, id, dados, versao, quem(req)); }
+      if (!regra.gravar(ctx.perms)) return proibido(resp);
+      const atual = await ler(banco, colecao, id);
+      if (atual && !(await podeVer(ctx, colecao, atual.dados))) return proibido(resp);
+      if (colecao === 'candidatos' && !(await vagaVisivel(ctx, dados.vagaId))) return proibido(resp);   // não pode pôr candidato em vaga que não vê
+      if (colecao === 'usuarios' && !atual && !ctx.perms.config) return proibido(resp);              // só Configurações cria pessoa
+      const final = preservar(colecao, dados, atual?.dados, ctx.perms);
+      try { return entregar(ctx, colecao, await gravar(banco, colecao, id, final, versao, ctx.quem)); }
       catch (e) {
-        if (e instanceof Conflito) return conflito(resp, e);
+        if (e instanceof Conflito) return conflito(ctx, colecao, resp, e);
         if (e.code === '23505') return resp.code(409).send({ erro: 'duplicado', mensagem: 'Já existe outro registro com este mesmo dado (ex.: e-mail de usuário).' });
         throw e;
       }
@@ -56,10 +111,13 @@ export async function rotasRegistros(app, { banco, quemE }) {
 
     // ?versao=N : a versão que a tela tinha
     app.delete(`/api/${colecao}/:id`, async (req, resp) => {
-      const { id } = req.params, versao = Number(req.query.versao);
+      const ctx = req.ctx, { id } = req.params, versao = Number(req.query.versao);
       if (!idValido(id) || !Number.isInteger(versao)) return resp.code(400).send({ erro: 'pedido inválido' });
-      try { return await excluir(banco, colecao, id, versao, quem(req)); }
-      catch (e) { if (e instanceof Conflito) return conflito(resp, e); throw e; }
+      if (!regra.gravar(ctx.perms) || (colecao === 'usuarios' && !ctx.perms.config)) return proibido(resp);
+      const atual = await ler(banco, colecao, id);
+      if (!atual || !(await podeVer(ctx, colecao, atual.dados))) return naoEncontrado(resp);
+      try { return await excluir(banco, colecao, id, versao, ctx.quem); }
+      catch (e) { if (e instanceof Conflito) return conflito(ctx, colecao, resp, e); throw e; }
     });
   }
 }

@@ -12,4 +12,9 @@ export const config = {
   // pasta da tela (o protótipo montado pelo app/build.py)
   pastaTela: process.env.PASTA_TELA || path.join(raiz, 'app', 'dist'),
   ambiente: process.env.AMBIENTE || 'local',
+  // Login com Google: ID do cliente OAuth (não é segredo) e o domínio aceito
+  googleClientId: process.env.GOOGLE_CLIENT_ID || '',
+  dominioPermitido: (process.env.DOMINIO_PERMITIDO || 'pscontrata.com.br').toLowerCase(),
+  // Entrar só com o e-mail, sem Google: para testar neste computador. Nunca vale fora do ambiente local.
+  get loginLocal() { return this.ambiente === 'local' && process.env.LOGIN_LOCAL === '1'; },
 };

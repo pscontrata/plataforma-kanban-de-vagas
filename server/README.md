@@ -27,7 +27,17 @@ Coleções: `vagas`, `candidatos`, `indicacoes`, `usuarios`.
 | `GET /api/configuracoes`, `PUT /api/configuracoes/{chave}` | blocos de configuração, com a mesma regra de versão |
 | `GET/POST /api/auditoria` | registro de auditoria (só acrescenta) |
 
-Até o login (fase S2), a API só responde com `AMBIENTE=local`; em qualquer outro ambiente devolve 401.
+## Login e permissões (fase S2)
+- Página `/entrar`. "Entrar com Google" (precisa de `GOOGLE_CLIENT_ID`): só contas do domínio `DOMINIO_PERMITIDO` e só quem está em Usuários e não está suspensa. Com `AMBIENTE=local` e `LOGIN_LOCAL=1`, dá para entrar só com o e-mail, para testar.
+- Sessão por cookie (`kv_sessao`, só o hash fica no banco), vale 14 dias e renova com o uso. Suspender a pessoa derruba a sessão na hora.
+- Todo pedido que grava precisa do cabeçalho `X-Kanban: 1` (proteção contra pedido forjado por outro site).
+- Sem login, nenhum dado responde (401). `GET /api/eu` diz quem é e o que pode.
+- Permissões (`src/permissoes.js`), iguais às da tela e configuráveis em Configurações (bloco `perfis`):
+  - vaga restrita: só Master, quem pode ver restritas e as recrutadoras da vaga (responsável e apoio); os candidatos dela seguem a vaga;
+  - faturamento e comissão só para quem tem "financeiro"; salário e anotações conforme o perfil. Quem não recebe um campo também não consegue apagá-lo ao gravar;
+  - Configurações e integrações só para quem acessa Configurações; recrutadora não cria pessoa nem muda o próprio perfil.
+- "Ver como" (cabeçalho `X-Ver-Como: id`): só Master; a alteração fica registrada como "gabu (como bela)".
+- Primeira pessoa: `npm run usuario -- --email nome@pscontrata.com.br --nome "Nome" --perfil Master --id gabu`.
 
 ## Estrutura
 ```
