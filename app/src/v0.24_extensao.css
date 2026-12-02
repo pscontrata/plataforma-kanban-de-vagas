@@ -1,0 +1,6 @@
+/* ===== v0.24 · botão e passo a passo da extensão LinkedIn ===== */
+.btnExt{display:inline-flex;align-items:center;gap:6px}
+.btnExt svg{width:15px;height:15px}
+.extPasso ol{margin:10px 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:9px;line-height:1.5}
+.extPasso code{background:#F2F5F9;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.extPasso a.btn{display:inline-block;text-decoration:none;margin-bottom:3px}

@@ -169,6 +169,13 @@ Módulo `app/src/v0.23_formulario.js` + `.css`.
 - **Correção:** vaga cuja recrutadora não estava na lista de pessoas (ex.: inativa) não salvava ("recrutadora é obrigatória"); agora a pessoa aparece marcada.
 - Testado no Chrome (Playwright): sem erro no console; testes da v0.21 e v0.22 repetidos sem erro.
 
+## v0.24 (02/12/2026) · Botão da extensão LinkedIn (A14.5)
+Módulo `app/src/v0.24_extensao.js` + `.css`.
+- Botão "Extensão LinkedIn" no fim da linha do Pipeline de vagas (depois de Quadro, Lista, Baixar planilha e Cadastro de vagas), em quadro e em lista.
+- Abre a janela "Extensão LinkedIn: como instalar": botão para a pasta "04 Extensão LinkedIn" no Drive compartilhado (link da pasta, para continuar valendo nas versões novas) e os 8 passos do LEIA-ME. O endereço `chrome://extensions` tem botão de copiar, porque o Chrome não deixa abrir esse endereço por link.
+- Decisão da Gabu no mesmo dia: a publicação será pelo GitHub, não pelo Apps Script (registrado em `docs/fase-4-plano-e-decisoes.md`). Vertex fica para mais à frente.
+- Testado no Chrome (Playwright): sem erro; botão só no Pipeline; clicar fora fecha a janela.
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.

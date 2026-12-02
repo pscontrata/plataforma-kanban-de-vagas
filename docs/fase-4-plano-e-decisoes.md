@@ -4,6 +4,13 @@ Registrado em 04/11/2026, atualizado em 01/12/2026. A partir da publicação, de
 
 **Nome oficial (01/12/2026): Plataforma Kanban de Vagas.** "PS Vagas" era provisório; os títulos antigos dos documentos deste projeto ainda usam "PS Vagas".
 
+## Mudança de 02/12/2026: publicar pelo GitHub, não pelo Apps Script
+Decisão da Gabu: a plataforma será publicada a partir do GitHub (repositório `pscontrata/plataforma-kanban-de-vagas`), e não mais como aplicativo do Apps Script. As seções abaixo que falam em "publicar no Apps Script" e "Implantar › Gerenciar implantações" ficam valendo só como histórico até o plano novo ser escrito. O que precisa ser definido antes de começar (junto com o Vertex, mais para frente):
+- **Onde a página fica no ar:** GitHub Pages ou outro serviço ligado ao GitHub. Repositório privado com página no ar exige plano pago do GitHub; repositório público expõe o código (nunca dados nem segredos).
+- **Onde ficam os dados:** a página publicada não guarda dados sozinha; continua precisando de uma base (planilha Google com o Apps Script só como API com token, que já existe em `backend/apps-script/`, ou outro banco).
+- **Login:** como garantir que só quem tem e-mail @pscontrata e está em Usuários entra.
+- Continua igual: dois endereços (produção e teste), backup diário, voltar atrás em um clique, nenhum segredo no repositório.
+
 ## Onde fica tudo
 
 Drive compartilhado › Gestão, Projetos e Iniciativas - Time Headhunter › **Ferramenta Plataforma Kanban de Vagas PS ("YAPP PS")**

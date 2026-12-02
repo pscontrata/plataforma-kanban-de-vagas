@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.24 · 02/12/2026 · Extensão LinkedIn
+- A14.5: botão "Extensão LinkedIn" na linha do Pipeline de vagas, com o link da pasta da extensão no Drive e o passo a passo para instalar no Chrome.
+
 ## v0.23 · 02/12/2026 · Formulário da vaga
 - A3: clicar fora de uma janela fecha; se algo foi mexido, pergunta antes "fechar sem salvar?".
 - A7: sai o botão "Importar planilha de planejamento" do cadastro.
