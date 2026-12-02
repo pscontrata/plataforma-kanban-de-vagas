@@ -1,0 +1,42 @@
+# Plataforma Kanban de Vagas no servidor: banco (PostgreSQL 17) + plataforma (Node).
+# Os valores vêm de deploy/.env no servidor (nunca no GitHub): veja deploy/.env.example.
+# O banco não é publicado em porta nenhuma; a plataforma só no endereço de PUBLICAR_EM.
+name: kanban
+
+services:
+  banco:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kanban_vagas
+      POSTGRES_USER: kanban_app
+      POSTGRES_PASSWORD: ${BANCO_SENHA:?defina BANCO_SENHA em deploy/.env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kanban_app -d kanban_vagas"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: kanban-app
+    restart: unless-stopped
+    depends_on:
+      banco:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://kanban_app:${BANCO_SENHA}@banco:5432/kanban_vagas
+      HOST: 0.0.0.0
+      PORTA: "3000"
+      TZ: America/Sao_Paulo
+    ports:
+      - "${PUBLICAR_EM:-127.0.0.1}:3000:3000"
+
+volumes:
+  banco:
