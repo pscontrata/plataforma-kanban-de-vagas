@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.29 · 03/12/2026 · EligIA, biblioteca de prompts e feedback (fecha o Lote A)
+- A10.1: "Conversar com a EligIA" é a primeira opção e a que abre em toda página, com campo de conversa ("Boa tarde, … Como posso ajudar?"). Até a IA ser ligada (etapa 2), ela avisa e oferece atalhos.
+- A10.2: os cards do "Seu dia" recolhem e abrem ao clicar no título (cards vazios começam recolhidos). Depois de clicar num item, aparece "← Voltar para…" no topo do painel.
+- A10.3: "Abaixo do previsto": no "Meu", compara o que você fez com a sua meta (antes usava a meta somada de todas da tarefa); em ordem de data, com o dia da semana.
+- A14.3: Configurações › IA e prompts vira biblioteca: lista com filtro, "+ Adicionar prompt", "Buscar versão vigente no Drive" em cada um e conferência automática a cada 20 dias.
+- A15: Minha área › "Feedback da plataforma" com texto e print (anexar ou colar com Ctrl+V); resposta padrão "Recebido, vamos avaliar". A Master vê todos e marca a situação.
+
 ## v0.28.1 · 03/12/2026
 - Banco de talentos: nas faixas de salário e pretensão, quem não tem o valor preenchido continua aparecendo (decisão da Gabu).
 
