@@ -131,14 +131,14 @@ function blocoTestes27(c){c.testes=c.testes||[];
     const anexos=`<div class="row" style="margin:8px 0"><b>Currículo e anexos:</b> ${c.anexos.map(a=>`<span class="badge b-neu">${esc(a)}</span>`).join(' ')||'<span class="mini">nenhum</span>'}
       <label class="btn sm">+ Anexar currículo<input type="file" accept=".pdf,.doc,.docx" hidden onchange="if(this.files[0]){cand('${c.id}').anexos.push(this.files[0].name);logC(cand('${c.id}'),'Anexo: '+this.files[0].name);render()}"></label></div>`;
     const colA=S.colA27==='carreira'?`${anexos}${c.li||!c.anexos.length?blocoCarreira(c):'<div class="mini">Sem carreira do LinkedIn; veja o currículo anexado.</div>'}`
-      :`<div class="mini" style="margin-bottom:6px">Últimas experiências e escolaridade, lidas do LinkedIn ou do currículo.</div><textarea class="in" rows="18" onchange="cand('${c.id}').perfil=this.value">${esc(c.perfil)}</textarea>`;
+      :`<div class="mini" style="margin-bottom:6px">Últimas experiências e escolaridade, lidas do LinkedIn ou do currículo.</div><textarea class="in perfil27" rows="18" onchange="cand('${c.id}').perfil=this.value">${esc(c.perfil)}</textarea>`;
     const colB=!vc&&S.candTab!=='hist'?'<div class="hidden-data">Oculto para o seu perfil</div>':S.candTab==='ent'?blocoEntrevistas27(c):S.candTab==='tst'?blocoTestes27(c):
       `<div class="log"><div>Abertura da vaga<small>${fmtD(v.abertura)}</small></div>${[...c.log].reverse().map(l=>`<div>${esc(l.txt)}<small>${esc(l.data)}</small></div>`).join('')}</div>`;
     return `${cab}<div class="modb">${jaPS}<div class="f27">
-      <div class="panel c27 d27"><h2>Dados</h2>${ed('nome','Nome')}${ed('cargo','Cargo atual')}${ed('empresa','Empresa atual')}${ed('linkedin','LinkedIn','https://www.linkedin.com/in/...')}${ed('telefone','Telefone')}${ed('email','E-mail')}${ed('cidade','Localização')}
+      <div class="panel c27 d27" data-sc="${c.id}|dados"><h2>Dados</h2>${ed('nome','Nome')}${ed('cargo','Cargo atual')}${ed('empresa','Empresa atual')}${ed('linkedin','LinkedIn','https://www.linkedin.com/in/...')}${ed('telefone','Telefone')}${ed('email','E-mail')}${ed('cidade','Localização')}
        ${vs?ed('salario','Salário atual')+ed('pretensao','Pretensão'):'<div class="fld"><label>Salário e pretensão</label><div class="hidden-data">Oculto para o seu perfil</div></div>'}</div>
-      <div class="panel c27"><div class="tabs" style="margin-top:0">${tabA('perfil','Perfil resumido')}${tabA('carreira',c.li?`Carreira (LinkedIn)${nLi?' · '+nLi:''}`:'Currículo')}</div>${colA}</div>
-      <div class="panel c27"><div class="tabs" style="margin-top:0">${tabC('hist','Histórico')}${tabC('ent',`Entrevistas (${vc?c.anot.length:'–'})`,vc)}${tabC('tst',`Testes (${vc?c.testes.length:'–'})`,vc)}</div>${colB}</div>
+      <div class="panel c27" data-sc="${c.id}|a|${S.colA27}"><div class="tabs" style="margin-top:0">${tabA('perfil','Perfil resumido')}${tabA('carreira',c.li?`Carreira (LinkedIn)${nLi?' · '+nLi:''}`:'Currículo')}</div>${colA}</div>
+      <div class="panel c27" data-sc="${c.id}|b|${S.candTab}"><div class="tabs" style="margin-top:0">${tabC('hist','Histórico')}${tabC('ent',`Entrevistas (${vc?c.anot.length:'–'})`,vc)}${tabC('tst',`Testes (${vc?c.testes.length:'–'})`,vc)}</div>${colB}</div>
      </div></div></div></div>`;
   };
   const _abrir27=abrirCand;
@@ -174,3 +174,11 @@ tTeste=function(v,cs){
      <td>${t.texto?`<details><summary class="mini">ler</summary><pre style="white-space:pre-wrap;font-family:inherit;margin:4px 0 0">${esc(t.texto)}</pre></details>`:''}${t.arquivo?`<div class="mini">Arquivo: ${esc(t.arquivo)}</div>`:''}</td></tr>`).join('')}</table></div>`
     :'<div class="empty">Nenhum teste registrado nesta vaga ainda. Registre na ficha do candidato, aba Testes.</div>'}</div>`;
 };
+
+// ---------- Rolagem independente de cada coluna da ficha (pedido da Gabu, 03/12) ----------
+// Cada coluna rola sozinha dentro da janela; a posição de cada uma (por aba) fica guardada quando a tela redesenha.
+S.sc27=S.sc27||{};
+(function(){const _render27=render;
+  render=function(){document.querySelectorAll('[data-sc]').forEach(el=>{S.sc27[el.dataset.sc]=el.scrollTop;});
+    _render27();
+    document.querySelectorAll('[data-sc]').forEach(el=>{const t=S.sc27[el.dataset.sc];if(t)el.scrollTop=t;});};})();

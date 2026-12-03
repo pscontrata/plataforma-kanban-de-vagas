@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.27.1 · 03/12/2026 · Ficha com rolagem por coluna
+- Na ficha do candidato, cada coluna rola sozinha dentro da janela (Perfil resumido/Carreira e Histórico/Entrevistas/Testes), com as abas fixas no topo. A posição de cada coluna fica guardada ao salvar ou trocar de aba.
+
 ## v0.27 · 02/12/2026 · Ficha do candidato (A9)
 - A9.1: ficha em três colunas: dados; Perfil resumido | Carreira (LinkedIn) ou Currículo; Histórico · Entrevistas · Testes.
 - A9.2: "+ Anotação" no topo, checklist logo abaixo já preenchido, anotações em lista com a mais nova em cima; cada uma abre e recolhe ao clicar, tem altura ajustável pelo canto e vira edição em "Editar". Dá para ler as anteriores enquanto escreve. O texto em andamento não se perde.

@@ -220,6 +220,13 @@ Módulo `app/src/v0.27_ficha.js` + `.css`. A ficha é montada por um último emb
 - Autores de anotações e testes aparecem pelo primeiro nome.
 - Testado no Chrome (Playwright): todos os itens acima, inclusive texto mantido ao redesenhar e ao fechar e reabrir a ficha, e cobrança do obrigatório. Testes da v0.21 a v0.26 no modo arquivo sem erro.
 
+## v0.27.1 (03/12/2026) · Ficha com rolagem por coluna
+Pedido da Gabu ao ver a v0.27: uma barra de rolagem em cada coluna, para ler as informações de forma independente na mesma janela.
+- Em telas largas a janela da ficha ocupa a altura da tela; cada coluna (Dados; Perfil resumido | Carreira; Histórico · Entrevistas · Testes) rola sozinha, com as abas presas no topo. O Perfil resumido ocupa a coluna inteira.
+- Um embrulho de `render` guarda a rolagem de cada coluna por candidato e aba (`data-sc`), então salvar uma anotação ou trocar de aba não volta a coluna ao topo.
+- Abaixo de 1150 px continua como antes (colunas empilhadas, rolagem da janela).
+- Testado no Chrome (Playwright) com 12 anotações longas e perfil de 60 linhas; teste da v0.27 repetido sem erro.
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.
