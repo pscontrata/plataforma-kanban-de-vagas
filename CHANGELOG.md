@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.29.2 · 03/12/2026
+- IA e prompts: "Nome no Drive" abre uma caixa com todos os prompts da pasta, campo para filtrar (Enter escolhe o primeiro, Esc fecha) e "Usar o nome escrito" para um nome fora da lista. "+ Adicionar prompt" já abre com a caixa.
+- Correção: o filtro de prompts ignorava o que vem entre parênteses (ex.: "LinkedIn e WhatsApp").
+
 ## v0.29.1 · 03/12/2026 · Ajustes da conferência da v0.29
 - EligIA cumprimenta pelo apelido (Configurações › Usuários › Apelido); sem apelido, pelo primeiro nome.
 - IA e prompts: a biblioteca começa com os prompts que existem na pasta PROMPTS PS (os nomes chutados saem se ninguém mexeu neles). "Nome no Drive" vira lista de opções (dá para escrever também); "Trazer da pasta do Drive" acrescenta os que faltarem.

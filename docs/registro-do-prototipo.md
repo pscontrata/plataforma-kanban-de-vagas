@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.29.2 · 03/12/2026 · Caixa de busca dos prompts
+A Gabu pediu uma caixa com os prompts para filtrar: a lista do navegador (datalist) da v0.29.1 só mostrava opções ao digitar e escondia as outras quando o campo já tinha um nome. Agora o campo é um botão que abre a caixa com a lista completa e um filtro. Corrigida também a comparação de nomes, que tirava o trecho entre parênteses.
+
 ## v0.29.1 · 03/12/2026 · Ajustes da conferência da v0.29
 Pedidos da Gabu ao conferir a v0.29.
 - **Saudação**: a EligIA usa o apelido do cadastro (Gabu, Bela, Mari). Exceção à regra do primeiro nome (A4), só na saudação. Sem apelido, primeiro nome.

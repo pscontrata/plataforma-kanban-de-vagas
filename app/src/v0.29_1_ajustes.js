@@ -17,7 +17,7 @@ function apelidoSaud291(id){const u=USERS.find(x=>x.id===id)||{};if(String(u.ape
 const DRIVE291=['Arte de Vaga','Briefing de Candidato','Checagem de Conexão LinkedIn','Conexão LinkedIn com Nota','Contato Inicial no WhatsApp','Criação de POP',
   'Documento da Vaga','Dossiê de Cliente','E-mail de encerramento de vaga','EligIA (Agente da PS)','Estudo de Mercado','Hunting','Kickoff',
   'Mensagens de Abordagem (LinkedIn e WhatsApp)','Pareceres de Candidatos','Raio-X da vaga (pipeline e painel)','Resumo de Reunião','Triagem de Tráfego Pago (Hunting Invertido)'];
-const chave291=s=>semAc(String(s||'')).toLowerCase().trim();
+const chave291=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();   // sem acento, mas mantém o que está entre parênteses
 const novoP291=n=>({id:'p'+Math.random().toString(36).slice(2,9),nome:n,drive:n,versao:'',texto:'',docId:'',doDrive:'',conferido:'',erro:''});
 function opcoesDrive291(){const m=new Map();[...DRIVE291,...(CONFIG.bibDriveLista||[]).map(x=>x.nome)].forEach(n=>{if(n&&!m.has(chave291(n)))m.set(chave291(n),n);});
   return [...m.values()].sort((a,b)=>a.localeCompare(b,'pt-BR'));}

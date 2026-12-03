@@ -375,6 +375,14 @@ h1{color:var(--navy)}
 .pr29 img{max-width:160px;max-height:110px;border:1px solid var(--line);border-radius:8px;display:block}
 .pr29 .x{position:absolute;top:-6px;right:-6px;background:#fff;border:1px solid var(--line);border-radius:50%;width:20px;height:20px;line-height:16px;padding:0;cursor:pointer}
 .fb29{margin-top:14px}
+.pkW{position:relative}
+.pkB{display:flex;align-items:center;gap:6px;text-align:left;cursor:pointer;background:#fff}
+.pk292{position:absolute;z-index:20;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #006DC7;border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(12,54,100,.12)}
+.pk292 .pkL{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.pk292 .pkI{text-align:left;background:#fff;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;color:#24272B;font:inherit}
+.pk292 .pkI:hover{background:#E8F1FA}
+.pk292 .pkI.on{background:#E8F1FA;color:#0C3664;font-weight:600}
+#pk292outro{margin-top:4px;border-top:1px solid var(--line);border-radius:0;width:100%}
 </style></head><body><script>
 // ===== DADOS DO PROTÓTIPO (em memória; recarregar a página volta ao estado inicial) =====
 const HOJE = new Date(); HOJE.setHours(12,0,0,0);
@@ -2124,7 +2132,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.29.1';
+const APP_VERSAO='v0.29.2';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -4746,7 +4754,7 @@ function apelidoSaud291(id){const u=USERS.find(x=>x.id===id)||{};if(String(u.ape
 const DRIVE291=['Arte de Vaga','Briefing de Candidato','Checagem de Conexão LinkedIn','Conexão LinkedIn com Nota','Contato Inicial no WhatsApp','Criação de POP',
   'Documento da Vaga','Dossiê de Cliente','E-mail de encerramento de vaga','EligIA (Agente da PS)','Estudo de Mercado','Hunting','Kickoff',
   'Mensagens de Abordagem (LinkedIn e WhatsApp)','Pareceres de Candidatos','Raio-X da vaga (pipeline e painel)','Resumo de Reunião','Triagem de Tráfego Pago (Hunting Invertido)'];
-const chave291=s=>semAc(String(s||'')).toLowerCase().trim();
+const chave291=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();   // sem acento, mas mantém o que está entre parênteses
 const novoP291=n=>({id:'p'+Math.random().toString(36).slice(2,9),nome:n,drive:n,versao:'',texto:'',docId:'',doDrive:'',conferido:'',erro:''});
 function opcoesDrive291(){const m=new Map();[...DRIVE291,...(CONFIG.bibDriveLista||[]).map(x=>x.nome)].forEach(n=>{if(n&&!m.has(chave291(n)))m.set(chave291(n),n);});
   return [...m.values()].sort((a,b)=>a.localeCompare(b,'pt-BR'));}
@@ -4787,6 +4795,31 @@ async function bibPasta291(){
     return h+cardFila('Feedbacks novos da plataforma',novos.slice(0,8).map(f=>`<button class="it" onclick="eliMarca29();S.view='minha';S.vagaId=null;S.fbFoco291=true;render()">${esc(String(f.texto||'(só print)').slice(0,80))}<small>${esc(nomePessoa(f.autor))} · ${esc(f.data)}</small></button>`),'Nenhum feedback novo.',true);};})();
 (function(){const _r=render;render=function(){const x=_r.apply(this,arguments);
   if(S.fbFoco291){S.fbFoco291=false;const e=document.querySelector('.fb29 h3');if(e)e.scrollIntoView({block:'start',behavior:'smooth'});}return x;};})();
+
+// ===================== v0.29.2: "Nome no Drive" com caixa de busca =====================
+// Pedido da Gabu (03/12): a lista de opções do v0.29.1 só aparecia ao digitar. Agora o campo abre uma caixa com todos os prompts
+// da pasta, um campo para filtrar e a opção de usar um nome escrito à mão.
+S.pk292=S.pk292||{aberto:false,q:''};
+function pk292Abrir(id){S.pk292={aberto:!(S.pk292.aberto&&S.pk292.id===id),q:'',id};render();
+  setTimeout(()=>{const i=document.getElementById('pk292q');if(i)i.focus();},40);}
+function pk292Filtrar(t){S.pk292.q=t;const q=chave291(t);let n=0;
+  document.querySelectorAll('.pk292 .pkL .pkI').forEach(b=>{const ok=!q||b.dataset.k.includes(q);b.style.display=ok?'':'none';if(ok)n++;});
+  const o=document.getElementById('pk292outro');if(o){o.style.display=t.trim()&&!opcoesDrive291().some(x=>chave291(x)===q)?'':'none';o.querySelector('b').textContent=t.trim();}
+  const v=document.getElementById('pk292vazio');if(v)v.style.display=n?'none':'';}
+function pk292Escolher(id,nome){S.pk292={aberto:false,q:''};bibDrive291(id,nome);}
+(function(){const _cb=cBib29;
+  cBib29=function(){let h=_cb();const l=bibLista29(),p=l.find(x=>x.id===S.bibSel)||l[0];if(!p||p.fixo)return h;
+    const ops=opcoesDrive291(),jid=jsq29(p.id);
+    const caixa=S.pk292.aberto&&S.pk292.id===p.id?`<div class="pk292"><input class="in" id="pk292q" placeholder="Filtrar prompts da pasta" value="${esc(S.pk292.q)}" oninput="pk292Filtrar(this.value)"
+        onkeydown="if(event.key==='Escape'){S.pk292.aberto=false;render()}if(event.key==='Enter'){const b=[...document.querySelectorAll('.pk292 .pkL .pkI,#pk292outro')].find(x=>x.style.display!=='none');if(b)b.click()}">
+      <div class="pkL">${ops.map(n=>`<button class="pkI ${chave291(n)===chave291(p.drive)?'on':''}" data-k="${esc(chave291(n))}" onclick="pk292Escolher('${jid}','${esc(jsq29(n))}')">${esc(n)}</button>`).join('')}
+       <div class="mini" id="pk292vazio" style="display:none;padding:6px">Nenhum prompt da pasta com esse nome.</div></div>
+      <button class="pkI" id="pk292outro" style="display:none" onclick="pk292Escolher('${jid}',document.getElementById('pk292q').value)">Usar o nome escrito: <b></b></button></div>`:'';
+    return h.replace(/<div class="fld"><label>Nome no Drive<\/label>.*?<\/datalist><\/div>/,
+      `<div class="fld pkW"><label>Nome no Drive</label><button type="button" class="in pkB" onclick="pk292Abrir('${jid}')">${p.drive?esc(p.drive):'<span class="mini">Escolher prompt da pasta</span>'}<span class="sp"></span>▾</button>${caixa}</div>`);};})();
+// O "+ Adicionar prompt" abre já com a caixa de busca.
+(function(){const _bn=bibNovo29;bibNovo29=function(){_bn();S.pk292={aberto:true,q:'',id:S.bibSel};render();setTimeout(()=>{const i=document.getElementById('pk292q');if(i)i.focus();},80);};})();
+// Trocar de prompt na lista fecha a caixa (ela só aparece para o prompt em que foi aberta).
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
 if(!carregar())semear();
