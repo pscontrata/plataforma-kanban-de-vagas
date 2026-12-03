@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.28.1 · 03/12/2026
+- Banco de talentos: nas faixas de salário e pretensão, quem não tem o valor preenchido continua aparecendo (decisão da Gabu).
+
 ## v0.28 · 03/12/2026 · Banco de talentos, indicações e Dashboard
 - A11: banco de talentos com filtros de várias escolhas: ano, vaga, cliente da vaga, cargo, empresa atual, cidade e origem (Recrutei, plataforma anterior, SAM, Indicação, Kanban de Vagas), mais faixas de salário e pretensão (de… até…). A busca livre continua. A planilha baixada segue os filtros.
 - A12: as indicações aparecem no banco de talentos com a tag "Indicação" no lugar da vaga, com cargo, empresa e cidade; clicar abre a indicação.

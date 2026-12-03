@@ -27,7 +27,8 @@ function multiB28(k,rotulo,ops){const sel=fLista(S.bf[k]),aberto=S.fAberto==='b_
 function faixa28(k,rotulo){const f=S.bf[k]||{};
   return `<span class="faixa28"><span class="mini">${rotulo}</span><input class="in" inputmode="decimal" placeholder="de" value="${esc(f.de||'')}" onchange="S.bf.${k}=Object.assign({},S.bf.${k},{de:this.value});render()">
    <input class="in" inputmode="decimal" placeholder="até" value="${esc(f.ate||'')}" onchange="S.bf.${k}=Object.assign({},S.bf.${k},{ate:this.value});render()"></span>`;}
-const naFaixa28=(val,f)=>{if(!f||(!String(f.de||'').trim()&&!String(f.ate||'').trim()))return true;const n=num(val);if(!n)return false;
+const naFaixa28=(val,f)=>{if(!f||(!String(f.de||'').trim()&&!String(f.ate||'').trim()))return true;const n=num(val);if(!n)return true;   // sem valor preenchido continua aparecendo (decisão da Gabu, 03/12)
+  
   return (!String(f.de||'').trim()||n>=num(f.de))&&(!String(f.ate||'').trim()||n<=num(f.ate));};
 vBanco=function(){
   if(!P('banco'))return '<div class="empty">Sem acesso.</div>';
@@ -53,7 +54,7 @@ vBanco=function(){
    ${multiB28('org','Origem',ORIGENS28.map(x=>[x,x]))}
    ${vs?faixa28('sal','Salário')+faixa28('pre','Pretensão'):''}
    ${temFiltro?`<button class="btn sm" onclick="S.bf={};S.bq='';S.fAberto=null;render()">Limpar filtros</button>`:''}</div>
-  <div class="mini" style="margin:-6px 0 10px">${lst.length} de ${todas.length} pessoas. Dá para marcar várias opções em cada filtro. Ano: quando a pessoa entrou. Faixas de salário e pretensão deixam de fora quem não tem o valor preenchido.</div>
+  <div class="mini" style="margin:-6px 0 10px">${lst.length} de ${todas.length} pessoas. Dá para marcar várias opções em cada filtro. Ano: quando a pessoa entrou. Nas faixas de salário e pretensão, quem não tem o valor preenchido continua aparecendo.</div>
   <div class="tablewrap"><table class="t"><tr><th>Nome</th><th>Cargo / empresa</th><th>Cidade</th><th>Contato</th>${vs?'<th>Salário</th><th>Pretensão</th>':''}<th>Vaga</th><th>Onde está</th><th>Origem</th></tr>
   ${lst.map(r=>`<tr class="click" onclick="${r.tipo==='indic'?`S.indEdit='${r.id}';S.indForm={};go('indicacoes')`:`abrirCand('${r.id}')`}"><td><b>${esc(r.nome)}</b></td><td>${esc(r.cargo)}<div class="mini">${esc(r.empresa)}</div></td><td>${esc(r.cidade)}</td><td>${r.linkedin?IC.li:''} ${esc(r.telefone||'')}</td>
    ${vs?`<td>${moeda(r.salario)}</td><td>${moeda(r.pretensao)}</td>`:''}<td>${r.tipo==='indic'?'<span class="badge ind28">Indicação</span>':esc(r.vaga)}</td><td>${esc(r.onde)}</td><td class="mini">${esc(r.origem)}</td></tr>`).join('')||`<tr><td colspan=9 class="empty">Nada encontrado.</td></tr>`}</table></div>`;

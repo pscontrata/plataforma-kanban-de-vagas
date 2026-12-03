@@ -236,6 +236,9 @@ Módulo `app/src/v0.28_banco_dash.js` + `.css`.
 - Gráfico "Vagas por mês de abertura": colunas verticais dos 12 meses até o mês atual (ou o último mês com vaga), zero aparece, cor de destaque da marca, número em cima da coluna, dica ao passar o mouse, "Ver em tabela" e clique para filtrar ano e mês (clique de novo tira).
 - Testado no Chrome (Playwright) com dados fictícios: filtros combinados, indicação no banco, faixa de salário, ativas por padrão, filtros novos no Dashboard e no Pipeline, gráfico. Testes da v0.21 a v0.27 repetidos sem erro.
 
+## v0.28.1 (03/12/2026) · Faixa de salário inclui quem não tem valor
+Decisão da Gabu: no banco de talentos, filtrar por faixa de salário ou pretensão não tira quem está sem o valor preenchido.
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.
