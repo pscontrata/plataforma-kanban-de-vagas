@@ -1,0 +1,20 @@
+/* v0.27: A9 ficha do candidato em três colunas */
+.mod.wide.ficha27{width:min(1480px,97vw)}
+.f27{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start}
+.f27 .panel{margin:0;min-width:0}
+.f27 .d27 .fld{margin-bottom:7px}
+.f27 .d27 h2{margin-top:0}
+@media(max-width:1150px){.f27{grid-template-columns:1fr}}
+.ent27>.btn.pri,.tst27>.btn.pri{margin-bottom:8px}
+.annF,.tstF{border:1px solid var(--softb);background:var(--soft);border-radius:10px;padding:10px;margin-bottom:10px}
+.chk27{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 8px;background:#fff}
+.chk27 .row{gap:8px;margin-bottom:4px}
+.annD{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:6px}
+.annD>summary{cursor:pointer;list-style:none;padding:8px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.annD>summary::-webkit-details-marker{display:none}
+.annD>summary:hover{background:#FBFAF7;border-radius:10px}
+.annD .prev{flex-basis:100%;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.annD[open] .prev{display:none}
+.annD[open]>summary{border-bottom:1px solid var(--line)}
+.annCorpo{padding:8px 10px 10px;resize:vertical;overflow:auto;min-height:60px}
+.annCorpo pre{white-space:pre-wrap;font-family:inherit;margin:0 0 6px}

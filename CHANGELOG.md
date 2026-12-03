@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.27 · 02/12/2026 · Ficha do candidato (A9)
+- A9.1: ficha em três colunas: dados; Perfil resumido | Carreira (LinkedIn) ou Currículo; Histórico · Entrevistas · Testes.
+- A9.2: "+ Anotação" no topo, checklist logo abaixo já preenchido, anotações em lista com a mais nova em cima; cada uma abre e recolhe ao clicar, tem altura ajustável pelo canto e vira edição em "Editar". Dá para ler as anteriores enquanto escreve. O texto em andamento não se perde.
+- A9.3: checklist em Configurações só com "Aparece" e "Obrigatório".
+- A9.4: tipo de teste com "Outro (escrever)"; a aba "Análise de teste" da vaga lista os testes de todos os candidatos.
+
 ## v0.26 · 02/12/2026 · Lote A, parte 3
 - A2: no Pipeline de vagas e no Kanban de candidatos, mover um card não leva mais a tela de volta para a primeira coluna; o card fica meio transparente enquanto é arrastado.
 - A7: código da vaga curto e numa linha só ("PS 76" em vez de "#PS 000076").

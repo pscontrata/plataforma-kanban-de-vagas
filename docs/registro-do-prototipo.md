@@ -209,6 +209,17 @@ Módulo `app/src/v0.26_lote_a3.js` + `.css`; o código curto da vaga é uma troc
 - A14.2: Modelos de e-mail em duas colunas: lista alfabética à esquerda, com filtro por título que não redesenha a tela (o que se digita não se perde), e o editor do modelo escolhido à direita. "+ Novo modelo" já abre com o título selecionado. "Excluir modelo" pergunta antes e fica na auditoria.
 - Testado no Chrome (Playwright): os cinco itens; testes da v0.21 a v0.24 no modo arquivo; teste do modo servidor com duas pessoas (v0.25) repetido no banco de teste. Sem erro.
 
+## v0.27 (02/12/2026) · A9 ficha do candidato
+Módulo `app/src/v0.27_ficha.js` + `.css`. A ficha é montada por um último embrulho de `mCand`: o cabeçalho (etapa, Rejeitar, Gerar parecer, Excluir, origem) e o aviso "já está na PS" continuam vindo dos módulos antigos; o corpo é novo.
+- A9.1: três colunas. (1) Dados da pessoa; (2) abas Perfil resumido | Carreira (LinkedIn), ou Currículo quando não veio do LinkedIn, com os anexos; (3) Histórico · Entrevistas · Testes. Abaixo de 1150 px as colunas empilham.
+- A9.2: "+ Anotação" no topo; logo abaixo o checklist com o que já foi respondido; anotações em lista, a mais nova em cima, cada uma com tipo (Triagem, Entrevista 1, Entrevista 2, Case, Retorno do cliente, Outra). Clicar abre e recolhe sem redesenhar a tela; o corpo aberto tem altura ajustável pelo canto; "Editar" vira formulário no lugar. Enquanto escreve a nova, dá para abrir as anteriores.
+- O que está sendo escrito numa anotação ou teste fica guardado na sessão até salvar ou descartar, mesmo se a tela redesenhar ou a ficha fechar. "Cancelar" com texto pergunta antes de descartar.
+- Anotações e testes novos ganham `id`; as antigas continuam iguais e ganham `id` só quando editadas. O campo `chkKey` (e1/e2) continua sendo gravado a partir do tipo, para compatibilidade.
+- A9.3: Configurações › Checklist com só "Aparece" e "Obrigatório". Por baixo, marcar grava `['e1','e2']` (formato antigo). O obrigatório é cobrado ao avançar o card de uma coluna com checklist e vale a resposta dada em qualquer anotação. Remover pergunta pede confirmação e fica na auditoria; as respostas já dadas continuam nas anotações.
+- A9.4: tipo de teste com "Outro (escrever)" (não salva sem o tipo escrito). A aba "Análise de teste" da vaga, que era um aviso, agora lista os testes de todos os candidatos da vaga, com filtro por tipo e link para a ficha.
+- Autores de anotações e testes aparecem pelo primeiro nome.
+- Testado no Chrome (Playwright): todos os itens acima, inclusive texto mantido ao redesenhar e ao fechar e reabrir a ficha, e cobrança do obrigatório. Testes da v0.21 a v0.26 no modo arquivo sem erro.
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.
