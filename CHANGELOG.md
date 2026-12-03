@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.28 · 03/12/2026 · Banco de talentos, indicações e Dashboard
+- A11: banco de talentos com filtros de várias escolhas: ano, vaga, cliente da vaga, cargo, empresa atual, cidade e origem (Recrutei, plataforma anterior, SAM, Indicação, Kanban de Vagas), mais faixas de salário e pretensão (de… até…). A busca livre continua. A planilha baixada segue os filtros.
+- A12: as indicações aparecem no banco de talentos com a tag "Indicação" no lugar da vaga, com cargo, empresa e cidade; clicar abre a indicação.
+- A13: Dashboard com filtros de classificação da vaga, tipo (Nova vaga/Reposição) e classificação do cliente (também no Pipeline). Sem situação escolhida, os totais mostram as vagas ativas; "Total de vagas" mostra todas. Gráfico "Vagas por mês de abertura" refeito em colunas com os últimos 12 meses (meses sem vaga aparecem com zero); clicar numa coluna filtra o mês.
+
 ## v0.27.1 · 03/12/2026 · Ficha com rolagem por coluna
 - Na ficha do candidato, cada coluna rola sozinha dentro da janela (Perfil resumido/Carreira e Histórico/Entrevistas/Testes), com as abas fixas no topo. A posição de cada coluna fica guardada ao salvar ou trocar de aba.
 

@@ -227,6 +227,15 @@ Pedido da Gabu ao ver a v0.27: uma barra de rolagem em cada coluna, para ler as 
 - Abaixo de 1150 px continua como antes (colunas empilhadas, rolagem da janela).
 - Testado no Chrome (Playwright) com 12 anotações longas e perfil de 60 linhas; teste da v0.27 repetido sem erro.
 
+## v0.28 (03/12/2026) · A11 banco de talentos, A12 indicações no banco, A13 Dashboard
+Módulo `app/src/v0.28_banco_dash.js` + `.css`.
+- A11: `vBanco` refeito. As linhas são as pessoas das vagas que o perfil pode ver mais as indicações (para quem tem acesso a indicações). Filtros de várias escolhas próprios do banco (`S.bf`), separados dos filtros do Pipeline e do Dashboard; listas longas ganham campo "Procurar". Ano é o da entrada da pessoa (primeiro registro do histórico; sem isso, a data da vaga). Faixas de salário e pretensão aparecem só para quem vê salário e deixam de fora quem não tem valor. Lista em ordem alfabética.
+- Origem: o campo `origemBanco` (para quando o Banco PS for importado: Recrutei, plataforma anterior, SAM); sem ele, Indicação quando a pessoa veio do banco de indicações, senão Kanban de Vagas.
+- A12: indicação vira linha do banco com a tag "Indicação" no lugar da vaga; clicar abre a indicação para editar.
+- A13: filtros `cv` (classificação da vaga), `tv` (tipo; vaga sem tipo conta como Nova vaga) e `cc` (classificação do cliente) entram na barra de filtros do Dashboard e do Pipeline, que é a mesma. Sem situação escolhida, a aba "Pipeline das vagas" do Dashboard mostra as ativas (aplicado só durante o desenho, sem mexer no filtro do Pipeline); clicar em "Total de vagas" mostra todas.
+- Gráfico "Vagas por mês de abertura": colunas verticais dos 12 meses até o mês atual (ou o último mês com vaga), zero aparece, cor de destaque da marca, número em cima da coluna, dica ao passar o mouse, "Ver em tabela" e clique para filtrar ano e mês (clique de novo tira).
+- Testado no Chrome (Playwright) com dados fictícios: filtros combinados, indicação no banco, faixa de salário, ativas por padrão, filtros novos no Dashboard e no Pipeline, gráfico. Testes da v0.21 a v0.27 repetidos sem erro.
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.

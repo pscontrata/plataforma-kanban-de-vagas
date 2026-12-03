@@ -1,0 +1,14 @@
+/* v0.28: banco de talentos e Dashboard */
+.faixa28{display:inline-flex;align-items:center;gap:4px}
+.faixa28 .in{width:92px}
+.badge.ind28{background:#E7F2EF;color:#2F7A6E;border:1px solid #BFDCD5}
+.mselp{max-height:320px;overflow:auto}
+.mes28{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:190px;align-items:end;border-bottom:1px solid var(--line);padding-top:4px}
+.c28{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative;border-radius:6px}
+.c28:hover{background:#F2F6FB}
+.c28:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.c28 .b28{display:block;background:#006DC7;border-radius:4px 4px 0 0;margin:0 18%}
+.c28.on .b28{background:#0C3664}
+.c28 .v28{text-align:center;font-size:11px;color:#24272B;margin-bottom:2px;min-height:14px}
+.c28 .l28{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--muted)}
+.mes28{margin-bottom:22px}
