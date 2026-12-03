@@ -248,6 +248,14 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.29.1 · 03/12/2026 · Ajustes da conferência da v0.29
+Pedidos da Gabu ao conferir a v0.29.
+- **Saudação**: a EligIA usa o apelido do cadastro (Gabu, Bela, Mari). Exceção à regra do primeiro nome (A4), só na saudação. Sem apelido, primeiro nome.
+- **Biblioteca de prompts**: os nomes da v0.29 eram chutes. Agora a lista inicial é a da pasta PROMPTS PS (títulos "Prompt Mestre de … - PS Contrata (vX.Y)" e "Prompt · … · vX.Y"). Os chutes que ninguém preencheu saem; os que alguém mexeu ficam. "Nome no Drive" ganhou lista de opções. "Trazer da pasta do Drive" (com endereço e token) acrescenta o que faltar, sem apagar nada. Prompts de cliente não entram na lista fixa do código (repositório público): vêm da pasta pelo botão.
+- **Feedbacks**: card "Feedbacks novos da plataforma" no "Seu dia" da Master, com os de situação "Recebido".
+- **Backend v0.6**: `listaPrompts` (nome e versão vigente de cada prompt da pasta) e `prompt` pelo nome exato (sem acento e sem diferença de maiúsculas), escolhendo a maior versão e ignorando [OBSOLETO] e [PARA CONSOLIDAR].
+- A validar: qual prompt o botão "Gerar parecer" deve usar ("Briefing de Candidato" v1.6 ou o novo "Pareceres de Candidatos" v1.1).
+
 ## Relação com a Agenda de Vagas (projeto Planejamento de Vagas PS)
 - A Agenda de Vagas (https://claude.ai/artifact/LCPcQNCcT41Y7yRZm8mNbE, v31) já faz planejamento por pessoa com Google Agenda, cronograma e capacidade. Proposta: não recriar a grade no PS Vagas; PS Vagas vira fonte da verdade do cadastro e do realizado (Hunt e Kanban = o "realizado do dia" que a Agenda não conseguia ler da YAPP), e a Agenda lê daqui. Decisão da Gabu pendente.
 - Data Studio "Resultados PS" (PDF 21/10): Resumo executivo, Indicador faturamento (meta mensal 90/110/180 mil), Atingimento SLA2 (meta 80%), Fechamento do mês, Concluídas por mês, Vagas abertas, Para entrar, Resultado e dash por headhunter, Comissionamento, Monitoramento (agenda de contatos). Base para a aba Gestão das vagas.

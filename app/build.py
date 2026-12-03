@@ -11,9 +11,9 @@ reconhece a plataforma aberta no Chrome.
 import pathlib, sys
 
 AQUI = pathlib.Path(__file__).resolve().parent
-VERSAO = 'v0.29'
+VERSAO = 'v0.29.1'
 # Módulos aplicados por cima da base, em ordem (cada um tem um .js e, se precisar, um .css com o mesmo nome).
-MODULOS = ['v0.20_plataforma', 'v0.21_lote_a', 'v0.22_cadastro', 'v0.23_formulario', 'v0.24_extensao', 'v0.25_servidor', 'v0.26_lote_a3', 'v0.27_ficha', 'v0.28_banco_dash', 'v0.29_eligia_prompts']
+MODULOS = ['v0.20_plataforma', 'v0.21_lote_a', 'v0.22_cadastro', 'v0.23_formulario', 'v0.24_extensao', 'v0.25_servidor', 'v0.26_lote_a3', 'v0.27_ficha', 'v0.28_banco_dash', 'v0.29_eligia_prompts', 'v0.29_1_ajustes']
 
 s = (AQUI / 'src' / 'legado_v0.19.html').read_text(encoding='utf-8')
 

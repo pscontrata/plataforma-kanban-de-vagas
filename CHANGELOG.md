@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.29.1 · 03/12/2026 · Ajustes da conferência da v0.29
+- EligIA cumprimenta pelo apelido (Configurações › Usuários › Apelido); sem apelido, pelo primeiro nome.
+- IA e prompts: a biblioteca começa com os prompts que existem na pasta PROMPTS PS (os nomes chutados saem se ninguém mexeu neles). "Nome no Drive" vira lista de opções (dá para escrever também); "Trazer da pasta do Drive" acrescenta os que faltarem.
+- Feedbacks: a Master vê os novos num card do "Seu dia" da EligIA; clicar leva para Minha área › Feedback da plataforma.
+- Backend v0.6: ação `listaPrompts` e busca pelo nome exato do prompt, aceitando títulos "Prompt Mestre de … (vX.Y)" e "Prompt · … · vX.Y". Precisa publicar nova versão do script.
+
 ## v0.29 · 03/12/2026 · EligIA, biblioteca de prompts e feedback (fecha o Lote A)
 - A10.1: "Conversar com a EligIA" é a primeira opção e a que abre em toda página, com campo de conversa ("Boa tarde, … Como posso ajudar?"). Até a IA ser ligada (etapa 2), ela avisa e oferece atalhos.
 - A10.2: os cards do "Seu dia" recolhem e abrem ao clicar no título (cards vazios começam recolhidos). Depois de clicar num item, aparece "← Voltar para…" no topo do painel.
@@ -103,7 +109,7 @@ Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo
 - Cadastro completo de vagas, planejamento, agenda Google, cadastro de pessoas, filtros.
 
 ## Backend
-- v0.5 (05/11/2026): ação `inscricoes`. v0.4 (03/11): `agenda`. v0.3: `ping`, `statusVaga`, `prompt`.
+- v0.6 (03/12/2026): ação `listaPrompts`; prompt pelo nome exato. v0.5 (05/11/2026): ação `inscricoes`. v0.4 (03/11): `agenda`. v0.3: `ping`, `statusVaga`, `prompt`.
 
 ## Extensão do LinkedIn
 - v0.3.2 (11/2026): carreira completa do perfil, painel de conferência, nome do sistema vindo da plataforma.

@@ -123,8 +123,9 @@ function api_(q) {
   const token = PropertiesService.getScriptProperties().getProperty('TOKEN_PS') || TOKEN_PADRAO;
   if (q.token !== token) return json_({ ok: false, erro: 'token' });
   try {
-    if (q.acao === 'ping') return json_({ ok: true, versao: 'v0.5' });
+    if (q.acao === 'ping') return json_({ ok: true, versao: 'v0.6' });
     if (q.acao === 'statusVaga') return json_(statusVaga_(q));
+    if (q.acao === 'listaPrompts') return json_(listaPrompts_());
     if (q.acao === 'prompt') return json_(promptVigente_(q.nome || 'Briefing de Candidato'));
     if (q.acao === 'agenda') return json_(agenda_(q));
     if (q.acao === 'inscricoes') return json_(inscricoes_(q));
@@ -145,23 +146,42 @@ function statusVaga_(q) {
   } finally { lock.releaseLock(); }
   return { ok: true, codigo: cod, aberta: linha[6] };
 }
-/** Lê a versão vigente (maior número, sem [OBSOLETO]) de um prompt-mestre na pasta PROMPTS PS e devolve só a PARTE A. */
-function promptVigente_(nome) {
-  const it = DriveApp.getFolderById(PASTA_PROMPTS).searchFiles("title contains 'Prompt Mestre de " + nome.replace(/'/g, "\\'") + "' and trashed = false");
-  let melhor = null;
+/** Nome e versão de um prompt pelo título do documento. Aceita "Prompt Mestre de X - PS Contrata (v1.2)" e "Prompt · X · v1.2". */
+function infoPrompt_(t) {
+  let m = t.match(/^Prompt Mestre de (.+?) - PS Contrata \(v(\d+)\.(\d+)\)/i);
+  if (!m) m = t.match(/^Prompt · (.+?) · v(\d+)\.(\d+)/i);
+  if (!m || /OBSOLETO/i.test(t)) return null;
+  return { nome: m[1].trim(), n: +m[2] * 1000 + +m[3], versao: 'v' + m[2] + '.' + m[3] };
+}
+const chave_ = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+/** Versão mais alta de cada prompt da pasta PROMPTS PS (só documentos Google, sem [OBSOLETO]). */
+function promptsDaPasta_() {
+  const it = DriveApp.getFolderById(PASTA_PROMPTS).getFiles(), melhor = {};
   while (it.hasNext()) {
-    const f = it.next(), t = f.getName();
-    if (/OBSOLETO/i.test(t) || f.getMimeType() !== MimeType.GOOGLE_DOCS) continue;
-    const m = t.match(/\(v(\d+)\.(\d+)\)/); if (!m) continue;
-    const n = +m[1] * 1000 + +m[2];
-    if (!melhor || n > melhor.n) melhor = { n: n, id: f.getId(), versao: 'v' + m[1] + '.' + m[2], nome: t };
+    const f = it.next();
+    if (f.getMimeType() !== MimeType.GOOGLE_DOCS) continue;
+    const i = infoPrompt_(f.getName()); if (!i) continue;
+    const k = chave_(i.nome);
+    if (!melhor[k] || i.n > melhor[k].n) melhor[k] = { nome: i.nome, n: i.n, versao: i.versao, id: f.getId(), titulo: f.getName() };
   }
+  return melhor;
+}
+/** Lista de prompts disponíveis na pasta (nome e versão vigente). */
+function listaPrompts_() {
+  const m = promptsDaPasta_();
+  return { ok: true, prompts: Object.keys(m).map(k => ({ nome: m[k].nome, versao: m[k].versao })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')) };
+}
+/** Lê a versão vigente (maior número, sem [OBSOLETO]) de um prompt da pasta PROMPTS PS e devolve só a PARTE A (ou o texto todo, se não houver partes). */
+function promptVigente_(nome) {
+  const melhor = promptsDaPasta_()[chave_(nome)];
   if (!melhor) return { ok: false, erro: 'prompt não encontrado' };
   const tx = DocumentApp.openById(melhor.id).getBody().getText();
   const ini = tx.search(/PARTE A\s*[—–-]/i), fim = tx.search(/PARTE B\s*[—–-]/i);
   let parteA = ini >= 0 ? tx.slice(ini, fim > ini ? fim : undefined) : tx;
-  parteA = parteA.replace(/^PARTE A[^\n]*\n/i, '').replace(/_{5,}\s*$/, '').trim();
-  return { ok: true, versao: melhor.versao, docId: melhor.id, nome: melhor.nome, texto: parteA };
+  parteA = parteA.replace(/^PARTE A[^
+]*
+/i, '').replace(/_{5,}\s*$/, '').trim();
+  return { ok: true, versao: melhor.versao, docId: melhor.id, nome: melhor.titulo, texto: parteA };
 }
 /** Inscrições recebidas pela página (aba Matriz). Só leitura: o PS Vagas não altera a base. Filtra por código da vaga se vier. */
 function inscricoes_(q) {
