@@ -1,0 +1,2 @@
+/* v0.30.2: sem animação de largura no menu da esquerda (a cada redesenho ele abria e fechava num piscar e a tela pulava) */
+.side{transition:none}

@@ -386,6 +386,8 @@ h1{color:var(--navy)}
 /* v0.30: faixa de conexão com o Google Drive (Configurações › IA e prompts) */
 .note.drv30{display:flex;align-items:center;gap:10px;margin:0 0 12px;background:#EEF5FC;border-left-color:#006DC7;color:#24272B}
 .note.drv30.ok{background:#EEF7F0;border-left-color:#2E7D4F}
+/* v0.30.2: sem animação de largura no menu da esquerda (a cada redesenho ele abria e fechava num piscar e a tela pulava) */
+.side{transition:none}
 </style></head><body><script>
 // ===== DADOS DO PROTÓTIPO (em memória; recarregar a página volta ao estado inicial) =====
 const HOJE = new Date(); HOJE.setHours(12,0,0,0);
@@ -2135,7 +2137,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.30.1';
+const APP_VERSAO='v0.30.2';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -4904,6 +4906,26 @@ function drv30Painel(){if(!SRV.ativo)return '';const s=DRV30.situacao;
     if(g.length&&telaAtual()===antes)try{g.forEach(o=>{const e=iguais(o.k)[o.n];if(!e||(o.val!==null&&e.value!==o.val))return;
       e.scrollTop=o.top;e.scrollLeft=o.left;rolados.add(e);});}catch(e){}
     return x;};
+})();
+
+// ===================== v0.30.2: a tela não pula mais a cada clique; botões do Drive avisam que estão lendo =====================
+// Pedido da Gabu (04/12, com vídeo): "a tela treme quando clico em qualquer coisa", em Configurações e em outros lugares.
+// Causa: com o menu da esquerda recolhido, cada redesenho criava o menu aberto (210 px) e o recolhia em seguida;
+// a animação de largura fazia o menu abrir e fechar num piscar e empurrava a tela toda para o lado.
+// A animação saiu (v0.30_2_menu.css). O menu continua abrindo e recolhendo pelo botão, só que sem o efeito.
+
+// Os botões do Drive dizem na hora que começaram (o Google às vezes demora alguns segundos para responder)
+(function(){
+  const lendo=()=>{if(SRV.ativo)toast('Lendo no Google Drive…');};
+  const _ap=atualizarPromptDrive;
+  atualizarPromptDrive=async function(avisar){
+    if(!avisar)return _ap(avisar);
+    lendo();
+    // o aviso de quem clicou aparece mesmo se a conferência automática da abertura ainda estiver em andamento
+    const q=DRV30.quietos;DRV30.quietos=0;
+    try{return await _ap(avisar);}finally{DRV30.quietos+=q;}};
+  const _bb=bibBuscar29;bibBuscar29=async function(id,avisar){if(avisar&&id!=='parecer')lendo();return _bb(id,avisar);};
+  const _bp=bibPasta291;bibPasta291=async function(){lendo();return _bp();};
 })();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial

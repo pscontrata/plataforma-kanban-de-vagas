@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.30.2 · 04/12/2026
+- Tela "tremendo" ao clicar (Configurações e outros lugares): com o menu da esquerda recolhido, cada redesenho abria e fechava o menu num piscar e empurrava a tela para o lado. A animação de largura do menu saiu.
+- "Trazer da pasta do Drive" e "Buscar versão vigente no Drive" avisam na hora que estão lendo; o aviso do resultado não some mais se a conferência automática da abertura ainda estiver rodando.
+
 ## v0.30.1 · 04/12/2026
 - Tela "tremendo" em Configurações: listas com rolagem própria (ex.: a lista de prompts) voltavam para o topo a cada clique. Agora ficam onde estavam.
 - Drive: falha de rede passageira no servidor é tentada de novo (até 3 vezes) e, se continuar, aparece uma mensagem clara em vez de erro.
