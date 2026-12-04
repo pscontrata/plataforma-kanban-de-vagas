@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.32 · 04/12/2026 · Página de inscrição no servidor (S6)
+- O servidor tem a própria página de inscrição da vaga (`/inscricao/<código>`), com as mesmas regras da do Apps Script (cliente nunca aparece; LinkedIn ou currículo; LGPD; vaga encerrada não recebe).
+- A pessoa inscrita entra direto na lista de inscrições da vaga, na hora; inscrita de novo não duplica. O currículo fica guardado no banco (entra no backup) e abre na ficha, só para quem tem login.
+- Abrir e encerrar inscrições vale na página na hora, sem sincronizar com o Google.
+- Só entra em uso quando a plataforma tiver endereço na internet (`PUBLICO_URL`). Até lá, o link continua o do Apps Script.
+
 ## v0.31 · 04/12/2026 · Extensão do LinkedIn na plataforma do servidor (S6)
 - Extensão v0.4.0: funciona com a plataforma do servidor (localhost:3000 hoje, vagas.pscontrata.com.br depois). Só age em página com a marca da plataforma.
 - A tela só aceita perfis da extensão depois de carregar os dados do servidor e avisa a extensão para mandar a fila (antes, um perfil que chegasse cedo podia sumir da fila).

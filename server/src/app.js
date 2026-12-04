@@ -12,6 +12,7 @@ import { versaoTela } from './versao.js';
 import { rotasRegistros } from './rotas.js';
 import { rotasLogin, contextoDe } from './auth.js';
 import { rotasDrive } from './drive.js';
+import { rotasInscricaoPublica, rotasInscricaoInterna } from './inscricao.js';
 
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -44,16 +45,20 @@ export async function montarApp(opcoes = {}) {
     if (banco) {
       try { await banco.query('select 1'); bancoOk = true; } catch { bancoOk = false; }
     }
-    return { ok: bancoOk !== false, ambiente: config.ambiente, tela: versaoTela(config.pastaTela), banco: bancoOk };
+    // inscricao: endereço público da página de inscrição (vazio enquanto a plataforma não tiver endereço na internet)
+    return { ok: bancoOk !== false, ambiente: config.ambiente, tela: versaoTela(config.pastaTela), banco: bancoOk, inscricao: config.publicoUrl || null };
   });
 
   if (banco) {
     await app.register(async api => { await rotasLogin(api, { banco }); });
+    // Página pública de inscrição da vaga: sem login, com limite de envios por endereço
+    await app.register(async api => { await rotasInscricaoPublica(api, { banco }); });
     // Dados: só com login. O contexto (quem é e o que pode) é montado antes de qualquer leitura ou gravação.
     await app.register(async api => {
       api.addHook('onRequest', async req => { req.ctx = await contextoDe(banco, req); });
       await rotasRegistros(api, { banco });
       await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive });
+      await rotasInscricaoInterna(api, { banco });
     });
   }
 

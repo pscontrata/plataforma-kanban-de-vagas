@@ -248,6 +248,17 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.32 · 04/12/2026 · Página de inscrição no servidor (S6)
+Próximo passo do plano (S6): a inscrição sai do Apps Script. Servidor:
+- Migração 004: tabela `inscricoes` (o envio como veio, com o currículo em `bytea`, até 5 MB). O currículo fica no banco para entrar no backup diário; só sai pela rota com login `GET /api/inscricoes/:id/curriculo` (perfil com acesso a candidatos e à vaga).
+- `GET /inscricao/:codigo`: página pública (sem login, `noindex`), sem o nome do cliente; local, modelo e contratação só se marcados para publicar. Vaga com etapa não ativa, sigilosa ou com inscrições fechadas mostra "encerradas".
+- `POST /api/publico/inscricao/:codigo`: mesmas validações do Apps Script; tipo do currículo conferido pelo conteúdo (PDF, DOC, DOCX); armadilha anti-robô; limite de 5 envios a cada 10 minutos por endereço. A pessoa entra na vaga pelo `gravar` (com versão e histórico, autor "Página de inscrição"), então as colegas recebem pelas mudanças; mesmo e-mail ou LinkedIn na mesma vaga junta ao card (como a importação da v0.14).
+- `PUBLICO_URL` no .env: preenchido, `/api/saude` informa o endereço e a tela gera o link `PUBLICO_URL/inscricao/<código>`; vazio, continua o link do Apps Script. A busca das inscrições do Apps Script continua enquanto houver link antigo circulando.
+Tela (v0.32_inscricao.js): link novo, abrir/encerrar sem chamar o Google, e o currículo abre na ficha (aba Currículo).
+Testado: 4 testes novos no servidor (41 no total) e, no servidor local com `PUBLICO_URL` de teste, inscrição fictícia pelo celular entrando na vaga sozinha em até 8 s, currículo baixando na ficha, encerrar e reabrir valendo na página.
+Falta para usar com candidatos: endereço público com HTTPS (DNS do vagas.pscontrata.com.br na Hostinger + proxy com certificado na VPS + porta 443 liberada), depois `PUBLICO_URL` no deploy/.env.
+- Limite conhecido: o contador `inscritos` da vaga não sobe pelas inscrições do servidor (a lista de inscrições mostra as pessoas).
+
 ## v0.31 · 04/12/2026 · Extensão do LinkedIn na plataforma do servidor (S6)
 A ponte da extensão (`ps_bridge.js`) só entrava em endereço com "ps_vagas", então não falava com a plataforma em localhost:3000. Extensão v0.4.0: a ponte também entra em `http://localhost/*`, `http://127.0.0.1/*` e `https://vagas.pscontrata.com.br/*`, mas só age se a página tiver `<meta name="ps-plataforma" content="kanban-de-vagas">` (o build põe na página), para não entregar perfis a outro site aberto no mesmo endereço. A forma de arquivo continua igual.
 Risco encontrado e tratado: no servidor, os dados chegam alguns segundos depois de abrir; um perfil entregue antes disso não achava a vaga, era confirmado (PSV_ACK) e saía da fila. Agora a tela ignora PSV_PING/PSV_ADD até `SRV.pronto` e então manda `PSV_PRONTO`, que faz a ponte reenviar o PING e a fila. A pessoa criada é gravada pelo salvamento normal do servidor (o que não foi enviado fica guardado no navegador).
