@@ -1,0 +1,2 @@
+/* v0.30.3: faixa de versão nova (fica fora da área redesenhada) */
+.versaoNova{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:98;display:flex;align-items:center;gap:10px;background:#fff;color:var(--graf);border:1px solid #006DC7;border-radius:12px;padding:8px 10px 8px 14px;box-shadow:0 6px 20px rgba(12,54,100,.15);font-size:13px}

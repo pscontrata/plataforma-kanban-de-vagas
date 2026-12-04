@@ -388,6 +388,8 @@ h1{color:var(--navy)}
 .note.drv30.ok{background:#EEF7F0;border-left-color:#2E7D4F}
 /* v0.30.2: sem animação de largura no menu da esquerda (a cada redesenho ele abria e fechava num piscar e a tela pulava) */
 .side{transition:none}
+/* v0.30.3: faixa de versão nova (fica fora da área redesenhada) */
+.versaoNova{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:98;display:flex;align-items:center;gap:10px;background:#fff;color:var(--graf);border:1px solid #006DC7;border-radius:12px;padding:8px 10px 8px 14px;box-shadow:0 6px 20px rgba(12,54,100,.15);font-size:13px}
 </style></head><body><script>
 // ===== DADOS DO PROTÓTIPO (em memória; recarregar a página volta ao estado inicial) =====
 const HOJE = new Date(); HOJE.setHours(12,0,0,0);
@@ -2137,7 +2139,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.30.2';
+const APP_VERSAO='v0.30.3';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -4926,6 +4928,27 @@ function drv30Painel(){if(!SRV.ativo)return '';const s=DRV30.situacao;
     try{return await _ap(avisar);}finally{DRV30.quietos+=q;}};
   const _bb=bibBuscar29;bibBuscar29=async function(id,avisar){if(avisar&&id!=='parecer')lendo();return _bb(id,avisar);};
   const _bp=bibPasta291;bibPasta291=async function(){lendo();return _bp();};
+})();
+
+// ===================== v0.30.3: aviso de versão nova =====================
+// A Gabu continuou vendo a tremida corrigida na v0.30.2 porque a aba aberta ainda rodava a versão anterior
+// (o servidor atualiza sozinho, mas a página aberta não). Agora, no servidor, a plataforma confere a cada minuto
+// e quando a aba volta a ficar visível; se houver versão nova, mostra uma faixa com "Atualizar agora".
+// Não recarrega sozinha: nada apaga o que a pessoa está digitando.
+let VNOVA30=null;   // versão nova encontrada (null = nenhuma ou a pessoa clicou em "Depois")
+function faixaVersao30(){if(!VNOVA30||document.getElementById('versaoNova'))return;
+  const d=document.createElement('div');d.id='versaoNova';d.className='versaoNova';
+  d.innerHTML=`<span>Há uma versão nova da plataforma (${esc(VNOVA30)}).</span><button class="btn pri sm" onclick="location.reload()">Atualizar agora</button><button class="btn sm" onclick="VNOVA30=null;this.parentNode.remove()">Depois</button>`;
+  document.body.appendChild(d);}
+(function(){if(!SRV.ativo)return;
+  const _r=render;render=function(){const x=_r.apply(this,arguments);faixaVersao30();return x;};   // o redesenho não apaga a faixa
+  const vistas=new Set();
+  async function conferir(){try{
+    const r=await fetch('/api/saude',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+    if(!j.tela||j.tela===APP_VERSAO||vistas.has(j.tela))return;
+    vistas.add(j.tela);VNOVA30=j.tela;faixaVersao30();}catch(e){}}
+  setInterval(conferir,60000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')conferir();});
 })();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
