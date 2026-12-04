@@ -100,7 +100,15 @@ export async function rotasDrive(app, { banco, buscar = fetch, renovar = null, r
   async function driveGet(caminho, params, comoTexto = false) {
     const token = await tokenDeAcesso();
     const url = `https://www.googleapis.com/drive/v3/${caminho}?${new URLSearchParams(params)}`;
-    const r = await buscar(url, { headers: { Authorization: `Bearer ${token}` } });
+    // a rede do servidor às vezes falha por um instante (ex.: não acha o endereço do Google): tenta até 3 vezes
+    let r;
+    for (let tentativa = 1; ; tentativa++) {
+      try { r = await buscar(url, { headers: { Authorization: `Bearer ${token}` } }); break; }
+      catch {
+        if (tentativa >= 3) throw erroDrive(502, 'Não consegui falar com o Google agora (falha de rede no servidor). Tente de novo em instantes.');
+        await new Promise(ok => setTimeout(ok, 700 * tentativa));
+      }
+    }
     if (r.status === 401) acesso = { token: null, vence: 0 };
     if (r.status === 404) throw erroDrive(404, 'Não encontrei a pasta ou o documento no Drive (a conta conectada tem acesso a ela?).');
     if (!r.ok) throw erroDrive(502, `O Drive respondeu com erro (${r.status}).`);

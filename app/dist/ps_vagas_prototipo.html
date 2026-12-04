@@ -2135,7 +2135,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.30';
+const APP_VERSAO='v0.30.1';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -4776,7 +4776,7 @@ async function bibPasta291(){
     if(!j.ok)throw new Error(j.erro==='acao'?'o script do Google ainda está na versão antiga (precisa da v0.6)':(j.erro||'resposta vazia'));
     CONFIG.bibDriveLista=j.prompts||[];const n=acrescentar291(CONFIG.bibDriveLista.map(x=>x.nome));
     audit(`Biblioteca de prompts: lista da pasta do Drive lida (${CONFIG.bibDriveLista.length} prompts, ${n} novos)`);
-    toast(n?`${n} prompt(s) da pasta entraram na biblioteca`:'A biblioteca já tem todos os prompts da pasta');render();}
+    toast(`Pasta do Drive lida: ${CONFIG.bibDriveLista.length} prompts. `+(n?`${n} novo(s) entraram na biblioteca.`:'A biblioteca já tinha todos.'));render();}
   catch(e){toast(`Não consegui ler a pasta do Drive: ${e.message||e}`);}}
 (function(){const _cb=cBib29;
   cBib29=function(){migra291();let h=_cb();
@@ -4885,6 +4885,26 @@ function drv30Painel(){if(!SRV.ativo)return '';const s=DRV30.situacao;
   return drv30Painel()+h;};})();
 (function(){const _bs=bibSituacao29;bibSituacao29=function(p){
   if(SRV.ativo&&p.erro&&driveOk30())return `<span class="badge b-nao" title="${esc(p.erro)}">Drive: não li</span>`;return _bs(p);};})();
+
+// ===================== v0.30.1: listas internas não voltam para o topo a cada clique =====================
+// Pedido da Gabu (04/12): "a tela treme quando clico em qualquer coisa em Configurações". Cada clique redesenha a tela;
+// a página mantinha a rolagem, mas as listas com rolagem própria (ex.: a lista de prompts) voltavam para o topo.
+// Agora, se a pessoa continua na mesma tela, cada lista que ela rolou volta para onde estava (textos só se o conteúdo não mudou).
+(function(){
+  const rolados=new Set();   // só o que a pessoa rolou: não pesa no redesenho
+  document.addEventListener('scroll',ev=>{const e=ev.target;if(e&&e.nodeType===1&&!e.classList.contains('content'))rolados.add(e);},true);
+  const telaAtual=()=>[S.view,S.cfg,S.vagaId,S.tab].join('|');
+  const chaveEl=e=>e.tagName+'.'+String(e.className||'')+'#'+(e.id||'');
+  const iguais=k=>[...document.getElementsByTagName(k.split('.')[0])].filter(x=>chaveEl(x)===k);
+  const _r=render;render=function(){
+    const antes=telaAtual(),g=[];
+    rolados.forEach(e=>{if(!e.isConnected){rolados.delete(e);return;}if(!(e.scrollTop>0||e.scrollLeft>0))return;
+      const k=chaveEl(e);g.push({k,n:iguais(k).indexOf(e),top:e.scrollTop,left:e.scrollLeft,val:e.tagName==='TEXTAREA'?e.value:null});});
+    const x=_r.apply(this,arguments);
+    if(g.length&&telaAtual()===antes)try{g.forEach(o=>{const e=iguais(o.k)[o.n];if(!e||(o.val!==null&&e.value!==o.val))return;
+      e.scrollTop=o.top;e.scrollLeft=o.left;rolados.add(e);});}catch(e){}
+    return x;};
+})();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
 if(!carregar())semear();

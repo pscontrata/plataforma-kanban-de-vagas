@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.30.1 · 04/12/2026
+- Tela "tremendo" em Configurações: listas com rolagem própria (ex.: a lista de prompts) voltavam para o topo a cada clique. Agora ficam onde estavam.
+- Drive: falha de rede passageira no servidor é tentada de novo (até 3 vezes) e, se continuar, aparece uma mensagem clara em vez de erro.
+- "Trazer da pasta do Drive" diz quantos prompts leu da pasta, mesmo quando não há nenhum novo.
+
 ## v0.30 · 04/12/2026 · Prompts lidos do Google Drive pelo servidor (S6)
 - Configurações › IA e prompts: faixa "Google Drive" com "Conectar Google Drive" (só Master, uma vez). Conectado, "Buscar versão vigente no Drive" e "Trazer da pasta do Drive" passam a funcionar no servidor, sem Apps Script e sem token na tela.
 - O servidor lê só a pasta PROMPTS PS (permissão de leitura do Drive). O acesso fica cifrado no banco; a chave, só no .env do servidor.

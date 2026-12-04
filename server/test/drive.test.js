@@ -26,8 +26,9 @@ test('nomes e versões: pega a versão mais alta, ignora OBSOLETO, PDF e o que n
   assert.equal(parteA('sem partes'), 'sem partes');
 });
 
-let t, pedidos = [];
+let t, pedidos = [], falhasDeRede = 0;
 const buscar = async (url, opcoes) => {
+  if (falhasDeRede > 0) { falhasDeRede--; throw new TypeError('fetch failed'); }
   pedidos.push({ url, auth: opcoes?.headers?.Authorization });
   const u = new URL(url);
   if (u.pathname === '/drive/v3/files') return new Response(JSON.stringify({ files: ARQUIVOS }), { status: 200 });
@@ -98,4 +99,15 @@ test('desconectar: só Master, e apaga o acesso guardado', pular, async () => {
   assert.equal((await t.como('gabu').post('/api/google/drive/desconectar', {})).statusCode, 200);
   assert.equal((await t.banco.query('select count(*)::int n from integracoes')).rows[0].n, 0);
   assert.equal((await t.como('gabu').get('/api/google/drive/situacao')).json().conectado, false);
+});
+
+test('falha de rede por um instante: tenta de novo; se continuar, avisa sem erro 500', pular, async () => {
+  await t.banco.query("insert into integracoes (nome, dados, segredo) values ('googleDrive', '{}', $1) on conflict (nome) do update set segredo = excluded.segredo", [_teste.cifrar('codigo-ficticio')]);
+  falhasDeRede = 1;
+  const r1 = await t.como('bela').get('/api/google/drive/prompt?nome=Kickoff');
+  assert.equal(r1.statusCode, 200); assert.equal(r1.json().versao, 'v1.10');
+  falhasDeRede = 10;
+  const r2 = await t.como('bela').get('/api/google/drive/prompt?nome=Kickoff');
+  assert.equal(r2.statusCode, 502); assert.match(r2.json().erro, /falha de rede/);
+  falhasDeRede = 0;
 });

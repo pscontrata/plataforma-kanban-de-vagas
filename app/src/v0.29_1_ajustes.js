@@ -36,7 +36,7 @@ async function bibPasta291(){
     if(!j.ok)throw new Error(j.erro==='acao'?'o script do Google ainda está na versão antiga (precisa da v0.6)':(j.erro||'resposta vazia'));
     CONFIG.bibDriveLista=j.prompts||[];const n=acrescentar291(CONFIG.bibDriveLista.map(x=>x.nome));
     audit(`Biblioteca de prompts: lista da pasta do Drive lida (${CONFIG.bibDriveLista.length} prompts, ${n} novos)`);
-    toast(n?`${n} prompt(s) da pasta entraram na biblioteca`:'A biblioteca já tem todos os prompts da pasta');render();}
+    toast(`Pasta do Drive lida: ${CONFIG.bibDriveLista.length} prompts. `+(n?`${n} novo(s) entraram na biblioteca.`:'A biblioteca já tinha todos.'));render();}
   catch(e){toast(`Não consegui ler a pasta do Drive: ${e.message||e}`);}}
 (function(){const _cb=cBib29;
   cBib29=function(){migra291();let h=_cb();

@@ -248,6 +248,10 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.30.1 · 04/12/2026 · Rolagem das listas e falha de rede do Drive
+A Gabu relatou que a tela treme ao clicar em qualquer coisa em Configurações. Medido: o redesenho leva 10 a 20 ms, sem deslocamento de layout e com a rolagem da página mantida; o que mudava era a rolagem das listas internas (ex.: lista de prompts), que voltava para o topo. Correção geral: o redesenho devolve a rolagem das listas que a pessoa rolou, se ela continua na mesma tela. A validar com a Gabu se a tremida sumiu.
+Na primeira leitura real do Drive, o servidor não achou o endereço do Google por um instante (DNS, EAI_AGAIN) e respondeu erro 500; as leituras seguintes funcionaram. Agora tenta até 3 vezes.
+
 ## v0.30 · 04/12/2026 · Prompts lidos do Google Drive pelo servidor (S6)
 A Gabu perguntou por que continuar usando o Apps Script para ler os prompts. Decisão: o servidor lê o Drive direto. A Master autoriza uma vez (OAuth do Google, escopo `drive.readonly`, cliente "PS Contrata Vagas", app interno); o servidor guarda o código de acesso cifrado (AES-256-GCM, chave derivada de `GOOGLE_CLIENT_SECRET`, que fica só no .env) na tabela `integracoes`, que nunca vai para a tela. Rotas: `/api/google/drive/situacao`, `conectar` e `desconectar` (só Master, nem com "Ver como"), `retorno`, `prompts` e `prompt?nome=` (qualquer pessoa com login).
 - Conta de serviço descartada: o Google a trata como pessoa de fora, e a pasta fica num Drive compartilhado que provavelmente bloqueia compartilhar com gente de fora.
