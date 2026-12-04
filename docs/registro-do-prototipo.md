@@ -248,6 +248,13 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.31 · 04/12/2026 · Extensão do LinkedIn na plataforma do servidor (S6)
+A ponte da extensão (`ps_bridge.js`) só entrava em endereço com "ps_vagas", então não falava com a plataforma em localhost:3000. Extensão v0.4.0: a ponte também entra em `http://localhost/*`, `http://127.0.0.1/*` e `https://vagas.pscontrata.com.br/*`, mas só age se a página tiver `<meta name="ps-plataforma" content="kanban-de-vagas">` (o build põe na página), para não entregar perfis a outro site aberto no mesmo endereço. A forma de arquivo continua igual.
+Risco encontrado e tratado: no servidor, os dados chegam alguns segundos depois de abrir; um perfil entregue antes disso não achava a vaga, era confirmado (PSV_ACK) e saía da fila. Agora a tela ignora PSV_PING/PSV_ADD até `SRV.pronto` e então manda `PSV_PRONTO`, que faz a ponte reenviar o PING e a fila. A pessoa criada é gravada pelo salvamento normal do servidor (o que não foi enviado fica guardado no navegador).
+Testado com a extensão carregada num Chromium de teste e o servidor local: perfil fictício na fila com a plataforma fechada, ao abrir entrou na vaga com a carreira, a fila esvaziou e outra aba leu a pessoa do servidor.
+- Limite conhecido: com duas abas da plataforma abertas ao mesmo tempo, as duas podem receber o mesmo perfil antes de uma ver a gravação da outra (pessoa duplicada). A validar no uso; se acontecer, tratar no servidor.
+- Pacote: `captura_linkedin_ps_v0.4.0.zip`, a subir na pasta "04 Extensão LinkedIn" do Drive.
+
 ## v0.30.3 · 04/12/2026 · Aviso de versão nova
 Depois da v0.30.2 a Gabu disse que a animação continuava. Nos registros do servidor, a aba dela não baixou a página nova depois da publicação (só voltou a buscar dados), ou seja, ainda rodava a v0.30.1. Medição local com o menu recolhido e a EligIA aberta, gravando a tela quadro a quadro: nenhum movimento passageiro em Configurações. Para não depender de Ctrl+F5: a página confere `/api/saude` a cada minuto e ao voltar para a aba; se `tela` for diferente de `APP_VERSAO`, mostra a faixa "Atualizar agora" / "Depois" (fora da área redesenhada, recolocada a cada redesenho). Não recarrega sozinha para não apagar o que estiver sendo digitado. A validar com a Gabu depois de atualizar: se a animação sumiu.
 

@@ -61,6 +61,7 @@ Cada fase termina com algo que a Gabu vê funcionando e aprova antes da próxima
 **S6 · Integrações**
 - Extensão do LinkedIn gravando direto no servidor; página de inscrição (sai do Apps Script); Primeiro acesso / Meu cadastro com Drive, Agenda e Gmail; envio de e-mail pelo Gmail da PS.
 - Entrega: captura e inscrição chegando sozinhas na vaga.
+- Feito (v0.31, 04/12): extensão do LinkedIn gravando na plataforma do servidor. Falta: página de inscrição fora do Apps Script; Primeiro acesso / Meu cadastro; e-mail pelo Gmail da PS.
 - Lembrete (04/12, pedido da Gabu): conferir com ela, na tela dela, os botões "Trazer da pasta do Drive" e "Buscar versão vigente no Drive" (Configurações › IA e prompts). O servidor respondeu todas as leituras com sucesso e a biblioteca já tem os prompts da pasta; a v0.30.2 passou a avisar "Lendo no Google Drive…" e a mostrar sempre o resultado. Falta ela confirmar que vê os avisos.
 
 **S7 · Time usando**

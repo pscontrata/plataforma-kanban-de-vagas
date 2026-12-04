@@ -1,4 +1,4 @@
-Captura LinkedIn · PS Contrata (extensão do Chrome) · v0.3.2
+Captura LinkedIn · PS Contrata (extensão do Chrome) · v0.4.0
 
 O QUE FAZ
 Em qualquer perfil do LinkedIn aparece uma aba azul "+" na lateral direita. Um clique lê o perfil
@@ -11,9 +11,10 @@ INSTALAR (uma vez por computador, 2 minutos)
 2. No Chrome, abra chrome://extensions e ligue "Modo do desenvolvedor" (canto superior direito).
 3. Se a versão antiga (PS Vagas – LinkedIn v0.2) estiver instalada, clique em "Remover" nela.
 4. Clique em "Carregar sem compactação" e escolha a pasta.
-5. Em "Detalhes" da extensão, ligue "Permitir acesso a URLs de arquivo" (é o que liga a extensão ao
-   sistema de vagas, que hoje é um arquivo no seu computador).
-6. Abra o sistema de vagas (ps_vagas_prototipo.html) uma vez: isso carrega a lista de vagas na extensão.
+5. Abra a plataforma (ou recarregue com F5, se já estiver aberta): isso carrega a lista de vagas na extensão.
+   Desde a v0.4 a extensão funciona com a plataforma do servidor (hoje http://localhost:3000; depois,
+   https://vagas.pscontrata.com.br). Só se você ainda usar a plataforma como arquivo (ps_vagas_prototipo.html):
+   em "Detalhes" da extensão, ligue também "Permitir acesso a URLs de arquivo".
 
 USAR
 1. Abra o perfil da pessoa no LinkedIn (endereço linkedin.com/in/...).

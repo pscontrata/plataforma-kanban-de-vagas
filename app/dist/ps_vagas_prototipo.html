@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plataforma Kanban de Vagas</title><style>
+<!doctype html><html lang="pt-BR"><head><meta name="ps-plataforma" content="kanban-de-vagas"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plataforma Kanban de Vagas</title><style>
 :root{
   --navy:#0C3664; --blue:#006DC7; --graf:#24272B; --gold:#A68A56; --off:#F9F8F4;
   --line:#E3E1DA; --muted:#6B6F76; --card:#FFFFFF; --bg:#F3F2EE;
@@ -2139,7 +2139,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.30.3';
+const APP_VERSAO='v0.31';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -4950,6 +4950,29 @@ function faixaVersao30(){if(!VNOVA30||document.getElementById('versaoNova'))retu
   setInterval(conferir,60000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')conferir();});
 })();
+
+// ===================== v0.31: extensão do LinkedIn gravando na plataforma do servidor (S6) =====================
+// A extensão v0.4 entra também na plataforma do servidor (reconhece a marca <meta name="ps-plataforma"> que o build põe na página).
+// No servidor os dados chegam alguns segundos depois de abrir: se um perfil chegasse antes, a tela não acharia a vaga,
+// confirmaria o recebimento e o perfil sairia da fila. Agora a tela só aceita perfis depois de carregada e avisa a extensão
+// (PSV_PRONTO) para ela mandar o que está na fila. O que entra é gravado no servidor pelo salvamento normal
+// (o que ainda não foi enviado fica guardado no navegador até conseguir).
+(function(){if(!SRV.ativo)return;
+  window.addEventListener('message',e=>{
+    if(e.source!==window||!e.data||typeof e.data!=='object')return;
+    if(!SRV.pronto&&(e.data.type==='PSV_PING'||e.data.type==='PSV_ADD'))e.stopImmediatePropagation();
+  },true);
+  const esperar=setInterval(()=>{if(!SRV.pronto)return;clearInterval(esperar);window.postMessage({type:'PSV_PRONTO'},'*');},300);
+})();
+
+// Passo a passo de instalação: no servidor não precisa do acesso a arquivos; nome do pacote novo
+(function(){const _a=abrirInstalarExtensao;abrirInstalarExtensao=function(){_a();const f=S.modal;
+  S.modal=()=>{let h=f().replace('captura_linkedin_ps_v0.3.2.zip','captura_linkedin_ps_v0.4.0.zip');
+    if(SRV.ativo)h=h.replace(/<li>Em <b>Detalhes<\/b> da extensão, ligue <b>Permitir acesso a URLs de arquivo<\/b>.<\/li>/,'')
+      .replace('<li>Abra a plataforma uma vez: isso leva a lista de vagas para a extensão. Pronto.</li>',
+        '<li>Recarregue a plataforma (F5): isso leva a lista de vagas para a extensão. Pronto.</li>');
+    return h;};
+  render();};})();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
 if(!carregar())semear();

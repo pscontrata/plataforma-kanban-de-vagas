@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.31 · 04/12/2026 · Extensão do LinkedIn na plataforma do servidor (S6)
+- Extensão v0.4.0: funciona com a plataforma do servidor (localhost:3000 hoje, vagas.pscontrata.com.br depois). Só age em página com a marca da plataforma.
+- A tela só aceita perfis da extensão depois de carregar os dados do servidor e avisa a extensão para mandar a fila (antes, um perfil que chegasse cedo podia sumir da fila).
+- Passo a passo de instalação: no servidor não precisa mais de "Permitir acesso a URLs de arquivo".
+
 ## v0.30.3 · 04/12/2026
 - Aviso de versão nova: quando o servidor recebe uma versão nova, a página aberta mostra uma faixa com "Atualizar agora" (confere a cada minuto e ao voltar para a aba). Não recarrega sozinha.
 
