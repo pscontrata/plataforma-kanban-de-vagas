@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.30 · 04/12/2026 · Prompts lidos do Google Drive pelo servidor (S6)
+- Configurações › IA e prompts: faixa "Google Drive" com "Conectar Google Drive" (só Master, uma vez). Conectado, "Buscar versão vigente no Drive" e "Trazer da pasta do Drive" passam a funcionar no servidor, sem Apps Script e sem token na tela.
+- O servidor lê só a pasta PROMPTS PS (permissão de leitura do Drive). O acesso fica cifrado no banco; a chave, só no .env do servidor.
+- Ao abrir, o prompt do parecer é lido do Drive sem aviso; quem cuida das Configurações também confere a biblioteca a cada 20 dias.
+- Correção no backend/apps-script/Code.gs (v0.6): uma linha da leitura da PARTE A estava quebrada.
+
 ## v0.29.2 · 03/12/2026
 - IA e prompts: "Nome no Drive" abre uma caixa com todos os prompts da pasta, campo para filtrar (Enter escolhe o primeiro, Esc fecha) e "Usar o nome escrito" para um nome fora da lista. "+ Adicionar prompt" já abre com a caixa.
 - Correção: o filtro de prompts ignorava o que vem entre parênteses (ex.: "LinkedIn e WhatsApp").

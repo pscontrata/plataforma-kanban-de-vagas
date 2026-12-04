@@ -15,14 +15,14 @@ export const PESSOAS = {
   saiu: { nome: 'Ex-colega', email: 'saiu.teste@pscontrata.com.br', perfil: 'Recrutador', ativo: false },
 };
 
-export async function preparar() {
+export async function preparar(opcoesApp = {}) {
   process.env.LOGIN_LOCAL = '1';
   const banco = criarBanco(URL_TESTE);
   await banco.query('drop schema public cascade; create schema public;');
   await migrar(banco);
   for (const [id, d] of Object.entries(PESSOAS))
     await banco.query('insert into usuarios (id, email, dados) values ($1,$2,$3)', [id, d.email, { id, ativo: true, ...d }]);
-  const app = await montarApp({ banco });
+  const app = await montarApp({ banco, ...opcoesApp });
   const cookies = {};
   for (const id of Object.keys(PESSOAS)) {
     const r = await app.inject({ method: 'POST', url: '/api/entrar/local', headers: { 'x-kanban': '1' }, payload: { email: PESSOAS[id].email } });

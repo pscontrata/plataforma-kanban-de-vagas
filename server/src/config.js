@@ -13,12 +13,16 @@ export const config = {
   pastaTela: process.env.PASTA_TELA || path.join(raiz, 'app', 'dist'),
   ambiente: process.env.AMBIENTE || 'local',
   // Login com Google: ID do cliente OAuth (não é segredo) e o domínio aceito
-  googleClientId: process.env.GOOGLE_CLIENT_ID || '',
+  get googleClientId() { return process.env.GOOGLE_CLIENT_ID || ''; },
   dominioPermitido: (process.env.DOMINIO_PERMITIDO || 'pscontrata.com.br').toLowerCase(),
   // domínio principal do Google Workspace em que a PS está (o hd do Google pode vir com ele)
   organizacoesGoogle: (process.env.GOOGLE_ORGANIZACAO || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean),
   // Só estes e-mails entram (separados por vírgula); vazio = todos os cadastrados e ativos
   get loginSomente() { return (process.env.LOGIN_SOMENTE || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean); },
+  // Leitura do Google Drive (prompts): chave secreta do cliente OAuth (só no .env), endereço de volta e pasta PROMPTS PS
+  get googleClientSecret() { return process.env.GOOGLE_CLIENT_SECRET || ''; },
+  get driveRetorno() { return process.env.GOOGLE_DRIVE_RETORNO || `http://localhost:${process.env.PORTA || 3000}/api/google/drive/retorno`; },
+  drivePastaPrompts: process.env.GOOGLE_DRIVE_PASTA || '1KlDvOlKOA0A1XpvE2CwmAUdNdaWMS-TZ',
   // Entrar só com o e-mail, sem Google: para testar neste computador. Nunca vale fora do ambiente local.
   get loginLocal() { return this.ambiente === 'local' && process.env.LOGIN_LOCAL === '1'; },
 };

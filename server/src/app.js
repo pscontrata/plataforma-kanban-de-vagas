@@ -11,6 +11,7 @@ import { config } from './config.js';
 import { versaoTela } from './versao.js';
 import { rotasRegistros } from './rotas.js';
 import { rotasLogin, contextoDe } from './auth.js';
+import { rotasDrive } from './drive.js';
 
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -52,6 +53,7 @@ export async function montarApp(opcoes = {}) {
     await app.register(async api => {
       api.addHook('onRequest', async req => { req.ctx = await contextoDe(banco, req); });
       await rotasRegistros(api, { banco });
+      await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive });
     });
   }
 

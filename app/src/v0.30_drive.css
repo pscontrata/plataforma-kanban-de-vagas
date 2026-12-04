@@ -1,0 +1,3 @@
+/* v0.30: faixa de conexão com o Google Drive (Configurações › IA e prompts) */
+.note.drv30{display:flex;align-items:center;gap:10px;margin:0 0 12px;background:#EEF5FC;border-left-color:#006DC7;color:#24272B}
+.note.drv30.ok{background:#EEF7F0;border-left-color:#2E7D4F}

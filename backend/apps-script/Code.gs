@@ -178,9 +178,7 @@ function promptVigente_(nome) {
   const tx = DocumentApp.openById(melhor.id).getBody().getText();
   const ini = tx.search(/PARTE A\s*[—–-]/i), fim = tx.search(/PARTE B\s*[—–-]/i);
   let parteA = ini >= 0 ? tx.slice(ini, fim > ini ? fim : undefined) : tx;
-  parteA = parteA.replace(/^PARTE A[^
-]*
-/i, '').replace(/_{5,}\s*$/, '').trim();
+  parteA = parteA.replace(/^PARTE A[^\n]*\n/i, '').replace(/_{5,}\s*$/, '').trim();
   return { ok: true, versao: melhor.versao, docId: melhor.id, nome: melhor.titulo, texto: parteA };
 }
 /** Inscrições recebidas pela página (aba Matriz). Só leitura: o PS Vagas não altera a base. Filtra por código da vaga se vier. */
