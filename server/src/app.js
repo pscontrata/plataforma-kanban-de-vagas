@@ -15,6 +15,7 @@ import { rotasDrive } from './drive.js';
 import { rotasInscricaoPublica, rotasInscricaoInterna } from './inscricao.js';
 import { rotasFeedbacks } from './feedbacks.js';
 import { rotasGmail } from './gmail.js';
+import { rotasAgendados } from './agendados.js';
 
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -22,6 +23,7 @@ const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 export async function montarApp(opcoes = {}) {
   const app = Fastify({ logger: opcoes.logger ?? false, bodyLimit: 5 * 1024 * 1024, trustProxy: config.ambiente !== 'local' });
   const banco = opcoes.banco ?? null;
+  let agendados = null;
 
   await app.register(fastifyCookie);
   // Cabeçalhos de segurança. A política de conteúdo (CSP) fica desligada enquanto a tela atual usa scripts dentro do HTML.
@@ -63,8 +65,11 @@ export async function montarApp(opcoes = {}) {
       await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive, outroRetorno: gmail.retorno });
       await rotasInscricaoInterna(api, { banco });
       await rotasFeedbacks(api, { banco });
+      agendados = await rotasAgendados(api, { banco, gmail, log: app.log });
     });
   }
+  // retorno agendado (F2): o index.js chama a cada minuto; os testes chamam direto
+  app.decorate('rodarFila', async () => (agendados ? agendados.rodar() : null));
 
   // Página de entrada (login)
   const paginaEntrar = fs.readFileSync(path.join(PASTA_PUBLICO, 'entrar.html'), 'utf8');

@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.39 · 09/12/2026 · Retorno agendado ao candidato (F2)
+- Ao rejeitar (com "Enviar e-mail de feedback" marcado) ou na janela de feedback, escolha quando o e-mail sai: agora, daqui a 2, 5, 7 ou 15 dias, ou numa data. O padrão é 7 dias.
+- O e-mail sai às 9h do dia marcado, do Gmail de quem agendou, mesmo com a plataforma fechada. Se cair no sábado ou no domingo, vai na segunda.
+- Na ficha do candidato aparece o retorno marcado, com Editar ou mudar a data, Enviar agora e Cancelar envio. Tudo entra no histórico.
+- Se o e-mail não puder sair (Gmail desconectado, rejeição desfeita, candidato excluído), ele fica parado e aparece um aviso no topo para quem agendou e para a Master. Parado nunca sai sozinho: alguém escolhe enviar agora, mudar a data ou cancelar.
+- Quem tem retorno agendado e está com o Gmail desconectado recebe o aviso antes da data.
+
 ## v0.38.2 · 09/12/2026 · Extensão do LinkedIn: passo a passo novo e versão 0.4.1
 - Por que a instalação da Gabu não deu certo: a pasta do Drive só tinha a versão 0.3.2 da extensão, que não funciona com a plataforma no servidor. A 0.4.1 já está na pasta.
 - Passo a passo refeito, com prints do Chrome e o ponto a clicar marcado. Os nomes dos botões aparecem do jeito que o Chrome da PS mostra ("Modo de programador", "Carregar expandida") e também do outro jeito ("Modo do desenvolvedor", "Carregar sem compactação"). Pasta fixa: Documentos › pscontrata › extensao-linkedin.

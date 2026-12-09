@@ -12,6 +12,9 @@ else console.warn('Sem DATABASE_URL: servidor sobe sem banco (só a tela).');
 const app = await montarApp({ banco, logger: true });
 await app.listen({ port: config.porta, host: config.host });
 
+// Retorno agendado ao candidato (F2): confere a fila a cada minuto
+const relogio = banco ? setInterval(() => app.rodarFila(), 60_000) : null;
+
 for (const sinal of ['SIGINT', 'SIGTERM']) {
-  process.on(sinal, async () => { await app.close(); if (banco) await banco.end(); process.exit(0); });
+  process.on(sinal, async () => { if (relogio) clearInterval(relogio); await app.close(); if (banco) await banco.end(); process.exit(0); });
 }

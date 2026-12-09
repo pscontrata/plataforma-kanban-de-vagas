@@ -18,7 +18,7 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const txt = (x, n = 500) => String(x ?? '').trim().slice(0, n);
 export const normLi = u => { const m = String(u || '').match(/linkedin\.com\/in\/([^/?#\s]+)/i); return m ? 'https://www.linkedin.com/in/' + m[1] + '/' : ''; };
 const chaveLi = u => String(u || '').toLowerCase().replace(/https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
-const quandoBR = (d = new Date()) => {
+export const quandoBR = (d = new Date()) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
     .formatToParts(d).map(x => [x.type, x.value]));
   return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`;

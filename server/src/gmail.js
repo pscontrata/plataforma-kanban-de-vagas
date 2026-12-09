@@ -14,7 +14,7 @@ const escoposDe = reg => (Array.isArray(reg?.dados?.escopos) ? reg.dados.escopos
 const COOKIE = 'kv_gmail_estado';
 const nomeDe = id => 'gmail:' + id;
 const EMAIL_OK = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
-const erroGmail = (status, msg) => Object.assign(new Error(msg), { statusCode: status, publico: true });
+export const erroGmail = (status, msg) => Object.assign(new Error(msg), { statusCode: status, publico: true });
 
 // A rede da VPS às vezes falha por um instante ao achar o endereço do Google (EAI_AGAIN). Tenta até 3 vezes.
 // soDns: só repete quando o pedido nem saiu (endereço não encontrado), para nunca mandar o mesmo e-mail duas vezes.
@@ -133,33 +133,39 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     return { ok: true };
   });
 
+  // Envia pelo Gmail da pessoa (id). Usado pelo botão de enviar e pelos retornos agendados.
+  // Erros com publico=true têm mensagem para a tela; statusCode 409 = conexão a refazer; 5xx do Google = nada saiu.
+  async function enviarComo(id, mensagem, log) {
+    const raw = montarMensagem(mensagem || {});
+    const reg = await registro(id);
+    if (reg?.segredo && !escoposDe(reg).includes(ESCOPO_GMAIL))
+      throw erroGmail(409, 'Conecte o seu Gmail de novo em Minha área e marque a permissão de enviar e-mail.');
+    const token = await tokenDe(id);
+    let r;
+    try {
+      r = await comRede(() => buscar('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw }) }), { soDns: true });
+    } catch (e) {
+      if (e?.publico) throw e;
+      log?.warn?.({ err: String(e?.cause?.code || e?.message || e) }, 'gmail: falha de rede');
+      throw Object.assign(erroGmail(502, 'Não consegui falar com o Gmail agora (falha de rede no servidor). Confira nos seus Enviados antes de tentar de novo.'), { incerto: true });
+    }
+    if (r.ok) { const d = await r.json().catch(() => ({})); return { ok: true, id: d.id || null }; }
+    const txt = await r.text().catch(() => '');
+    log?.warn?.({ status: r.status, err: txt.slice(0, 300) }, 'gmail: envio recusado');
+    if (r.status === 401) { acessos.delete(id); throw erroGmail(409, 'Conecte o seu Gmail de novo em Minha área.'); }
+    if (r.status === 403 && /has not been used|is disabled|accessNotConfigured/i.test(txt))
+      throw erroGmail(503, 'O envio pelo Gmail ainda não foi ligado no Google da PS. Avise a Master.');
+    if (r.status === 403) throw erroGmail(409, 'O Gmail não deu permissão de envio. Conecte de novo em Minha área.');
+    if (r.status === 400) throw erroGmail(400, 'O Gmail recusou a mensagem. Confira o e-mail do destinatário.');
+    throw erroGmail(502, 'O Gmail não respondeu agora. Nada foi enviado; tente de novo em instantes.');
+  }
+
   // { para, assunto, corpo } -> sai do Gmail da pessoa
   app.post('/api/email/enviar', { config: { rateLimit: { max: 30, timeWindow: '10 minutes' } } }, async (req, resp) => {
     if (!dono(req)) return resp.code(403).send({ erro: 'Em "Ver como" não dá para enviar e-mail pela outra pessoa.' });
     try {
-      const raw = montarMensagem(req.body || {});
-      const reg = await registro(req.ctx.real.id);
-      if (reg?.segredo && !escoposDe(reg).includes(ESCOPO_GMAIL))
-        throw erroGmail(409, 'Conecte o seu Gmail de novo em Minha área e marque a permissão de enviar e-mail.');
-      const token = await tokenDe(req.ctx.real.id);
-      let r;
-      try {
-        r = await comRede(() => buscar('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
-          method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw }) }), { soDns: true });
-      } catch (e) {
-        if (e?.publico) throw e;
-        req.log?.warn?.({ err: String(e?.cause?.code || e?.message || e) }, 'gmail: falha de rede');
-        throw erroGmail(502, 'Não consegui falar com o Gmail agora (falha de rede no servidor). Confira nos seus Enviados antes de tentar de novo.');
-      }
-      if (r.ok) { const d = await r.json().catch(() => ({})); return { ok: true, id: d.id || null }; }
-      const txt = await r.text().catch(() => '');
-      req.log?.warn?.({ status: r.status, err: txt.slice(0, 300) }, 'gmail: envio recusado');
-      if (r.status === 401) { acessos.delete(req.ctx.real.id); throw erroGmail(409, 'Conecte o seu Gmail de novo em Minha área.'); }
-      if (r.status === 403 && /has not been used|is disabled|accessNotConfigured/i.test(txt))
-        throw erroGmail(503, 'O envio pelo Gmail ainda não foi ligado no Google da PS. Avise a Master.');
-      if (r.status === 403) throw erroGmail(409, 'O Gmail não deu permissão de envio. Conecte de novo em Minha área.');
-      if (r.status === 400) throw erroGmail(400, 'O Gmail recusou a mensagem. Confira o e-mail do destinatário.');
-      throw erroGmail(502, 'O Gmail não respondeu agora. Nada foi enviado; tente de novo em instantes.');
+      return await enviarComo(req.ctx.real.id, req.body, req.log);
     } catch (e) {
       if (e.publico) return resp.code(e.statusCode).send({ erro: e.message });
       throw e;
@@ -205,7 +211,10 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     return { ok: true, eventos, semAcesso };
   });
 
-  return { retorno };
+  // a pessoa tem o Gmail conectado com permissão de envio?
+  const conectado = async id => { const reg = configurado() ? await registro(id) : null; return !!reg?.segredo && escoposDe(reg).includes(ESCOPO_GMAIL); };
+
+  return { retorno, enviarComo, conectado };
 }
 
 // "2026-12-10T09:00:00-03:00" -> "2026-12-10T09:00:00" no horário de São Paulo (o formato que a tela usa)
