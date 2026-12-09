@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.36.2 · 09/12/2026
+- A falha de rede com o Google voltou a aparecer na v0.36.1. Causa achada: dentro do Docker, o servidor pedia o endereço em IPv4 e IPv6 ao mesmo tempo, e um dos pedidos às vezes se perdia. Agora o servidor pede só IPv4 (a VPS não usa IPv6). No teste dentro do servidor: 30 de 30 pedidos ao Google sem falha.
+
 ## v0.36.1 · 09/12/2026
 - Agenda da Gabu aparecendo como "Sem acesso" mesmo conectada: a rede do servidor às vezes não achava o endereço do Google (falha de DNS por um instante). O servidor agora tenta de novo (Agenda, renovação do acesso e envio do Gmail, este só quando o pedido nem chegou a sair, para nunca duplicar e-mail) e a VPS ganhou o DNS do Google como reserva.
 

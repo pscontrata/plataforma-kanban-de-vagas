@@ -137,3 +137,10 @@ test('rede instável: repete quando o endereço do Google não é achado; envio 
   await assert.rejects(comRede(async () => { n++; throw new Error('invalid_grant'); }, { espera: 1 }));
   assert.equal(n, 1);
 });
+
+test('rede: consultas de endereço pedem IPv4', async () => {
+  const dns = (await import('node:dns')).default;
+  await import('../src/rede.js');
+  const r = await new Promise((ok, erro) => dns.lookup('localhost', { all: true }, (e, l) => (e ? erro(e) : ok(l))));
+  assert.ok(r.length && r.every(x => x.family === 4));
+});

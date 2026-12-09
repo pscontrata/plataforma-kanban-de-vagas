@@ -1,4 +1,5 @@
 // Inicia o servidor. Uso: npm run dev (aqui no computador) ou npm start (na VPS).
+import './rede.js';   // antes de tudo: endereços só em IPv4 (ver rede.js)
 import { montarApp } from './app.js';
 import { config } from './config.js';
 import { criarBanco } from './banco.js';
