@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.38.1 · 09/12/2026 · Janelas não perdem o que foi marcado
+- O e-mail da rejeição de teste da Gabu (19:04) não saiu porque a caixa "Enviar e-mail de feedback" voltava desmarcada sozinha: a tela se redesenha quando chega uma atualização das colegas (a cada 8 s), e a janela de rejeição era recriada do zero. O mesmo podia apagar o que estava digitado em outras janelas.
+- Agora caixas marcadas e textos digitados em qualquer janela continuam como estavam depois do redesenho. Quando a própria plataforma troca o valor de propósito (ex.: escolher outro modelo de e-mail), vale o valor novo.
+
 ## v0.38 · 09/12/2026 · Endereço com HTTPS na rede privada (S4)
 - Novo "porteiro" HTTPS (Caddy) no servidor: a plataforma passa a abrir em https://vagas.pscontrata.com.br para quem está na rede privada da PS (ZeroTier). O certificado é gratuito e se renova sozinho.
 - Os registros do DNS foram criados pela Gabu na Hostinger em 09/12 (o DNS do domínio fica numa conta da PS na Hostinger, não com a Vime).
