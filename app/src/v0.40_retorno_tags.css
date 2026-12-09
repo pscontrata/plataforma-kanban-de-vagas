@@ -1,0 +1,8 @@
+/* ===== v0.40 · tags de retorno no card; rejeitado visível ===== */
+.tags40{margin-bottom:4px}
+.tag40{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;line-height:1.6}
+.tag40v{background:#FDECEA;color:#A12A1F;border:1px solid #F3C4BE}
+.tag40a{background:#FFF4D6;color:#7A5300;border:1px solid #F0D58A}
+.ccard.rej{opacity:1;filter:none;background:#fff;border-left:3px solid #D9534F}
+.ccard.rej:hover{opacity:1}
+.semEm40{border-left-color:#B7791F;background:#FFF6E5;margin-top:10px}

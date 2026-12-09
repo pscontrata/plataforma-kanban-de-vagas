@@ -63,11 +63,14 @@ function saida(r) {
 }
 
 // Uma linha no histórico do candidato (com a regra de versão: tenta de novo se alguém gravou junto)
-export async function anotarCandidato(banco, candidatoId, txt, quem) {
+// envioId + situacao: atualiza também a tag do card (dados.retorno), se ela for deste envio (v0.40)
+export async function anotarCandidato(banco, candidatoId, txt, quem, { envioId, situacao } = {}) {
   for (let i = 0; i < 4; i++) {
     const c = await ler(banco, 'candidatos', candidatoId);
     if (!c || c.excluido) return false;
     const d = { ...c.dados, log: [{ data: quandoBR(), txt }, ...(Array.isArray(c.dados.log) ? c.dados.log : [])] };
+    if (envioId && d.retorno && d.retorno.envioId === envioId)
+      d.retorno = { ...d.retorno, situacao, ...(situacao === 'enviado' ? { em: new Date().toISOString() } : {}) };
     try { await gravar(banco, 'candidatos', candidatoId, d, c.versao, quem); return true; }
     catch (e) { if (!(e instanceof Conflito)) throw e; }
   }
@@ -82,7 +85,7 @@ export async function rodarFila({ banco, enviarComo, log }) {
   const presos = await banco.query(`update envios_agendados set situacao = 'parado', atualizado_em = now(), atualizado_por = 'Plataforma',
       erro = 'O envio foi interrompido no meio. Confira nos seus Enviados do Gmail antes de mandar de novo.'
     where situacao = 'enviando' and atualizado_em < now() - interval '10 minutes' returning *`);
-  for (const r of presos.rows) await anotarCandidato(banco, r.candidato_id, `Retorno agendado parado: ${r.erro}`, 'Plataforma').catch(() => {});
+  for (const r of presos.rows) await anotarCandidato(banco, r.candidato_id, `Retorno agendado parado: ${r.erro}`, 'Plataforma', { envioId: r.id, situacao: 'parado' }).catch(() => {});
 
   const fila = await banco.query(`select id from envios_agendados where situacao = 'agendado' and enviar_em <= now() order by enviar_em limit 20`);
   let enviados = 0, parados = 0;
@@ -92,20 +95,22 @@ export async function rodarFila({ banco, enviarComo, log }) {
     if (!r) continue;   // outra rodada pegou
     const parar = async motivo => {
       await banco.query(`update envios_agendados set situacao = 'parado', erro = $2, atualizado_em = now(), atualizado_por = 'Plataforma' where id = $1`, [id, motivo]);
-      await anotarCandidato(banco, r.candidato_id, `Retorno agendado parado: ${motivo}`, 'Plataforma').catch(() => {});
+      await anotarCandidato(banco, r.candidato_id, `Retorno agendado parado: ${motivo}`, 'Plataforma', { envioId: r.id, situacao: 'parado' }).catch(() => {});
       parados++;
     };
     try {
       const cand = await ler(banco, 'candidatos', r.candidato_id);
       if (!cand || cand.excluido) { await parar('O candidato foi excluído.'); continue; }
       if (r.origem === 'rejeicao' && !cand.dados?.rej) { await parar('A rejeição foi desfeita depois do agendamento.'); continue; }
+      // v0.40: o card mudou de etapa depois do agendamento (a tela marca a tag do retorno como "retirado")
+      if (cand.dados?.retorno?.envioId === r.id && cand.dados.retorno.situacao === 'retirado') { await parar('O candidato mudou de etapa depois do agendamento.'); continue; }
       const u = await usuarioDe(banco, r.usuario_id);
       if (!u || u.excluido_em || u.dados?.ativo === false) { await parar('Quem agendou não está mais ativo na plataforma.'); continue; }
       try {
         const ok = await enviarComo(r.usuario_id, { para: r.para, assunto: r.assunto, corpo: r.corpo }, log);
         await banco.query(`update envios_agendados set situacao = 'enviado', erro = null, gmail_id = $2, enviado_em = now(), atualizado_em = now()
           where id = $1`, [id, ok?.id || null]);
-        await anotarCandidato(banco, r.candidato_id, `Retorno agendado enviado pelo Gmail para ${r.para}: "${r.assunto}" · ${primeiroNome(u)}`, primeiroNome(u)).catch(() => {});
+        await anotarCandidato(banco, r.candidato_id, `Retorno agendado enviado pelo Gmail para ${r.para}: "${r.assunto}" · ${primeiroNome(u)}`, primeiroNome(u), { envioId: r.id, situacao: 'enviado' }).catch(() => {});
         enviados++;
       } catch (e) {
         const msg = e?.publico ? e.message : 'Erro inesperado ao enviar.';

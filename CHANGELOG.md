@@ -2,6 +2,14 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.40 · 09/12/2026 · Rejeitar ou agendar retorno, com tags no card
+- Ninguém some mais do Kanban: quem foi rejeitado continua na coluna, com a tag vermelha "Rejeitada" e a situação do retorno (agendado, enviado ou sem retorno). "Mostrar rejeitados" continua lá para quem quiser esconder.
+- Novo botão "Agendar retorno" na ficha, para quem fica em espera (vaga paralisada, não passou de uma etapa para a outra) sem ser rejeitado. O card ganha a tag amarela "Retorno agendado 16/12", que vira "Retorno enviado" quando o e-mail sai.
+- A tag amarela sai quando o card muda de coluna. Se o e-mail ainda não tinha saído, ele não sai mais (fica parado, com aviso).
+- Rejeitar sem marcar o e-mail de feedback mostra o aviso "Você não marcou para enviar o e-mail de feedback", com "Voltar e marcar" ou "Rejeitar sem e-mail".
+- Modelo de e-mail escolhido na própria janela de rejeição. Dois modelos novos: "muitos candidatos (currículo no banco)" e "vaga paralisada".
+- Motivos de rejeição editáveis em Configurações › Modelos de e-mail; novo motivo "Não foi bem no teste".
+
 ## v0.39 · 09/12/2026 · Retorno agendado ao candidato (F2)
 - Ao rejeitar (com "Enviar e-mail de feedback" marcado) ou na janela de feedback, escolha quando o e-mail sai: agora, daqui a 2, 5, 7 ou 15 dias, ou numa data. O padrão é 7 dias.
 - O e-mail sai às 9h do dia marcado, do Gmail de quem agendou, mesmo com a plataforma fechada. Se cair no sábado ou no domingo, vai na segunda.

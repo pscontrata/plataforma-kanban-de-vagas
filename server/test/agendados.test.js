@@ -73,6 +73,9 @@ test('fila: envia na hora pelo Gmail de quem agendou e anota no histórico; ante
   const r = await t.como('bela').post('/api/email/agendar', AG);
   assert.equal(r.statusCode, 200);
   const id = r.json().envio.id;
+  // a tela grava a tag do card com o id do envio (v0.40); o servidor atualiza quando sai
+  const c0 = (await t.como('bela').get('/api/candidatos/cand1')).json();
+  await t.como('bela').put('/api/candidatos/cand1', { versao: c0.versao, dados: { ...c0.dados, retorno: { situacao: 'agendado', envioId: id, em: r.json().envio.enviarEm } } });
   assert.equal(r.json().envio.situacao, 'agendado');
   await t.app.rodarFila();
   assert.equal(enviados.length, 0);
@@ -82,6 +85,7 @@ test('fila: envia na hora pelo Gmail de quem agendou e anota no histórico; ante
   assert.equal(enviados[0].auth, 'Bearer acesso-gmail-ficticio');
   assert.equal((await situacao(id)).situacao, 'enviado');
   assert.match((await logCand())[0], /Retorno agendado enviado pelo Gmail para pessoa\.ficticia@exemplo\.com: "Retorno do processo" · Isabela/);
+  assert.equal((await t.como('gabu').get('/api/candidatos/cand1')).json().dados.retorno.situacao, 'enviado');
   await t.app.rodarFila();
   assert.equal(enviados.length, 1, 'não envia duas vezes');
   // enviado não muda mais
@@ -134,6 +138,17 @@ test('rejeição desfeita antes da data: não envia, para', pular, async () => {
   assert.equal(s.situacao, 'parado'); assert.match(s.erro, /rejeição foi desfeita/);
 });
 
+test('card mudou de etapa depois do agendamento (tag retirada): não envia, para', pular, async () => {
+  enviados = [];
+  const id = (await t.como('bela').post('/api/email/agendar', { ...AG, origem: 'feedback' })).json().envio.id;
+  const c = (await t.como('bela').get('/api/candidatos/cand1')).json();
+  await t.como('bela').put('/api/candidatos/cand1', { versao: c.versao, dados: { ...c.dados, retorno: { situacao: 'retirado', envioId: id } } });
+  await venceu(id);
+  await t.app.rodarFila();
+  assert.equal(enviados.length, 0);
+  assert.match((await situacao(id)).erro, /mudou de etapa/);
+});
+
 test('Gmail fora do ar (5xx): tenta de novo mais tarde; editar e cancelar; lista do candidato', pular, async () => {
   enviados = [];
   const r0 = await t.como('bela').post('/api/email/agendar', { ...AG, origem: 'feedback', dias: 2 });
@@ -152,7 +167,7 @@ test('Gmail fora do ar (5xx): tenta de novo mais tarde; editar e cancelar; lista
   r = await t.como('gabu').post(`/api/email/agendados/${id}/cancelar`);
   assert.equal(r.statusCode, 200); assert.equal(r.json().envio.situacao, 'cancelado');
   const lista = (await t.como('mari').get('/api/email/agendados?candidatoId=cand1')).json().envios;
-  assert.ok(lista.length >= 4);
+  assert.ok(lista.length >= 5);
   assert.equal(lista[0].id, id);
   assert.equal((await t.como('fin').get('/api/email/agendados?candidatoId=cand1')).statusCode, 404);
 });
