@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.41 · 09/12/2026 · Retornos já dados, na própria janela
+- Nas janelas de rejeição e de agendar retorno aparece "Retornos já dados a este candidato": quando, a situação (enviado, agendado, parado, cancelado), qual modelo (ex.: "Feedback: vaga paralisada") e quem mandou. Assim dá para ver o que a pessoa já recebeu antes de mandar outro.
+- O e-mail mandado na hora também passa a ficar guardado no servidor, com o modelo. Os mandados na hora antes desta versão aparecem pelo assunto.
+
 ## v0.40 · 09/12/2026 · Rejeitar ou agendar retorno, com tags no card
 - Ninguém some mais do Kanban: quem foi rejeitado continua na coluna, com a tag vermelha "Rejeitada" e a situação do retorno (agendado, enviado ou sem retorno). "Mostrar rejeitados" continua lá para quem quiser esconder.
 - Novo botão "Agendar retorno" na ficha, para quem fica em espera (vaga paralisada, não passou de uma etapa para a outra) sem ser rejeitado. O card ganha a tag amarela "Retorno agendado 16/12", que vira "Retorno enviado" quando o e-mail sai.

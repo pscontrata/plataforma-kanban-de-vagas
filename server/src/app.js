@@ -66,6 +66,7 @@ export async function montarApp(opcoes = {}) {
       await rotasInscricaoInterna(api, { banco });
       await rotasFeedbacks(api, { banco });
       agendados = await rotasAgendados(api, { banco, gmail, log: app.log });
+      gmail.ganchos.depoisDeEnviar = agendados.registrarEnvio;
     });
   }
   // retorno agendado (F2): o index.js chama a cada minuto; os testes chamam direto

@@ -58,7 +58,7 @@ const primeiroNome = u => String(u?.dados?.apelido || u?.dados?.nome || '').trim
 
 function saida(r) {
   return r && { id: r.id, usuarioId: r.usuario_id, candidatoId: r.candidato_id, vagaId: r.vaga_id, origem: r.origem, para: r.para,
-    assunto: r.assunto, corpo: r.corpo, enviarEm: r.enviar_em, situacao: r.situacao, erro: r.erro, tentativas: r.tentativas,
+    assunto: r.assunto, corpo: r.corpo, modelo: r.modelo || null, enviarEm: r.enviar_em, situacao: r.situacao, erro: r.erro, tentativas: r.tentativas,
     criadoEm: r.criado_em, atualizadoEm: r.atualizado_em, atualizadoPor: r.atualizado_por, enviadoEm: r.enviado_em };
 }
 
@@ -76,6 +76,8 @@ export async function anotarCandidato(banco, candidatoId, txt, quem, { envioId, 
   }
   return false;
 }
+
+const nomeModelo = m => (typeof m === 'string' && m.trim() ? m.trim().slice(0, 120) : null);
 
 const usuarioDe = async (banco, id) => (await banco.query('select id, dados, excluido_em from usuarios where id = $1', [id])).rows[0] || null;
 
@@ -157,9 +159,9 @@ export async function rotasAgendados(app, { banco, gmail, log }) {
       if (!(await gmail.conectado(req.ctx.real.id))) return resp.code(409).send({ erro: 'Conecte o seu Gmail em Minha área para agendar o retorno.' });
       const id = 'ag' + crypto.randomBytes(9).toString('base64url');
       const origem = b.origem === 'rejeicao' ? 'rejeicao' : 'feedback';
-      const r = (await banco.query(`insert into envios_agendados (id, usuario_id, candidato_id, vaga_id, origem, para, assunto, corpo, enviar_em, atualizado_por)
-        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning *`,
-        [id, req.ctx.real.id, cand.id, cand.dados?.vagaId || null, origem, String(b.para).trim(), String(b.assunto).trim(), String(b.corpo), quando, req.ctx.real.id])).rows[0];
+      const r = (await banco.query(`insert into envios_agendados (id, usuario_id, candidato_id, vaga_id, origem, para, assunto, corpo, enviar_em, atualizado_por, modelo)
+        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning *`,
+        [id, req.ctx.real.id, cand.id, cand.dados?.vagaId || null, origem, String(b.para).trim(), String(b.assunto).trim(), String(b.corpo), quando, req.ctx.real.id, nomeModelo(b.modelo)])).rows[0];
       return { ok: true, envio: saida(r) };
     } catch (e) { return responder(resp, e); }
   });
@@ -216,5 +218,16 @@ export async function rotasAgendados(app, { banco, gmail, log }) {
     return { ok: true, envio: saida(novo) };
   });
 
-  return { rodar };
+  // v0.41: e-mail enviado na hora pela ficha (POST /api/email/enviar com candidatoId) também entra na lista do candidato
+  async function registrarEnvio(req, b, ok) {
+    if (!b || typeof b.candidatoId !== 'string') return;
+    const cand = await candidatoVisivel(req.ctx, b.candidatoId);
+    if (!cand) return;
+    const id = 'ag' + crypto.randomBytes(9).toString('base64url');
+    await banco.query(`insert into envios_agendados (id, usuario_id, candidato_id, vaga_id, origem, para, assunto, corpo, enviar_em, situacao, gmail_id, enviado_em, atualizado_por, modelo)
+      values ($1,$2,$3,$4,$5,$6,$7,$8,now(),'enviado',$9,now(),$2,$10)`,
+      [id, req.ctx.real.id, cand.id, cand.dados?.vagaId || null, b.origem === 'rejeicao' ? 'rejeicao' : 'feedback', String(b.para).trim(), String(b.assunto).trim(), String(b.corpo), ok?.id || null, nomeModelo(b.modelo)]);
+  }
+
+  return { rodar, registrarEnvio };
 }

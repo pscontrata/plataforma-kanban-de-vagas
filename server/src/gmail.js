@@ -48,6 +48,7 @@ export function montarMensagem({ para, assunto, corpo }) {
 }
 
 export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, revogar = null }) {
+  const ganchos = { depoisDeEnviar: null };   // v0.41: agendados.js guarda o envio feito na hora na lista do candidato
   const configurado = () => !!(config.googleClientId && config.googleClientSecret);
   const cliente = req => new OAuth2Client(config.googleClientId, config.googleClientSecret, config.retornoPara(req?.headers?.host));
   const dono = req => req.ctx.real.id === req.ctx.usuario.id;   // em "Ver como", ninguém conecta nem envia pela outra pessoa
@@ -165,7 +166,9 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
   app.post('/api/email/enviar', { config: { rateLimit: { max: 30, timeWindow: '10 minutes' } } }, async (req, resp) => {
     if (!dono(req)) return resp.code(403).send({ erro: 'Em "Ver como" não dá para enviar e-mail pela outra pessoa.' });
     try {
-      return await enviarComo(req.ctx.real.id, req.body, req.log);
+      const ok = await enviarComo(req.ctx.real.id, req.body, req.log);
+      if (ganchos.depoisDeEnviar) await ganchos.depoisDeEnviar(req, req.body, ok).catch(e => req.log?.warn?.({ err: String(e?.message || e) }, 'gmail: envio saiu, mas não foi guardado na lista do candidato'));
+      return ok;
     } catch (e) {
       if (e.publico) return resp.code(e.statusCode).send({ erro: e.message });
       throw e;
@@ -214,7 +217,7 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
   // a pessoa tem o Gmail conectado com permissão de envio?
   const conectado = async id => { const reg = configurado() ? await registro(id) : null; return !!reg?.segredo && escoposDe(reg).includes(ESCOPO_GMAIL); };
 
-  return { retorno, enviarComo, conectado };
+  return { retorno, enviarComo, conectado, ganchos };
 }
 
 // "2026-12-10T09:00:00-03:00" -> "2026-12-10T09:00:00" no horário de São Paulo (o formato que a tela usa)

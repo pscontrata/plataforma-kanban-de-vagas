@@ -166,7 +166,13 @@ test('Gmail fora do ar (5xx): tenta de novo mais tarde; editar e cancelar; lista
   assert.equal(r.statusCode, 403);
   r = await t.como('gabu').post(`/api/email/agendados/${id}/cancelar`);
   assert.equal(r.statusCode, 200); assert.equal(r.json().envio.situacao, 'cancelado');
+  // envio feito na hora, com o candidato e o modelo: entra na lista como enviado
+  enviados = [];
+  r = await t.como('bela').post('/api/email/enviar', { candidatoId: 'cand1', para: AG.para, assunto: 'Na hora', corpo: 'Olá!', modelo: 'Feedback: vaga paralisada' });
+  assert.equal(r.statusCode, 200); assert.equal(enviados.length, 1);
   const lista = (await t.como('mari').get('/api/email/agendados?candidatoId=cand1')).json().envios;
+  assert.equal(lista[0].situacao, 'enviado'); assert.equal(lista[0].modelo, 'Feedback: vaga paralisada'); assert.equal(lista[0].assunto, 'Na hora');
+  lista.shift();
   assert.ok(lista.length >= 5);
   assert.equal(lista[0].id, id);
   assert.equal((await t.como('fin').get('/api/email/agendados?candidatoId=cand1')).statusCode, 404);

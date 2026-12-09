@@ -248,6 +248,12 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.41 · 09/12/2026 · Histórico curto dos retornos nas janelas de e-mail
+Pedido da Gabu depois de validar a v0.40 (agendar, mudar data, enviar agora, cancelar e tags funcionando): ao mandar outro retorno, ver o que já foi dado (data, situação, modelo, quem).
+- Migração `006_envio_modelo.sql` (coluna `modelo`). `POST /api/email/agendar` guarda `modelo`; `POST /api/email/enviar` com `candidatoId` passa a gravar o envio feito na hora como "enviado" (gancho `gmail.ganchos.depoisDeEnviar` → `agendados.registrarEnvio`, só se a pessoa vê o candidato; se a gravação falhar, o e-mail já saiu e só fica um aviso no log).
+- Tela (`v0.41_historico_retorno.js` + `.css`): `srvApi` leva `modelo`, `candidatoId` e `origem` quando o envio parte das janelas (`S.envio41`, preenchido no clique, antes de a janela fechar); bloco "Retornos já dados a este candidato" no topo da janela de feedback/agendar e na de rejeição (até 6, do mais novo); envios na hora anteriores à v0.41 vêm do histórico do candidato, sem repetir os que já estão na lista.
+Testado: teste do servidor ampliado (60). Na tela, servidor local com Gmail fictício: lista vazia, agendado com o modelo, envio na hora levando candidato e modelo, bloco na janela de rejeição, sem erro no console.
+
 ## v0.40 · 09/12/2026 · Rejeitar x agendar retorno, tags no card
 Pedido da Gabu depois da v0.39 (desenho aprovado com "pode seguir"): rejeitar não pode fazer a pessoa sumir; separar rejeição (vermelho) de retorno para quem fica em espera (amarelo); aviso se rejeitar sem marcar o e-mail; modelos de e-mail na janela; mais motivos.
 - `c.retorno = {situacao, em, envioId}` no candidato: a tela grava ao agendar (`agendar39`) ou enviar na hora (`g35Enviar`); o servidor atualiza para enviado ou parado (`anotarCandidato` com `envioId`); `carregar39` acerta a partir da lista de envios; `mudar39` refeita para cancelar e editar.
