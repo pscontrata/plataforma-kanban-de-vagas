@@ -63,7 +63,8 @@ Cada fase termina com algo que a Gabu vê funcionando e aprova antes da próxima
 - Entrega: captura e inscrição chegando sozinhas na vaga.
 - Feito (v0.31, 04/12): extensão do LinkedIn gravando na plataforma do servidor.
 - Feito (v0.32, 04/12): página de inscrição no servidor. Entra em uso quando houver endereço público com HTTPS (S4) e `PUBLICO_URL`.
-- Falta: Primeiro acesso / Meu cadastro; e-mail pelo Gmail da PS.
+- Feito (v0.34, 09/12): Primeiro acesso / Meu cadastro (dados da pessoa). Agenda e Gmail entram com o envio de e-mail.
+- Falta: e-mail pelo Gmail da PS (aprovado pela Gabu em 09/12).
 - Lembrete (04/12, pedido da Gabu): conferir com ela, na tela dela, os botões "Trazer da pasta do Drive" e "Buscar versão vigente no Drive" (Configurações › IA e prompts). O servidor respondeu todas as leituras com sucesso e a biblioteca já tem os prompts da pasta; a v0.30.2 passou a avisar "Lendo no Google Drive…" e a mostrar sempre o resultado. Falta ela confirmar que vê os avisos.
 
 **S7 · Time usando**

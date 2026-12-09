@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.34 · 09/12/2026 · Primeiro acesso e Meu cadastro (S6)
+- Minha área: sai a "Trocar senha" (a entrada é pelo login Google) e entra "Meu cadastro", com apelido, telefone e link do WhatsApp.
+- No primeiro acesso, uma janela de boas-vindas pede para completar o cadastro; "Depois" não pergunta mais.
+- Toda pessoa grava o próprio cadastro, mesmo sem acesso a candidatos; perfil, e-mail e ativo continuam só com a Master.
+- Sai o selo "Protótipo" da plataforma do servidor.
+
 ## v0.33 · 09/12/2026 · Feedback da plataforma para todo o time (antes da S7)
 - No servidor, o feedback de quem não é Master não era gravado (sumia ao recarregar). Agora qualquer pessoa com login envia o seu.
 - Cada pessoa vê só os próprios feedbacks; a Master vê todos e muda a situação.

@@ -120,8 +120,9 @@ export async function rotasRegistros(app, { banco }) {
     app.put(`/api/${colecao}/:id`, async (req, resp) => {
       const ctx = req.ctx, { id } = req.params, { dados, versao } = req.body || {};
       if (!idValido(id) || !ehObjeto(dados) || !Number.isInteger(versao) || versao < 0) return resp.code(400).send({ erro: 'pedido inválido' });
-      if (!regra.gravar(ctx.perms)) return proibido(resp);
       const atual = await ler(banco, colecao, id);
+      const proprioCadastro = colecao === 'usuarios' && atual && id === ctx.usuario.id;   // Meu cadastro: toda pessoa ajusta o seu
+      if (!regra.gravar(ctx.perms) && !proprioCadastro) return proibido(resp);
       if (atual && !(await podeVer(ctx, colecao, atual.dados))) return proibido(resp);
       if (colecao === 'candidatos' && !(await vagaVisivel(ctx, dados.vagaId))) return proibido(resp);   // não pode pôr candidato em vaga que não vê
       if (colecao === 'usuarios' && !atual && !ctx.perms.config) return proibido(resp);              // só Configurações cria pessoa
