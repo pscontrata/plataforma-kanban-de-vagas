@@ -1,4 +1,4 @@
-// Envio de e-mail pelo Gmail de cada pessoa (S6).
+// Conta Google de cada pessoa (S6): envio de e-mail pelo Gmail e leitura da própria agenda.
 // Cada pessoa conecta o próprio Gmail uma vez (Minha área). O Google devolve um acesso SÓ DE ENVIO (gmail.send):
 // a plataforma não lê nenhum e-mail. O acesso fica cifrado no banco (tabela integracoes, nome "gmail:<id>"),
 // com a mesma chave do Drive, e nunca vai para a tela. O e-mail sai da caixa da própria pessoa e fica nos Enviados dela.
@@ -8,6 +8,9 @@ import { config } from './config.js';
 import { cifrar, decifrar } from './drive.js';
 
 export const ESCOPO_GMAIL = 'https://www.googleapis.com/auth/gmail.send';
+export const ESCOPO_AGENDA = 'https://www.googleapis.com/auth/calendar.events.readonly';   // só ler os compromissos
+// registros antigos (v0.35) não guardavam a lista: eram só Gmail
+const escoposDe = reg => (Array.isArray(reg?.dados?.escopos) ? reg.dados.escopos : reg?.segredo ? [ESCOPO_GMAIL] : []);
 const COOKIE = 'kv_gmail_estado';
 const nomeDe = id => 'gmail:' + id;
 const EMAIL_OK = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
@@ -59,7 +62,9 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
 
   app.get('/api/google/gmail/situacao', async req => {
     const reg = configurado() ? await registro(req.ctx.usuario.id) : null;
-    return { configurado: configurado(), conectado: !!reg?.segredo, conta: reg?.dados?.conta || null, desde: reg?.dados?.desde || null, podeConectar: dono(req) };
+    const esc = escoposDe(reg);
+    return { configurado: configurado(), conectado: !!reg?.segredo && esc.includes(ESCOPO_GMAIL), agenda: !!reg?.segredo && esc.includes(ESCOPO_AGENDA),
+      conta: reg?.dados?.conta || null, desde: reg?.dados?.desde || null, podeConectar: dono(req) };
   });
 
   app.get('/api/google/gmail/conectar', async (req, resp) => {
@@ -68,7 +73,7 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     const estado = crypto.randomBytes(24).toString('base64url');
     // o cookie vai para o endereço de volta do Drive (o único cadastrado no Google); lá, quem tem este cookie vem para cá
     resp.setCookie(COOKIE, estado, { path: '/api/google/drive', httpOnly: true, sameSite: 'lax', secure: config.ambiente !== 'local', maxAge: 600 });
-    const url = cliente().generateAuthUrl({ access_type: 'offline', prompt: 'consent', scope: [ESCOPO_GMAIL, 'openid', 'email'],
+    const url = cliente().generateAuthUrl({ access_type: 'offline', prompt: 'consent', scope: [ESCOPO_GMAIL, ESCOPO_AGENDA, 'openid', 'email'], include_granted_scopes: true,
       state: estado, hd: config.dominioPermitido, login_hint: req.ctx.real.email || undefined });
     return resp.redirect(url);
   });
@@ -87,14 +92,15 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     try {
       const c = cliente();
       const { tokens } = await c.getToken(String(req.query.code || ''));
-      if (!String(tokens.scope || '').includes(ESCOPO_GMAIL)) return voltar(false, 'A permissão de enviar e-mail não foi marcada.');
+      const escopos = [ESCOPO_GMAIL, ESCOPO_AGENDA].filter(e => String(tokens.scope || '').split(' ').includes(e));
+      if (!escopos.length) return voltar(false, 'Nenhuma permissão foi marcada na tela do Google.');
       if (!tokens.refresh_token) return voltar(false, 'O Google não devolveu o acesso permanente. Tente de novo.');
       const ticket = await c.verifyIdToken({ idToken: tokens.id_token, audience: config.googleClientId });
       const conta = String(ticket.getPayload()?.email || '').toLowerCase();
       if (conta !== String(req.ctx.real.email || '').toLowerCase()) return voltar(false, 'Use a mesma conta Google com que você entrou na plataforma.');
       await banco.query(`insert into integracoes (nome, dados, segredo, atualizado_por) values ($1, $2, $3, $4)
         on conflict (nome) do update set dados = excluded.dados, segredo = excluded.segredo, atualizado_em = now(), atualizado_por = excluded.atualizado_por`,
-        [nomeDe(req.ctx.real.id), { conta, desde: new Date().toISOString() }, cifrar(tokens.refresh_token), req.ctx.real.id]);
+        [nomeDe(req.ctx.real.id), { conta, desde: new Date().toISOString(), escopos }, cifrar(tokens.refresh_token), req.ctx.real.id]);
       acessos.delete(req.ctx.real.id);
       return voltar(true);
     } catch (e) {
@@ -117,6 +123,9 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     if (!dono(req)) return resp.code(403).send({ erro: 'Em "Ver como" não dá para enviar e-mail pela outra pessoa.' });
     try {
       const raw = montarMensagem(req.body || {});
+      const reg = await registro(req.ctx.real.id);
+      if (reg?.segredo && !escoposDe(reg).includes(ESCOPO_GMAIL))
+        throw erroGmail(409, 'Conecte o seu Gmail de novo em Minha área e marque a permissão de enviar e-mail.');
       const token = await tokenDe(req.ctx.real.id);
       const r = await buscar('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
         method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw }) });
@@ -135,5 +144,53 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     }
   });
 
+  // Agenda das responsáveis (planejamento da vaga): mesmo formato que o Apps Script devolvia.
+  // Lê a agenda principal de cada pessoa que conectou a Agenda; quem não conectou volta em semAcesso.
+  // Compromisso particular aparece só como "Ocupado".
+  app.get('/api/google/agenda', async (req, resp) => {
+    if (!req.ctx.perms.pipeline) return resp.code(403).send({ ok: false, erro: 'Seu perfil não tem acesso a isto.' });
+    const dominio = '@' + config.dominioPermitido;
+    const emails = [...new Set(String(req.query.emails || '').split(',').map(e => e.trim().toLowerCase()).filter(e => e.endsWith(dominio)))].slice(0, 8);
+    const de = new Date(String(req.query.de || '')), ate = new Date(String(req.query.ate || ''));
+    if (isNaN(de) || isNaN(ate) || ate <= de || ate - de > 62 * 864e5) return resp.code(400).send({ ok: false, erro: 'período inválido' });
+    const eventos = [], semAcesso = [];
+    for (const email of emails) {
+      try {
+        const u = (await banco.query('select id from usuarios where lower(email) = $1 and excluido_em is null', [email])).rows[0];
+        const reg = u && await registro(u.id);
+        if (!reg?.segredo || !escoposDe(reg).includes(ESCOPO_AGENDA)) { semAcesso.push(email); continue; }
+        const token = await tokenDe(u.id);
+        let pagina = '', voltas = 0;
+        do {
+          const q = new URLSearchParams({ timeMin: de.toISOString(), timeMax: ate.toISOString(), singleEvents: 'true', orderBy: 'startTime', maxResults: '250', timeZone: 'America/Sao_Paulo' });
+          if (pagina) q.set('pageToken', pagina);
+          const r = await buscar('https://www.googleapis.com/calendar/v3/calendars/primary/events?' + q, { headers: { Authorization: 'Bearer ' + token } });
+          if (!r.ok) throw new Error('agenda ' + r.status);
+          const d = await r.json();
+          for (const ev of d.items || []) {
+            if (ev.status === 'cancelled' || !ev.start) continue;
+            const diaTodo = !!ev.start.date;
+            eventos.push({ email, titulo: ev.visibility === 'private' || ev.visibility === 'confidential' ? 'Ocupado' : (ev.summary || 'Ocupado'),
+              inicio: diaTodo ? ev.start.date : horaSP(ev.start.dateTime), fim: diaTodo ? ev.end?.date : horaSP(ev.end?.dateTime), diaTodo });
+          }
+          pagina = d.nextPageToken || '';
+        } while (pagina && ++voltas < 4);
+      } catch (e) {
+        req.log?.warn?.({ err: String(e?.message || e) }, 'agenda: falha ao ler');
+        semAcesso.push(email);
+      }
+    }
+    return { ok: true, eventos, semAcesso };
+  });
+
   return { retorno };
+}
+
+// "2026-12-10T09:00:00-03:00" -> "2026-12-10T09:00:00" no horário de São Paulo (o formato que a tela usa)
+export function horaSP(texto) {
+  if (!texto) return '';
+  const d = new Date(texto);
+  if (isNaN(d)) return '';
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+    .format(d).replace(' ', 'T');
 }

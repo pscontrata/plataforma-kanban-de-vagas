@@ -2,7 +2,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { preparar, pular, URL_TESTE } from './ajuda.js';
-import { montarMensagem } from '../src/gmail.js';
+import { montarMensagem, horaSP } from '../src/gmail.js';
 import { cifrar } from '../src/drive.js';
 
 const decodificar = raw => Buffer.from(raw, 'base64url').toString('utf8');
@@ -19,8 +19,16 @@ test('mensagem: cabeçalhos em UTF-8 e nada de injetar destinatário', () => {
   assert.throws(() => montarMensagem({ para: 'a@exemplo.com', assunto: 'x', corpo: '  ' }), /mensagem/);
 });
 
-let t, enviados = [], respostaGmail = null;
+let t, enviados = [], agendas = [], respostaGmail = null;
 const buscar = async (url, opcoes) => {
+  if (url.startsWith('https://www.googleapis.com/calendar/')) {
+    agendas.push({ auth: opcoes.headers.Authorization, url });
+    return new Response(JSON.stringify({ items: [
+      { status: 'confirmed', summary: 'Entrevista fictícia', start: { dateTime: '2026-12-10T12:00:00Z' }, end: { dateTime: '2026-12-10T13:00:00Z' } },
+      { status: 'confirmed', summary: 'Consulta particular', visibility: 'private', start: { dateTime: '2026-12-11T15:00:00-03:00' }, end: { dateTime: '2026-12-11T16:00:00-03:00' } },
+      { status: 'confirmed', summary: 'Folga', start: { date: '2026-12-12' }, end: { date: '2026-12-13' } },
+      { status: 'cancelled', summary: 'Cancelada', start: { dateTime: '2026-12-10T12:00:00Z' } }] }), { status: 200 });
+  }
   if (url.startsWith('https://gmail.googleapis.com/')) {
     enviados.push({ auth: opcoes.headers.Authorization, raw: JSON.parse(opcoes.body).raw });
     return respostaGmail ? respostaGmail() : new Response(JSON.stringify({ id: 'msg-ficticia' }), { status: 200 });
@@ -53,7 +61,7 @@ test('sem Gmail conectado: pede para conectar; conectar manda ao Google só com 
   r = await t.como('bela').get('/api/google/gmail/conectar');
   assert.equal(r.statusCode, 302);
   const u = new URL(r.headers.location);
-  assert.equal(u.searchParams.get('scope'), 'https://www.googleapis.com/auth/gmail.send openid email');
+  assert.equal(u.searchParams.get('scope'), 'https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/calendar.events.readonly openid email');
   assert.match(u.searchParams.get('redirect_uri'), /\/api\/google\/drive\/retorno$/);
   const c = r.cookies.find(x => x.name === 'kv_gmail_estado');
   assert.ok(c?.httpOnly); assert.equal(c.path, '/api/google/drive');
@@ -91,4 +99,28 @@ test('conectado: o e-mail sai do Gmail da própria pessoa; "Ver como" não envia
   r = await t.como('bela').post('/api/google/gmail/desconectar', {});
   assert.equal(r.statusCode, 200);
   assert.equal((await t.como('bela').get('/api/google/gmail/situacao')).json().conectado, false);
+});
+
+test('horário de São Paulo', () => {
+  assert.equal(horaSP('2026-12-10T12:00:00Z'), '2026-12-10T09:00:00');
+  assert.equal(horaSP(''), '');
+});
+
+test('agenda: lê só de quem conectou a Agenda; particular vira "Ocupado"; outros domínios e perfis sem pipeline ficam de fora', pular, async () => {
+  const AG = 'https://www.googleapis.com/auth/calendar.events.readonly', GM = 'https://www.googleapis.com/auth/gmail.send';
+  await t.banco.query(`insert into integracoes (nome, dados, segredo, atualizado_por) values ($1,$2,$3,$4)
+    on conflict (nome) do update set dados = excluded.dados, segredo = excluded.segredo`,
+    ['gmail:mari', { conta: 'mari.teste@pscontrata.com.br', escopos: [GM, AG] }, cifrar('codigo-gmail-ficticio'), 'mari']);
+  const q = '/api/google/agenda?emails=mari.teste@pscontrata.com.br,bela.teste@pscontrata.com.br,alguem@exemplo.com&de=2026-12-01T03:00:00Z&ate=2027-01-01T03:00:00Z';
+  const r = await t.como('bela').get(q);
+  assert.equal(r.statusCode, 200);
+  const j = r.json();
+  assert.deepEqual(j.semAcesso, ['bela.teste@pscontrata.com.br']);
+  assert.equal(agendas.length, 1); assert.match(agendas[0].url, /calendars\/primary\/events/);
+  assert.deepEqual(j.eventos.map(e => [e.titulo, e.inicio, e.diaTodo]), [
+    ['Entrevista fictícia', '2026-12-10T09:00:00', false], ['Ocupado', '2026-12-11T15:00:00', false], ['Folga', '2026-12-12', true]]);
+  assert.ok(j.eventos.every(e => e.email === 'mari.teste@pscontrata.com.br'));
+  assert.equal((await t.como('mari').get('/api/google/gmail/situacao')).json().agenda, true);
+  assert.equal((await t.como('mkt').get(q)).statusCode, 200, 'Marketing tem pipeline');
+  assert.equal((await t.como('bela').get('/api/google/agenda?emails=x&de=a&ate=b')).statusCode, 400);
 });

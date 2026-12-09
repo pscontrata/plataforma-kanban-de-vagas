@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.36 · 09/12/2026 · Google Agenda pela conta de cada pessoa (fecha a S6)
+- A "Agenda das responsáveis", no planejamento da vaga, lê as agendas pelo servidor. Cada pessoa conecta a própria Agenda em Minha área, na mesma conexão do Gmail. Ninguém precisa mais compartilhar a agenda com a Gabu.
+- A plataforma só vê os compromissos (não cria nem muda nada). Compromisso particular aparece como "Ocupado".
+- Correção: perfil sem permissão de ver comentários não quebra mais o Kanban da vaga.
+- Gmail testado de verdade pela Gabu em 09/12: o e-mail de feedback chegou.
+
 ## v0.35 · 09/12/2026 · E-mail pelo Gmail de cada pessoa (S6)
 - Minha área: "Conectar meu Gmail". A plataforma só ganha permissão para enviar; não lê a caixa de ninguém.
 - O feedback de não seleção (Matriz e etapa "não selecionado") e o e-mail da rejeição saem de verdade, da caixa de quem envia, e entram no histórico do candidato.
