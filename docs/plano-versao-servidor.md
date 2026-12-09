@@ -68,6 +68,7 @@ Cada fase termina com algo que a Gabu vê funcionando e aprova antes da próxima
 
 **S7 · Time usando**
 - Liberar Bela e Mari; campo "Feedback da plataforma" (A15) para elas registrarem o que querem mudar.
+- Feito (v0.33, 09/12): o feedback de quem não é Master passou a gravar no servidor; cada pessoa vê só os seus.
 
 **Depois** (ordem a combinar): banco de talentos com Recrutei, plataforma anterior e SAM, e a busca; IA da EligIA (Vertex ou Claude); API de entrada e saída para outros sistemas; integração com o financeiro/comercial (Fase 10).
 

@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.33 · 09/12/2026 · Feedback da plataforma para todo o time (antes da S7)
+- No servidor, o feedback de quem não é Master não era gravado (sumia ao recarregar). Agora qualquer pessoa com login envia o seu.
+- Cada pessoa vê só os próprios feedbacks; a Master vê todos e muda a situação.
+- Se o envio falhar, o texto e os prints continuam no campo.
+
 ## v0.32 · 04/12/2026 · Página de inscrição no servidor (S6)
 - O servidor tem a própria página de inscrição da vaga (`/inscricao/<código>`), com as mesmas regras da do Apps Script (cliente nunca aparece; LinkedIn ou currículo; LGPD; vaga encerrada não recebe).
 - A pessoa inscrita entra direto na lista de inscrições da vaga, na hora; inscrita de novo não duplica. O currículo fica guardado no banco (entra no backup) e abre na ficha, só para quem tem login.

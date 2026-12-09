@@ -248,6 +248,13 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.33 · 09/12/2026 · Feedback da plataforma para todo o time (antes da S7)
+Pendência anotada na v0.29: no servidor só quem acessa Configurações grava configurações, e o A15 guarda os feedbacks em `CONFIG.feedbacks`. Para a Bela e a Mari (S7), o envio delas se perdia.
+- Servidor (`feedbacks.js`): `POST /api/feedbacks` para qualquer pessoa com login. O autor vem do login (o pedido não escolhe autor nem situação); texto até 5.000 caracteres, até 3 prints como imagem; limite de 20 envios a cada 10 minutos. Entra no começo de `configuracoes.feedbacks` pelo `gravarConfig` (versão e histórico), tentando de novo se outra pessoa gravou ao mesmo tempo.
+- Quem não acessa Configurações recebe só os próprios feedbacks em `/api/carregar`, `/api/configuracoes` e `/api/mudancas`. Regravar a lista inteira continua só para quem acessa Configurações (Master muda a situação).
+- Tela (`v0.33_feedback.js`): no servidor, "Enviar feedback" usa a rota nova e só limpa o campo depois de gravado. Quando a Master muda uma situação ao mesmo tempo em que chega um feedback novo, a tela junta os dois pela identificação, em vez de ficar só com a lista dela.
+Testado: 2 testes novos no servidor (43 no total) e, no servidor local, Recrutadora enviando e recarregando (continua lá, sem bloqueio), Master vendo todos, e envio da Recrutadora durante mudança de situação da Master sem perder nenhum.
+
 ## v0.32 · 04/12/2026 · Página de inscrição no servidor (S6)
 Próximo passo do plano (S6): a inscrição sai do Apps Script. Servidor:
 - Migração 004: tabela `inscricoes` (o envio como veio, com o currículo em `bytea`, até 5 MB). O currículo fica no banco para entrar no backup diário; só sai pela rota com login `GET /api/inscricoes/:id/curriculo` (perfil com acesso a candidatos e à vaga).

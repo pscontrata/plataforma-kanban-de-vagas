@@ -2,11 +2,18 @@
 // Conflito de versão = 409 com o que está no banco, para a tela avisar sem perder nada.
 import { COLECOES, Conflito, idValido, listar, ler, gravar, excluir, lerConfig, gravarConfig, mudancasDesde, historicoDe, cursorAtual, registrarAuditoria, listarAuditoria } from './registros.js';
 import { REGRAS, podeVerVaga, ocultar, preservar } from './permissoes.js';
+import { CHAVE_FB, feedbacksVisiveis } from './feedbacks.js';
 
 const ehObjeto = v => v && typeof v === 'object' && !Array.isArray(v);
 const CHAVE_CONFIG = /^[a-zA-Z0-9_]{1,60}$/;
 const CONFIG_RESTRITA = new Set(['integr']);   // integrações (endereços e chaves): só quem acessa Configurações
 const proibido = resp => resp.code(403).send({ erro: 'Seu perfil não tem acesso a isto.' });
+// configurações como a pessoa pode ver: sem as restritas e só com os próprios feedbacks
+function cfgParaPerfil(cfg, ctx) {
+  if (!ctx.perms.config) for (const k of CONFIG_RESTRITA) delete cfg[k];
+  if (cfg[CHAVE_FB]) cfg[CHAVE_FB] = { ...cfg[CHAVE_FB], dados: feedbacksVisiveis(cfg[CHAVE_FB].dados, ctx) };
+  return cfg;
+}
 const naoEncontrado = resp => resp.code(404).send({ erro: 'não encontrado' });
 
 export async function rotasRegistros(app, { banco }) {
@@ -43,7 +50,8 @@ export async function rotasRegistros(app, { banco }) {
       if (m.colecao === 'candidatos') return !m.dados?.vagaId || visiveis.has(m.dados.vagaId) || !m.dados;
       return true;
     };
-    return { cursor: r.cursor, mudancas: r.mudancas.filter(ok).map(m => (m.colecao in COLECOES ? { ...m, dados: ocultar(m.colecao, m.dados, ctx.perms) } : m)) };
+    return { cursor: r.cursor, mudancas: r.mudancas.filter(ok).map(m => (m.colecao in COLECOES ? { ...m, dados: ocultar(m.colecao, m.dados, ctx.perms) }
+      : m.colecao === 'configuracoes' && m.id === CHAVE_FB ? { ...m, dados: feedbacksVisiveis(m.dados, ctx) } : m)) };
   });
 
   // Tudo o que a tela precisa ao abrir, num pedido só, já filtrado pelo perfil.
@@ -60,16 +68,13 @@ export async function rotasRegistros(app, { banco }) {
       if (colecao === 'candidatos') lista = lista.filter(x => !x.dados.vagaId || visiveis.has(x.dados.vagaId));
       out.colecoes[colecao] = lista.map(x => ({ id: x.id, versao: x.versao, dados: ocultar(colecao, x.dados, ctx.perms) }));
     }
-    out.configuracoes = await lerConfig(banco);
-    if (!ctx.perms.config) for (const k of CONFIG_RESTRITA) delete out.configuracoes[k];
+    out.configuracoes = cfgParaPerfil(await lerConfig(banco), ctx);
     out.auditoria = ctx.perms.config ? await listarAuditoria(banco) : [];
     return out;
   });
 
   app.get('/api/configuracoes', async req => {
-    const cfg = await lerConfig(banco);
-    if (!req.ctx.perms.config) for (const k of CONFIG_RESTRITA) delete cfg[k];
-    return cfg;
+    return cfgParaPerfil(await lerConfig(banco), req.ctx);
   });
   app.put('/api/configuracoes/:chave', async (req, resp) => {
     const { chave } = req.params, { dados, versao } = req.body || {};

@@ -13,6 +13,7 @@ import { rotasRegistros } from './rotas.js';
 import { rotasLogin, contextoDe } from './auth.js';
 import { rotasDrive } from './drive.js';
 import { rotasInscricaoPublica, rotasInscricaoInterna } from './inscricao.js';
+import { rotasFeedbacks } from './feedbacks.js';
 
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -59,6 +60,7 @@ export async function montarApp(opcoes = {}) {
       await rotasRegistros(api, { banco });
       await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive });
       await rotasInscricaoInterna(api, { banco });
+      await rotasFeedbacks(api, { banco });
     });
   }
 
