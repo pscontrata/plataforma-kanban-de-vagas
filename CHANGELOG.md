@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.36.1 · 09/12/2026
+- Agenda da Gabu aparecendo como "Sem acesso" mesmo conectada: a rede do servidor às vezes não achava o endereço do Google (falha de DNS por um instante). O servidor agora tenta de novo (Agenda, renovação do acesso e envio do Gmail, este só quando o pedido nem chegou a sair, para nunca duplicar e-mail) e a VPS ganhou o DNS do Google como reserva.
+
 ## v0.36 · 09/12/2026 · Google Agenda pela conta de cada pessoa (fecha a S6)
 - A "Agenda das responsáveis", no planejamento da vaga, lê as agendas pelo servidor. Cada pessoa conecta a própria Agenda em Minha área, na mesma conexão do Gmail. Ninguém precisa mais compartilhar a agenda com a Gabu.
 - A plataforma só vê os compromissos (não cria nem muda nada). Compromisso particular aparece como "Ocupado".

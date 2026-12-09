@@ -2,7 +2,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { preparar, pular, URL_TESTE } from './ajuda.js';
-import { montarMensagem, horaSP } from '../src/gmail.js';
+import { montarMensagem, horaSP, comRede } from '../src/gmail.js';
 import { cifrar } from '../src/drive.js';
 
 const decodificar = raw => Buffer.from(raw, 'base64url').toString('utf8');
@@ -123,4 +123,17 @@ test('agenda: lê só de quem conectou a Agenda; particular vira "Ocupado"; outr
   assert.equal((await t.como('mari').get('/api/google/gmail/situacao')).json().agenda, true);
   assert.equal((await t.como('mkt').get(q)).statusCode, 200, 'Marketing tem pipeline');
   assert.equal((await t.como('bela').get('/api/google/agenda?emails=x&de=a&ate=b')).statusCode, 400);
+});
+
+test('rede instável: repete quando o endereço do Google não é achado; envio só repete se o pedido nem saiu', async () => {
+  const dnsErro = () => Object.assign(new TypeError('fetch failed'), { cause: { code: 'EAI_AGAIN' } });
+  let n = 0;
+  assert.equal(await comRede(async () => { if (++n < 3) throw dnsErro(); return 'ok'; }, { espera: 1 }), 'ok');
+  assert.equal(n, 3);
+  n = 0;
+  await assert.rejects(comRede(async () => { n++; throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNRESET' } }); }, { soDns: true, espera: 1 }));
+  assert.equal(n, 1, 'conexão caída no meio do envio não repete');
+  n = 0;
+  await assert.rejects(comRede(async () => { n++; throw new Error('invalid_grant'); }, { espera: 1 }));
+  assert.equal(n, 1);
 });

@@ -16,6 +16,21 @@ const nomeDe = id => 'gmail:' + id;
 const EMAIL_OK = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 const erroGmail = (status, msg) => Object.assign(new Error(msg), { statusCode: status, publico: true });
 
+// A rede da VPS às vezes falha por um instante ao achar o endereço do Google (EAI_AGAIN). Tenta até 3 vezes.
+// soDns: só repete quando o pedido nem saiu (endereço não encontrado), para nunca mandar o mesmo e-mail duas vezes.
+const codigoRede = e => e?.cause?.code || e?.code || '';
+export async function comRede(fn, { soDns = false, espera = 700 } = {}) {
+  for (let tentativa = 1; ; tentativa++) {
+    try { return await fn(); }
+    catch (e) {
+      const dns = /EAI_AGAIN|ENOTFOUND|ECONNREFUSED/.test(codigoRede(e)) || /EAI_AGAIN|getaddrinfo/.test(String(e?.message || ''));
+      const rede = dns || e instanceof TypeError || /ECONNRESET|ETIMEDOUT|socket hang up/.test(codigoRede(e) + String(e?.message || ''));
+      if (e?.publico || tentativa >= 3 || !(soDns ? dns : rede)) throw e;
+      await new Promise(ok => setTimeout(ok, espera * tentativa));
+    }
+  }
+}
+
 // Mensagem no formato que o Gmail recebe (texto simples, UTF-8). Sem quebra de linha nos cabeçalhos: ninguém injeta "Cc:".
 export function montarMensagem({ para, assunto, corpo }) {
   const p = String(para || '').trim(), a = String(assunto || '').trim(), c = String(corpo || '');
@@ -52,7 +67,7 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     if (!reg?.segredo) throw erroGmail(409, 'Conecte o seu Gmail em Minha área para enviar e-mails pela plataforma.');
     let refresh;
     try { refresh = decifrar(reg.segredo); } catch { throw erroGmail(409, 'Conecte o seu Gmail de novo em Minha área.'); }
-    try { const novo = await (renovar || renovarNoGoogle)(refresh); acessos.set(id, novo); return novo.token; }
+    try { const novo = await comRede(() => (renovar || renovarNoGoogle)(refresh)); acessos.set(id, novo); return novo.token; }
     catch (e) {
       if (/invalid_grant/i.test(String(e?.message || e?.response?.data?.error || '')))
         throw erroGmail(409, 'O Google cancelou a conexão com o seu Gmail. Conecte de novo em Minha área.');
@@ -127,8 +142,15 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
       if (reg?.segredo && !escoposDe(reg).includes(ESCOPO_GMAIL))
         throw erroGmail(409, 'Conecte o seu Gmail de novo em Minha área e marque a permissão de enviar e-mail.');
       const token = await tokenDe(req.ctx.real.id);
-      const r = await buscar('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
-        method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw }) });
+      let r;
+      try {
+        r = await comRede(() => buscar('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+          method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw }) }), { soDns: true });
+      } catch (e) {
+        if (e?.publico) throw e;
+        req.log?.warn?.({ err: String(e?.cause?.code || e?.message || e) }, 'gmail: falha de rede');
+        throw erroGmail(502, 'Não consegui falar com o Gmail agora (falha de rede no servidor). Confira nos seus Enviados antes de tentar de novo.');
+      }
       if (r.ok) { const d = await r.json().catch(() => ({})); return { ok: true, id: d.id || null }; }
       const txt = await r.text().catch(() => '');
       req.log?.warn?.({ status: r.status, err: txt.slice(0, 300) }, 'gmail: envio recusado');
@@ -164,7 +186,7 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
         do {
           const q = new URLSearchParams({ timeMin: de.toISOString(), timeMax: ate.toISOString(), singleEvents: 'true', orderBy: 'startTime', maxResults: '250', timeZone: 'America/Sao_Paulo' });
           if (pagina) q.set('pageToken', pagina);
-          const r = await buscar('https://www.googleapis.com/calendar/v3/calendars/primary/events?' + q, { headers: { Authorization: 'Bearer ' + token } });
+          const r = await comRede(() => buscar('https://www.googleapis.com/calendar/v3/calendars/primary/events?' + q, { headers: { Authorization: 'Bearer ' + token } }));
           if (!r.ok) throw new Error('agenda ' + r.status);
           const d = await r.json();
           for (const ev of d.items || []) {
@@ -176,7 +198,7 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
           pagina = d.nextPageToken || '';
         } while (pagina && ++voltas < 4);
       } catch (e) {
-        req.log?.warn?.({ err: String(e?.message || e) }, 'agenda: falha ao ler');
+        req.log?.warn?.({ err: String(e?.cause?.code || e?.message || e) }, 'agenda: falha ao ler');
         semAcesso.push(email);
       }
     }

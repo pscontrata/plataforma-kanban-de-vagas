@@ -248,6 +248,12 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.36.1 · 09/12/2026 · Falha de DNS na VPS
+A Gabu conectou a Agenda e o planejamento mostrou "Sem acesso" para ela. Log: `agenda: falha ao ler`, `fetch failed`; teste de dentro do app: `EAI_AGAIN` em gmail.googleapis.com e oauth2.googleapis.com (5 s), enquanto www.googleapis.com respondia. A VPS usava só 1.1.1.1/1.0.0.1.
+- `gmail.js`: `comRede()` repete até 3 vezes em falha de rede (espera crescente). Na renovação do acesso e na leitura da Agenda, qualquer falha de rede; no envio do Gmail, só falha de endereço (EAI_AGAIN, ENOTFOUND, ECONNREFUSED), em que o pedido não saiu, para nunca mandar o mesmo e-mail duas vezes. Se ainda falhar, a mensagem pede para conferir os Enviados antes de repetir.
+- VPS: `/etc/systemd/resolved.conf.d/10-dns-reserva.conf` com 8.8.8.8 e 8.8.4.4 além da Cloudflare (os contêineres pegam ao serem recriados, o que a atualização automática faz).
+Testado: 1 teste novo (51 no total).
+
 ## v0.36 · 09/12/2026 · Google Agenda pela conta de cada pessoa (fecha a S6)
 A "Agenda das responsáveis" (v0.11) lia as agendas pelo Apps Script publicado pela Gabu: cada recrutadora tinha de compartilhar a agenda com ela. Isso prende a plataforma à conta da Gabu (contra o princípio de 09/12: funcionar sem depender dela).
 - Servidor (`gmail.js`, agora "conta Google de cada pessoa"): a conexão pede `gmail.send` e `calendar.events.readonly`, com `include_granted_scopes`; o registro guarda `escopos` (os da v0.35 sem a lista contam como só Gmail). `GET /api/google/agenda?emails&de&ate` devolve o mesmo formato do Apps Script ({ok, eventos, semAcesso}): só e-mails do domínio, até 8 pessoas, até 62 dias, agenda principal, horários em São Paulo; cancelado sai; particular/confidencial vira "Ocupado"; quem não conectou a Agenda (ou dá erro) vai para `semAcesso`. Exige perfil com pipeline.
