@@ -144,3 +144,13 @@ test('rede: consultas de endereço pedem IPv4', async () => {
   const r = await new Promise((ok, erro) => dns.lookup('localhost', { all: true }, (e, l) => (e ? erro(e) : ok(l))));
   assert.ok(r.length && r.every(x => x.family === 4));
 });
+
+test('endereço de volta do Google acompanha o endereço em uso (https ou túnel)', async () => {
+  const { config } = await import('../src/config.js');
+  const antes = process.env.GOOGLE_DRIVE_RETORNO;
+  process.env.GOOGLE_DRIVE_RETORNO = 'https://vagas.exemplo.com.br/api/google/drive/retorno, http://localhost:3000/api/google/drive/retorno';
+  assert.equal(config.retornoPara('vagas.exemplo.com.br'), 'https://vagas.exemplo.com.br/api/google/drive/retorno');
+  assert.equal(config.retornoPara('localhost:3000'), 'http://localhost:3000/api/google/drive/retorno');
+  assert.equal(config.retornoPara('outro'), 'https://vagas.exemplo.com.br/api/google/drive/retorno');
+  if (antes === undefined) delete process.env.GOOGLE_DRIVE_RETORNO; else process.env.GOOGLE_DRIVE_RETORNO = antes;
+});

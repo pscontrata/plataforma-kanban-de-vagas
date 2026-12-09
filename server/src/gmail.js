@@ -49,7 +49,7 @@ export function montarMensagem({ para, assunto, corpo }) {
 
 export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, revogar = null }) {
   const configurado = () => !!(config.googleClientId && config.googleClientSecret);
-  const cliente = () => new OAuth2Client(config.googleClientId, config.googleClientSecret, config.driveRetorno);
+  const cliente = req => new OAuth2Client(config.googleClientId, config.googleClientSecret, config.retornoPara(req?.headers?.host));
   const dono = req => req.ctx.real.id === req.ctx.usuario.id;   // em "Ver como", ninguém conecta nem envia pela outra pessoa
   const registro = async id => (await banco.query('select dados, segredo from integracoes where nome = $1', [nomeDe(id)])).rows[0] || null;
 
@@ -88,7 +88,7 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
     const estado = crypto.randomBytes(24).toString('base64url');
     // o cookie vai para o endereço de volta do Drive (o único cadastrado no Google); lá, quem tem este cookie vem para cá
     resp.setCookie(COOKIE, estado, { path: '/api/google/drive', httpOnly: true, sameSite: 'lax', secure: config.ambiente !== 'local', maxAge: 600 });
-    const url = cliente().generateAuthUrl({ access_type: 'offline', prompt: 'consent', scope: [ESCOPO_GMAIL, ESCOPO_AGENDA, 'openid', 'email'], include_granted_scopes: true,
+    const url = cliente(req).generateAuthUrl({ access_type: 'offline', prompt: 'consent', scope: [ESCOPO_GMAIL, ESCOPO_AGENDA, 'openid', 'email'], include_granted_scopes: true,
       state: estado, hd: config.dominioPermitido, login_hint: req.ctx.real.email || undefined });
     return resp.redirect(url);
   });
@@ -105,7 +105,7 @@ export async function rotasGmail(app, { banco, buscar = fetch, renovar = null, r
       || !crypto.timingSafeEqual(Buffer.from(req.query.state), Buffer.from(estado)))
       return voltar(false, 'O pedido expirou. Clique em Conectar meu Gmail de novo.');
     try {
-      const c = cliente();
+      const c = cliente(req);
       const { tokens } = await c.getToken(String(req.query.code || ''));
       const escopos = [ESCOPO_GMAIL, ESCOPO_AGENDA].filter(e => String(tokens.scope || '').split(' ').includes(e));
       if (!escopos.length) return voltar(false, 'Nenhuma permissão foi marcada na tela do Google.');

@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.38 · 09/12/2026 · Endereço com HTTPS na rede privada (S4)
+- Novo "porteiro" HTTPS (Caddy) no servidor: a plataforma passa a abrir em https://vagas.pscontrata.com.br para quem está na rede privada da PS (ZeroTier). O certificado é gratuito e se renova sozinho.
+- Os registros do DNS foram criados pela Gabu na Hostinger em 09/12 (o DNS do domínio fica numa conta da PS na Hostinger, não com a Vime).
+- A volta do Google (Drive, Gmail e Agenda) funciona tanto pelo endereço novo quanto pelo localhost do túnel, durante a transição.
+
 ## v0.37 · 09/12/2026 · Avisos que não somem
 - Os botões do Drive (Configurações › IA e prompts) mostravam "Lendo…" e depois nada: o resultado aparecia e sumia na mesma hora, porque o redesenho da tela apagava o aviso. Valia para vários avisos da plataforma. Agora o aviso fica os quase 3 segundos de sempre, mesmo com a tela se redesenhando.
 - Um aviso novo substitui o anterior, em vez de ficar por cima dele.

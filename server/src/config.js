@@ -22,6 +22,13 @@ export const config = {
   // Leitura do Google Drive (prompts): chave secreta do cliente OAuth (só no .env), endereço de volta e pasta PROMPTS PS
   get googleClientSecret() { return process.env.GOOGLE_CLIENT_SECRET || ''; },
   get driveRetorno() { return process.env.GOOGLE_DRIVE_RETORNO || `http://localhost:${process.env.PORTA || 3000}/api/google/drive/retorno`; },
+  // Pode ter mais de um endereço de volta, separados por vírgula (ex.: o endereço https e o localhost do túnel, na transição).
+  // Usa o do mesmo endereço em que a pessoa está; se nenhum bater, o primeiro.
+  retornoPara(host) {
+    const lista = this.driveRetorno.split(',').map(s => s.trim()).filter(Boolean);
+    const h = String(host || '').toLowerCase();
+    return lista.find(u => { try { return new URL(u).host.toLowerCase() === h; } catch { return false; } }) || lista[0];
+  },
   drivePastaPrompts: process.env.GOOGLE_DRIVE_PASTA || '1KlDvOlKOA0A1XpvE2CwmAUdNdaWMS-TZ',
   // Endereço público da plataforma na internet (ex.: https://vagas.pscontrata.com.br). Com ele, o link de inscrição
   // das vagas passa a ser a página do servidor (/inscricao/<código>); sem ele, continua o do Apps Script.

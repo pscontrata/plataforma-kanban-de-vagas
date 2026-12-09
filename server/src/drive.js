@@ -64,7 +64,7 @@ export const _teste = { cifrar };
 
 export async function rotasDrive(app, { banco, buscar = fetch, renovar = null, revogar = null, outroRetorno = null }) {
   const configurado = () => !!(config.googleClientId && config.googleClientSecret);
-  const cliente = () => new OAuth2Client(config.googleClientId, config.googleClientSecret, config.driveRetorno);
+  const cliente = req => new OAuth2Client(config.googleClientId, config.googleClientSecret, config.retornoPara(req?.headers?.host));
 
   async function registro() {
     const r = await banco.query('select dados, segredo from integracoes where nome = $1', [NOME]);
@@ -152,7 +152,7 @@ export async function rotasDrive(app, { banco, buscar = fetch, renovar = null, r
     if (!configurado()) return resp.code(503).send({ erro: 'Falta a chave do Google no servidor.' });
     const estado = crypto.randomBytes(24).toString('base64url');
     resp.setCookie(COOKIE_ESTADO, estado, { path: '/api/google/drive', httpOnly: true, sameSite: 'lax', secure: config.ambiente !== 'local', maxAge: 600 });
-    const url = cliente().generateAuthUrl({ access_type: 'offline', prompt: 'consent', scope: [ESCOPO_DRIVE, 'openid', 'email'],
+    const url = cliente(req).generateAuthUrl({ access_type: 'offline', prompt: 'consent', scope: [ESCOPO_DRIVE, 'openid', 'email'],
       state: estado, hd: config.dominioPermitido, login_hint: req.ctx.real.email || undefined });
     return resp.redirect(url);
   });
@@ -170,7 +170,7 @@ export async function rotasDrive(app, { banco, buscar = fetch, renovar = null, r
       || !crypto.timingSafeEqual(Buffer.from(req.query.state), Buffer.from(estado)))
       return voltar(false, 'O pedido expirou. Clique em Conectar Google Drive de novo.');
     try {
-      const c = cliente();
+      const c = cliente(req);
       const { tokens } = await c.getToken(String(req.query.code || ''));
       if (!String(tokens.scope || '').includes(ESCOPO_DRIVE)) return voltar(false, 'A permissão de ler o Drive não foi marcada.');
       if (!tokens.refresh_token) return voltar(false, 'O Google não devolveu o acesso permanente. Tente de novo.');

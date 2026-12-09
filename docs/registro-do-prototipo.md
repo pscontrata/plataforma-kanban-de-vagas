@@ -248,6 +248,13 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.38 · 09/12/2026 · HTTPS na rede privada (S4)
+Decisões da Gabu (09/12): o domínio continua onde está, sem domínio novo e sem mover o DNS; ZeroTier continua (grátis até 10 aparelhos); certificado pelo "caminho A" (validação por DNS com um CNAME fixo). O DNS do pscontrata.com.br fica numa conta da PS na Hostinger (servidores dns-parking.com); a Gabu criou: A `vagas` → IP do servidor no ZeroTier, e CNAME `_acme-challenge.vagas` → subdomínio do auth.acme-dns.io (conta registrada a partir do servidor; credenciais só no servidor).
+- `deploy/Dockerfile.proxy` (Caddy 2 + caddy-dns/acmedns) e `deploy/Caddyfile` (`{$DOMINIO}` com `tls { dns acmedns {...} }`, gzip, HSTS, `reverse_proxy app:3000`). Serviço `proxy` no compose com `profiles: ["https"]`: só sobe com `COMPOSE_PROFILES=https`, e publica 443/80 só no `PROXY_EM` (IP da rede privada). Sem as variáveis, nada muda.
+- `config.retornoPara(host)`: `GOOGLE_DRIVE_RETORNO` aceita vários endereços separados por vírgula e o servidor usa o do endereço em que a pessoa está (Drive, Gmail e Agenda), para a transição túnel → https.
+- O Google precisa conhecer o endereço de volta novo (`https://vagas.pscontrata.com.br/api/google/drive/retorno`) no cliente OAuth (conta administradora).
+Testado: 1 teste novo (53 no total); Caddy com o módulo montado e configuração validada na VPS antes do envio.
+
 ## v0.37 · 09/12/2026 · Avisos (toast) que não somem no redesenho
 Relato da Gabu: botões do Drive mostram "Lendo no Google Drive…" rapidinho e nada acontece. O servidor respondeu 200 a todos os pedidos (/prompts e /prompt, menos de 1 s). Reproduzido no servidor local com o Drive simulado: o aviso do resultado era chamado, mas nenhum `.toast` ficava na tela. Causa: o `render` monta a página com `document.body.innerHTML`, o que apaga o aviso; `bibPasta291` e `bibBuscar29` chamam `toast` e redesenham em seguida (e a atualização das colegas a cada 8 s também redesenha). É a causa do lembrete de 04/12 (botões "não funcionam").
 - `v0.37_avisos.js`: o `render` guarda os avisos na tela e os devolve depois de redesenhar (o tempo de vida de 2,8 s continua o mesmo); um aviso novo tira o anterior.

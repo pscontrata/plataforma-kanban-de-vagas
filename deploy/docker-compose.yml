@@ -38,5 +38,30 @@ services:
     ports:
       - "${PUBLICAR_EM:-127.0.0.1}:3000:3000"
 
+  # Porteiro HTTPS. Só sobe com COMPOSE_PROFILES=https no deploy/.env, e só no endereço de PROXY_EM (o da rede privada).
+  proxy:
+    profiles: ["https"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.proxy
+    image: kanban-proxy
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMINIO: ${DOMINIO:-localhost}
+      ACMEDNS_USUARIO: ${ACMEDNS_USUARIO:-}
+      ACMEDNS_SENHA: ${ACMEDNS_SENHA:-}
+      ACMEDNS_SUBDOMINIO: ${ACMEDNS_SUBDOMINIO:-}
+      ACMEDNS_SERVIDOR: ${ACMEDNS_SERVIDOR:-https://auth.acme-dns.io}
+    ports:
+      - "${PROXY_EM:-127.0.0.1}:443:443"
+      - "${PROXY_EM:-127.0.0.1}:80:80"
+    volumes:
+      - proxy_dados:/data
+      - proxy_config:/config
+
 volumes:
   banco:
+  proxy_dados:
+  proxy_config:

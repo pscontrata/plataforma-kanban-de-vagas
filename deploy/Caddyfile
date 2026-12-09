@@ -1,0 +1,16 @@
+# Endereço com HTTPS da plataforma. Valores do deploy/.env do servidor (nunca no GitHub).
+# Só atende na rede privada (ver PROXY_EM no docker-compose.yml) e repassa para a plataforma.
+{$DOMINIO} {
+	tls {
+		dns acmedns {
+			username {$ACMEDNS_USUARIO}
+			password {$ACMEDNS_SENHA}
+			subdomain {$ACMEDNS_SUBDOMINIO}
+			server_url {$ACMEDNS_SERVIDOR}
+		}
+		resolvers 1.1.1.1 8.8.8.8
+	}
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy app:3000
+}
