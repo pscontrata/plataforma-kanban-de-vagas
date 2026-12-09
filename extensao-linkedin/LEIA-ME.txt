@@ -1,4 +1,4 @@
-Captura LinkedIn · PS Contrata (extensão do Chrome) · v0.4.0
+Captura LinkedIn · PS Contrata (extensão do Chrome) · v0.4.1
 
 O QUE FAZ
 Em qualquer perfil do LinkedIn aparece uma aba azul "+" na lateral direita. Um clique lê o perfil
@@ -7,14 +7,19 @@ competências e dados de contato), mostra tudo para você conferir, e com "Adici
 entra no Hunting da vaga escolhida, com a carreira completa na ficha (aba "Carreira (LinkedIn)").
 
 INSTALAR (uma vez por computador, 2 minutos)
-1. Descompacte este .zip numa pasta fixa (ex.: Documentos\PS Contrata\extensao-linkedin). Não apague a pasta depois.
-2. No Chrome, abra chrome://extensions e ligue "Modo do desenvolvedor" (canto superior direito).
-3. Se a versão antiga (PS Vagas – LinkedIn v0.2) estiver instalada, clique em "Remover" nela.
-4. Clique em "Carregar sem compactação" e escolha a pasta.
-5. Abra a plataforma (ou recarregue com F5, se já estiver aberta): isso carrega a lista de vagas na extensão.
-   Desde a v0.4 a extensão funciona com a plataforma do servidor (hoje http://localhost:3000; depois,
-   https://vagas.pscontrata.com.br). Só se você ainda usar a plataforma como arquivo (ps_vagas_prototipo.html):
-   em "Detalhes" da extensão, ligue também "Permitir acesso a URLs de arquivo".
+1. Em Documentos, crie a pasta "pscontrata" e, dentro dela, a pasta "extensao-linkedin".
+2. Abra este .zip e extraia os arquivos dentro de Documentos\pscontrata\extensao-linkedin.
+   Dentro dessa pasta precisa aparecer o arquivo manifest.json. Não apague a pasta depois.
+3. No Chrome, digite chrome://extensions na barra de endereço e tecle Enter.
+4. Ligue a chave do canto superior direito. O nome muda conforme o idioma do Chrome:
+   "Modo de programador" ou "Modo do desenvolvedor".
+5. Se aparecer uma "Captura LinkedIn · PS Contrata" antiga, clique em "Remover" nela.
+6. Clique no botão do canto superior esquerdo, logo abaixo de "Extensões":
+   "Carregar expandida" ou "Carregar sem compactação".
+7. Na janela que abre, entre em Documentos > pscontrata, clique UMA vez na pasta "extensao-linkedin"
+   e clique em "Selecionar pasta". Não escolha nenhum arquivo: o Chrome quer a pasta inteira.
+8. A extensão aparece na lista com a versão 0.4.1. Recarregue a plataforma (F5).
+   Na janela "Extensão LinkedIn" da plataforma aparece "Extensão conectada".
 
 USAR
 1. Abra o perfil da pessoa no LinkedIn (endereço linkedin.com/in/...).
@@ -30,4 +35,5 @@ LIMITES
   e avise a Gabu: a seção que não foi organizada vai junto como texto bruto para não perder nada.
 
 ATUALIZAR
-Substitua os arquivos da pasta pelos da versão nova e clique no botão de recarregar da extensão em chrome://extensions.
+Extraia o .zip novo na mesma pasta, substituindo os arquivos, e clique no botão de recarregar (seta circular)
+da extensão em chrome://extensions. Depois recarregue a plataforma (F5).

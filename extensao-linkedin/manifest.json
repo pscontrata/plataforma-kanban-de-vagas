@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Captura LinkedIn · PS Contrata",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Botão no perfil do LinkedIn que manda a pessoa, com todo o histórico, para o Hunt de uma vaga do sistema de vagas da PS Contrata.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.linkedin.com/*"],

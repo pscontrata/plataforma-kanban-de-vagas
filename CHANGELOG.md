@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.38.2 · 09/12/2026 · Extensão do LinkedIn: passo a passo novo e versão 0.4.1
+- Por que a instalação da Gabu não deu certo: a pasta do Drive só tinha a versão 0.3.2 da extensão, que não funciona com a plataforma no servidor. A 0.4.1 já está na pasta.
+- Passo a passo refeito, com prints do Chrome e o ponto a clicar marcado. Os nomes dos botões aparecem do jeito que o Chrome da PS mostra ("Modo de programador", "Carregar expandida") e também do outro jeito ("Modo do desenvolvedor", "Carregar sem compactação"). Pasta fixa: Documentos › pscontrata › extensao-linkedin.
+- A janela mostra se a extensão está conectada no computador, e avisa quando a versão é antiga.
+- Extensão 0.4.1: a janelinha da extensão mostra a versão certa.
+
 ## v0.38.1 · 09/12/2026 · Janelas não perdem o que foi marcado
 - O e-mail da rejeição de teste da Gabu (19:04) não saiu porque a caixa "Enviar e-mail de feedback" voltava desmarcada sozinha: a tela se redesenha quando chega uma atualização das colegas (a cada 8 s), e a janela de rejeição era recriada do zero. O mesmo podia apagar o que estava digitado em outras janelas.
 - Agora caixas marcadas e textos digitados em qualquer janela continuam como estavam depois do redesenho. Quando a própria plataforma troca o valor de propósito (ex.: escolher outro modelo de e-mail), vale o valor novo.

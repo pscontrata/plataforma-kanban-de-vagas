@@ -1,0 +1,6 @@
+/* ===== v0.38.2 · passo a passo da extensão com prints ===== */
+.extMod{max-width:760px}
+.extImg{display:block;width:auto;max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px}
+.extSit{margin-top:0}
+.extOk{border-color:#2E7D4F;background:#EEF7F1}
+.extVelha{border-color:#B7791F;background:#FFF6E5}

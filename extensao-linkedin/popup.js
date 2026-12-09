@@ -1,3 +1,4 @@
+document.getElementById('ver').textContent = 'PS Contrata · v' + chrome.runtime.getManifest().version;
 function mostrar() {
   chrome.storage.local.get({ vagas: [], vagasEm: 0, fila: [], nomeSistema: 'PS Vagas' }, (s) => {
     document.getElementById('vagas').textContent = s.vagas.length ? `${s.vagas.length} (de ${new Date(s.vagasEm).toLocaleString('pt-BR')})` : `nenhuma: abra o ${s.nomeSistema} uma vez`;
