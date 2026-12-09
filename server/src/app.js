@@ -14,6 +14,7 @@ import { rotasLogin, contextoDe } from './auth.js';
 import { rotasDrive } from './drive.js';
 import { rotasInscricaoPublica, rotasInscricaoInterna } from './inscricao.js';
 import { rotasFeedbacks } from './feedbacks.js';
+import { rotasGmail } from './gmail.js';
 
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -58,7 +59,8 @@ export async function montarApp(opcoes = {}) {
     await app.register(async api => {
       api.addHook('onRequest', async req => { req.ctx = await contextoDe(banco, req); });
       await rotasRegistros(api, { banco });
-      await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive });
+      const gmail = await rotasGmail(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarGmail, revogar: opcoes.revogarGmail });
+      await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive, outroRetorno: gmail.retorno });
       await rotasInscricaoInterna(api, { banco });
       await rotasFeedbacks(api, { banco });
     });

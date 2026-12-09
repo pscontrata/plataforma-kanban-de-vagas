@@ -45,12 +45,12 @@ export function parteA(texto) {
 
 // ---------- código de acesso cifrado ----------
 const chaveCifra = () => crypto.createHash('sha256').update('kanban-drive:' + config.googleClientSecret).digest();
-function cifrar(texto) {
+export function cifrar(texto) {
   const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', chaveCifra(), iv);
   const dados = Buffer.concat([c.update(texto, 'utf8'), c.final()]);
   return [iv, c.getAuthTag(), dados].map(b => b.toString('base64url')).join('.');
 }
-function decifrar(guardado) {
+export function decifrar(guardado) {
   const [iv, tag, dados] = String(guardado).split('.').map(s => Buffer.from(s, 'base64url'));
   const d = crypto.createDecipheriv('aes-256-gcm', chaveCifra(), iv);
   d.setAuthTag(tag);
@@ -62,7 +62,7 @@ const ehMaster = ctx => ctx.real.perfil === 'Master' && ctx.real.id === ctx.usua
 
 export const _teste = { cifrar };
 
-export async function rotasDrive(app, { banco, buscar = fetch, renovar = null, revogar = null }) {
+export async function rotasDrive(app, { banco, buscar = fetch, renovar = null, revogar = null, outroRetorno = null }) {
   const configurado = () => !!(config.googleClientId && config.googleClientSecret);
   const cliente = () => new OAuth2Client(config.googleClientId, config.googleClientSecret, config.driveRetorno);
 
@@ -159,6 +159,8 @@ export async function rotasDrive(app, { banco, buscar = fetch, renovar = null, r
 
   // Volta do Google: confere o estado, troca o código e guarda o acesso cifrado
   app.get('/api/google/drive/retorno', async (req, resp) => {
+    // o Gmail (gmail.js) usa o mesmo endereço de volta já cadastrado no Google: quem tem o cookie dele vai para lá
+    if (outroRetorno && await outroRetorno(req, resp)) return resp;
     const voltar = (ok, motivo) => resp.redirect('/?drive=' + (ok ? 'ok' : 'erro' + (motivo ? '&motivo=' + encodeURIComponent(motivo) : '')));
     const estado = req.cookies?.[COOKIE_ESTADO];
     resp.clearCookie(COOKIE_ESTADO, { path: '/api/google/drive' });

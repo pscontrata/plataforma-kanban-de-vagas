@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.35 · 09/12/2026 · E-mail pelo Gmail de cada pessoa (S6)
+- Minha área: "Conectar meu Gmail". A plataforma só ganha permissão para enviar; não lê a caixa de ninguém.
+- O feedback de não seleção (Matriz e etapa "não selecionado") e o e-mail da rejeição saem de verdade, da caixa de quem envia, e entram no histórico do candidato.
+- Na janela de feedback, trocar o modelo agora troca o assunto e a mensagem.
+- Se o envio falhar, a janela continua aberta com o texto, para tentar de novo.
+- Só funciona depois que o Gmail for ligado no Google da PS (passo a passo com a Gabu).
+
 ## v0.34 · 09/12/2026 · Primeiro acesso e Meu cadastro (S6)
 - Minha área: sai a "Trocar senha" (a entrada é pelo login Google) e entra "Meu cadastro", com apelido, telefone e link do WhatsApp.
 - No primeiro acesso, uma janela de boas-vindas pede para completar o cadastro; "Depois" não pergunta mais.
