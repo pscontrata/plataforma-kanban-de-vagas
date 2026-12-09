@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.37 · 09/12/2026 · Avisos que não somem
+- Os botões do Drive (Configurações › IA e prompts) mostravam "Lendo…" e depois nada: o resultado aparecia e sumia na mesma hora, porque o redesenho da tela apagava o aviso. Valia para vários avisos da plataforma. Agora o aviso fica os quase 3 segundos de sempre, mesmo com a tela se redesenhando.
+- Um aviso novo substitui o anterior, em vez de ficar por cima dele.
+- Agenda da Gabu validada em 09/12 (depois da v0.36.2).
+
 ## v0.36.2 · 09/12/2026
 - A falha de rede com o Google voltou a aparecer na v0.36.1. Causa achada: dentro do Docker, o servidor pedia o endereço em IPv4 e IPv6 ao mesmo tempo, e um dos pedidos às vezes se perdia. Agora o servidor pede só IPv4 (a VPS não usa IPv6). No teste dentro do servidor: 30 de 30 pedidos ao Google sem falha.
 

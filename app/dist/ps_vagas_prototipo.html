@@ -2139,7 +2139,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.36.2';
+const APP_VERSAO='v0.37';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -5242,6 +5242,24 @@ function g35Desconectar(){confirmar('Desconectar o seu Gmail? Os e-mails deixam 
       c.anot=[];
       if(igual)SRV.snap.candidatos.set(id,srvCanon(c));}}
   const _r=render;render=function(){normalizar();return _r.apply(this,arguments);};
+})();
+
+// ===================== v0.37: os avisos (toast) não somem mais no redesenho =====================
+// Relato da Gabu (09/12): "o botão do Drive mostra rapidinho Lendo, mas não acontece nada".
+// Causa: o redesenho monta a página de novo (document.body.innerHTML) e apagava o aviso que estivesse na tela.
+// Quem mostrava o aviso e redesenhava em seguida (resultado do Drive, "Cadastro salvo", "Recebido, vamos avaliar"...)
+// perdia a mensagem na hora; a atualização das colegas a cada 8 s também apagava.
+// Agora: o redesenho devolve à tela os avisos que ainda estavam valendo, e um aviso novo substitui o anterior
+// (antes ficavam um por cima do outro, ex.: "Lendo no Google Drive…" embaixo do resultado).
+(function(){
+  const _t=toast;
+  toast=function(m){document.querySelectorAll('.toast').forEach(el=>el.remove());return _t(m);};
+  const _r=render;
+  render=function(){
+    const vivos=[...document.querySelectorAll('.toast')];
+    const r=_r.apply(this,arguments);
+    vivos.forEach(el=>{if(!el.isConnected)document.body.appendChild(el);});
+    return r;};
 })();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
