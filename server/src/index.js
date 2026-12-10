@@ -14,7 +14,10 @@ await app.listen({ port: config.porta, host: config.host });
 
 // Retorno agendado ao candidato (F2): confere a fila a cada minuto
 const relogio = banco ? setInterval(() => app.rodarFila(), 60_000) : null;
+// Inscrições da página pública (v0.44): manda as vagas abertas e busca as inscrições a cada 5 minutos
+const relogioInsc = banco ? setInterval(() => app.rodarReceptor().catch(e => app.log.warn(e)), 5 * 60_000) : null;
+if (banco) setTimeout(() => app.rodarReceptor().catch(e => app.log.warn(e)), 20_000);
 
 for (const sinal of ['SIGINT', 'SIGTERM']) {
-  process.on(sinal, async () => { if (relogio) clearInterval(relogio); await app.close(); if (banco) await banco.end(); process.exit(0); });
+  process.on(sinal, async () => { if (relogio) clearInterval(relogio); if (relogioInsc) clearInterval(relogioInsc); await app.close(); if (banco) await banco.end(); process.exit(0); });
 }

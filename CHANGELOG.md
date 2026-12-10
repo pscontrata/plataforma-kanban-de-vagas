@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.44 · 10/12/2026 · Página de inscrição para candidatos de fora da PS
+- O candidato se inscreve em trabalhe.pscontrata.com.br/?v=código, uma página pública e gratuita (GitHub Pages). A plataforma continua fechada na rede privada: a candidatura passa por um receptor do Google (Apps Script, numa conta da PS que não é de uma pessoa) e o servidor busca as novas a cada 5 minutos. A pessoa aparece em "Inscrições da vaga", com o currículo.
+- A página mostra só o que pode ser público (título, local, modelo, contratação e descrição, conforme as opções de publicação da vaga). O nome do cliente nunca sai do servidor. Vaga encerrada, paralisada, cancelada ou sigilosa não aparece; abrir ou encerrar as inscrições chega à página em até 5 minutos.
+- Configurações › Integrações e API (só a Master): "Página pública de inscrição (nova)", onde se cola o endereço do receptor e se vê se está funcionando (última busca, vagas na página, inscrições recebidas, erro). O painel antigo passa a se chamar "Página de inscrição antiga (Apps Script)".
+- Com o receptor conectado, o link de inscrição de cada vaga passa a ser o da página nova. Antes disso, nada muda.
+- Passo a passo para publicar o receptor e criar o endereço: `backend/receptor-inscricoes/README.md`.
+
 ## v0.43 · 10/12/2026 · Subaba "Inscrições da vaga"
 - Pedido da Gabu: quem se inscreve pela página da vaga entra na subaba nova "Inscrições da vaga", antes do Kanban. A 1ª lista do Kanban passa a se chamar só "Hunting" e fica só com o hunting.
 - Na subaba: "Mandar para o Kanban" (vai para a 1ª etapa do modelo, com a mesma regra do telefone) ou "Rejeitar" (a mesma janela do Kanban, com motivo e retorno ao candidato). Quem já foi para o Kanban continua na lista, com a etapa em que está.

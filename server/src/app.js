@@ -13,6 +13,7 @@ import { rotasRegistros } from './rotas.js';
 import { rotasLogin, contextoDe } from './auth.js';
 import { rotasDrive } from './drive.js';
 import { rotasInscricaoPublica, rotasInscricaoInterna } from './inscricao.js';
+import { criarReceptor } from './inscricao-externa.js';
 import { rotasFeedbacks } from './feedbacks.js';
 import { rotasGmail } from './gmail.js';
 import { rotasAgendados } from './agendados.js';
@@ -24,6 +25,8 @@ export async function montarApp(opcoes = {}) {
   const app = Fastify({ logger: opcoes.logger ?? false, bodyLimit: 5 * 1024 * 1024, trustProxy: config.ambiente !== 'local' });
   const banco = opcoes.banco ?? null;
   let agendados = null;
+  const receptor = banco ? criarReceptor({ banco, buscar: opcoes.buscarReceptor, log: opcoes.logger ? undefined : { info() {}, warn() {} } }) : null;
+  if (receptor) await receptor.iniciar();
 
   await app.register(fastifyCookie);
   // Cabeçalhos de segurança. A política de conteúdo (CSP) fica desligada enquanto a tela atual usa scripts dentro do HTML.
@@ -50,7 +53,9 @@ export async function montarApp(opcoes = {}) {
       try { await banco.query('select 1'); bancoOk = true; } catch { bancoOk = false; }
     }
     // inscricao: endereço público da página de inscrição (vazio enquanto a plataforma não tiver endereço na internet)
-    return { ok: bancoOk !== false, ambiente: config.ambiente, tela: versaoTela(config.pastaTela), banco: bancoOk, inscricao: config.publicoUrl || null };
+    return { ok: bancoOk !== false, ambiente: config.ambiente, tela: versaoTela(config.pastaTela), banco: bancoOk, inscricao: config.publicoUrl || null,
+      // v0.44: com o receptor conectado, o link de inscrição das vagas é a página pública (GitHub Pages)
+      inscricaoModelo: receptor && receptor.situacao.ligado ? `${config.paginaInscricao}/?v={codigo}` : null };
   });
 
   if (banco) {
@@ -65,12 +70,15 @@ export async function montarApp(opcoes = {}) {
       await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive, outroRetorno: gmail.retorno });
       await rotasInscricaoInterna(api, { banco });
       await rotasFeedbacks(api, { banco });
+      await receptor.rotas(api);
       agendados = await rotasAgendados(api, { banco, gmail, log: app.log });
       gmail.ganchos.depoisDeEnviar = agendados.registrarEnvio;
     });
   }
   // retorno agendado (F2): o index.js chama a cada minuto; os testes chamam direto
   app.decorate('rodarFila', async () => (agendados ? agendados.rodar() : null));
+  // inscrições da página pública: o index.js chama a cada 5 minutos; os testes chamam direto
+  app.decorate('rodarReceptor', async () => (receptor ? receptor.rodar() : null));
 
   // Página de entrada (login)
   const paginaEntrar = fs.readFileSync(path.join(PASTA_PUBLICO, 'entrar.html'), 'utf8');

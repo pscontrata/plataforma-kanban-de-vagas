@@ -32,6 +32,8 @@ export const config = {
   drivePastaPrompts: process.env.GOOGLE_DRIVE_PASTA || '1KlDvOlKOA0A1XpvE2CwmAUdNdaWMS-TZ',
   // Endereço público da plataforma na internet (ex.: https://vagas.pscontrata.com.br). Com ele, o link de inscrição
   // das vagas passa a ser a página do servidor (/inscricao/<código>); sem ele, continua o do Apps Script.
+  // Página pública de inscrição (GitHub Pages, pasta pagina-inscricao/), usada quando o receptor está conectado
+  get paginaInscricao() { return (process.env.PAGINA_INSCRICAO || 'https://trabalhe.pscontrata.com.br').replace(/\/+$/, ''); },
   get publicoUrl() { return (process.env.PUBLICO_URL || '').replace(/\/+$/, ''); },
   // Entrar só com o e-mail, sem Google: para testar neste computador. Nunca vale fora do ambiente local.
   get loginLocal() { return this.ambiente === 'local' && process.env.LOGIN_LOCAL === '1'; },

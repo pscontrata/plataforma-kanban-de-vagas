@@ -5,7 +5,8 @@ Leia isto antes de qualquer mudança. Responda sempre em português do Brasil.
 ## O projeto
 Sistema de gestão de vagas e candidatos da PS Contrata (substituto da plataforma anterior). Dona do produto: Gabriela (Gabu), coordenação de recrutamento. Usuárias principais: as headhunters do time.
 - `app/`: protótipo em arquivo único que grava no navegador. Fonte em `app/src/`, montagem com `python3 app/build.py`, resultado em `app/dist/ps_vagas_prototipo.html`.
-- `backend/apps-script/`: Google Apps Script (página de inscrição e API com token).
+- `backend/apps-script/`: Google Apps Script antigo (página de inscrição e API com token), mantido para os links velhos.
+- `backend/receptor-inscricoes/` e `pagina-inscricao/`: página pública de inscrição (GitHub Pages) e o receptor que guarda as candidaturas até o servidor buscar (v0.44).
 - `extensao-linkedin/`: extensão do Chrome que captura perfis do LinkedIn.
 - `docs/`: plano da Fase 4, segurança, backlog, registro de todas as versões. O que fazer a seguir está em `docs/backlog-revisao-2026-12-01.md` (Lote A) e `docs/fase-4-plano-e-decisoes.md`.
 

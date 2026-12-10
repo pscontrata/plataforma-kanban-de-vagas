@@ -1,0 +1,29 @@
+# Publica a página pública de inscrição (pasta pagina-inscricao/) no GitHub Pages.
+# Endereço: trabalhe.pscontrata.com.br (arquivo CNAME da pasta + registro CNAME no DNS da Hostinger).
+name: Página de inscrição
+on:
+  push:
+    branches: [main]
+    paths: ['pagina-inscricao/**', '.github/workflows/pagina-inscricao.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pagina-inscricao
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pub.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pagina-inscricao
+      - id: pub
+        uses: actions/deploy-pages@v4

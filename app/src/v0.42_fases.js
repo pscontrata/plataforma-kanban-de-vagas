@@ -9,7 +9,8 @@ FASES.splice(0,FASES.length,
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
   '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); prompts lidos do Google Drive pelo servidor (v0.30).'+
-  '<br><b>Falta:</b> página de inscrição aberta para candidatos de fora da PS (o endereço da plataforma só abre na rede privada); definir qual prompt o botão "Gerar parecer" usa.',
+  '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44).'+
+  '<br><b>Falta:</b> publicar o receptor numa conta da PS e criar o endereço no DNS (passo a passo pronto); definir qual prompt o botão "Gerar parecer" usa.',
   'Quase pronta','b-duv'],
  ['Fase 3','Cadastro e planejamento das vagas',
   '<b>Feito:</b> cadastro e formulário da vaga revisados (v0.22 e v0.23: prazos, SLA, comissão junto do SLA2, trimestre automático, fechamento ao contratar); cronograma da vaga a partir do modelo e previsto x real.'+
@@ -47,7 +48,7 @@ FASES.splice(0,FASES.length,
 
 // Próximos passos, em ordem. O primeiro é o que está sendo feito ou o próximo a começar.
 const PROXIMOS42=[
- ['Página de inscrição para candidatos de fora da PS','Hoje o endereço só abre na rede privada; sem isso as inscrições continuam fora da plataforma.'],
+ ['Ligar a página de inscrição','Código pronto (v0.44). Falta: publicar o receptor numa conta da PS que não seja pessoal e criar o endereço trabalhe no DNS da Hostinger.'],
  ['Cópia do backup fora do computador da Gabu','O backup diário existe na VPS; a cópia de fora depende hoje do computador da Gabu ligado.'],
  ['2 vagas do SAM que ficaram para depois','Mesmo formato das 10 já importadas.'],
  ['Ajustes do teste da Bela e da Mari','O que elas trouxerem depois de rodar uma vaga inteira.'],

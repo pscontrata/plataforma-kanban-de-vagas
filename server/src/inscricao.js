@@ -31,14 +31,14 @@ export function tipoArquivo(buf, nome = '') {
   return null;
 }
 
-async function vagaPorCodigo(banco, codigo) {
+export async function vagaPorCodigo(banco, codigo) {
   const n = String(codigo || '').replace(/\D/g, '').replace(/^0+/, '');
   if (!n || n.length > 12) return null;
   const r = await banco.query(
     `select id, dados from vagas where excluido_em is null and ltrim(regexp_replace(coalesce(dados->>'codigo',''), '\\D', '', 'g'), '0') = $1 order by criado_em limit 1`, [n]);
   return r.rows[0] || null;
 }
-async function aberta(banco, vaga) {
+export async function aberta(banco, vaga) {
   const r = await banco.query(`select dados from configuracoes where chave = 'etapasVaga'`);
   const etapas = Array.isArray(r.rows[0]?.dados) ? r.rows[0].dados : null;
   const e = etapas ? etapas.find(x => x.id === vaga.etapa) : null;
@@ -140,7 +140,7 @@ export function validar(d) {
 }
 
 // A pessoa entra na vaga: card novo na lista de inscrições, ou junta ao card que já existe (mesmo e-mail ou LinkedIn).
-async function entrarNaVaga(banco, vagaId, insc, inscId) {
+export async function entrarNaVaga(banco, vagaId, insc, inscId) {
   const urlCv = insc.cv ? `/api/inscricoes/${inscId}/curriculo` : '';
   const quando = quandoBR();
   for (let tentativa = 0; tentativa < 4; tentativa++) {
