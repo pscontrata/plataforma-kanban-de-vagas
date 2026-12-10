@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.42 · 10/12/2026 · Fases do projeto em dia
+- Configurações › Fases do projeto reescrita: cada fase diz o que foi feito (com a versão), o que está em andamento e o que falta. A Fase 4 passa a contar a ida para o servidor próprio; entram a Fase 10 (financeiro e comercial) e a Fase 11 (API para outros sistemas).
+- No topo, "Próximos passos" em ordem; no fim, "Ficou para depois" com os pontos pequenos conhecidos. Data da última atualização visível.
+- Códigos com ".1": duas vagas vieram do SAM com o código repetido (PS e PSC, erro da migração deles). Decisão da Gabu: a do "C" fica com ".1" (129.1 e 130.1), para manter a rastreabilidade. A numeração das vagas novas ignora o ".1" (depois da 141 vem a 142, nunca 142.1).
+
 ## v0.41 · 09/12/2026 · Retornos já dados, na própria janela
 - Nas janelas de rejeição e de agendar retorno aparece "Retornos já dados a este candidato": quando, a situação (enviado, agendado, parado, cancelado), qual modelo (ex.: "Feedback: vaga paralisada") e quem mandou. Assim dá para ver o que a pessoa já recebeu antes de mandar outro.
 - O e-mail mandado na hora também passa a ficar guardado no servidor, com o modelo. Os mandados na hora antes desta versão aparecem pelo assunto.

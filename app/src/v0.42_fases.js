@@ -1,0 +1,69 @@
+// ===================== v0.42: Fases do projeto atualizadas (10/12/2026) =====================
+// Configurações › Fases do projeto: o que foi feito (com a versão), o que está em andamento, o que falta
+// e os próximos passos. Atualizar este quadro a cada versão nova (regra do CLAUDE.md desde a v0.42).
+// Repositório público: nada de nome de cliente nem de candidato aqui.
+const FASES_ATUALIZADO42='10/12/2026';
+FASES.splice(0,FASES.length,
+ ['Fase 1','Protótipo clicável',
+  'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador.',
+  'Feito (v0.9, 21/10)','b-sim'],
+ ['Fase 2','Captura de candidatos',
+  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); prompts lidos do Google Drive pelo servidor (v0.30).'+
+  '<br><b>Falta:</b> página de inscrição aberta para candidatos de fora da PS (o endereço da plataforma só abre na rede privada); definir qual prompt o botão "Gerar parecer" usa.',
+  'Quase pronta','b-duv'],
+ ['Fase 3','Cadastro e planejamento das vagas',
+  '<b>Feito:</b> cadastro e formulário da vaga revisados (v0.22 e v0.23: prazos, SLA, comissão junto do SLA2, trimestre automático, fechamento ao contratar); cronograma da vaga a partir do modelo e previsto x real.'+
+  '<br><b>Falta:</b> revisão do planejamento pelas meninas; capacidade das recrutadoras com o Google Agenda; dashboards de planejamento e de gestão (desenhar juntas).',
+  'Em parte','b-duv'],
+ ['Fase 4','Plataforma no ar para o time',
+  'Mudança de 02/12: saiu do Apps Script e foi para servidor próprio (VPS), com o código no GitHub.'+
+  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS; endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
+  '<br><b>Em andamento:</b> Bela e Mari rodando uma vaga inteira cada, a partir de 10/12.'+
+  '<br><b>Falta:</b> 2 vagas do SAM que ficaram para depois; cópia do backup fora do computador da Gabu; revisão de segurança antes de abrir para mais gente.',
+  'No ar · time testando','b-duv'],
+ ['Fase 5','Monitoramento e controle financeiro',
+  'Contatos D0 a D180 por garantia, motivos de saída, reposição; visão do financeiro (cobrança, pagamento, comissão). Substitui a planilha "Controle Geral e Monitoramento de Vagas". Desenhar com calma com o time.',
+  'Planejada','b-neu'],
+ ['Fase 6','Banco único da PS',
+  '<b>Feito:</b> tela do banco de talentos com filtros de várias escolhas e origem (Recrutei, plataforma anterior, SAM, Indicação, Kanban de Vagas) e indicações no banco (v0.28).'+
+  '<br><b>Falta:</b> importar para o servidor a Recrutei, a plataforma anterior e o histórico do SAM, sem duplicar pessoas (LinkedIn, e-mail, telefone); busca rodando no servidor.',
+  'Tela pronta, falta a base','b-neu'],
+ ['Fase 7','EligIA dentro do sistema',
+  '<b>Feito:</b> painel fixo com "Seu dia" e conversa (v0.20 e v0.29, ainda sem IA); biblioteca de prompts com a versão vigente do Drive (v0.29 e v0.30).'+
+  '<br><b>Falta:</b> ligar a IA com chave paga (por causa da LGPD), pelo servidor; busca inteligente na base inteira.',
+  'Começou','b-duv'],
+ ['Fase 8','Painel de pré-seleção da 1ª lista',
+  'Botão na vaga que abre um painel com todas as pessoas de Hunting e Inscrições para filtrar por headline, palavras-chave, tempo de experiência, senioridade, empresa e outros critérios, e mandar as escolhidas em lote para a próxima lista. Como e quando: a definir com o time.',
+  'Ideia (em aberto)','b-neu'],
+ ['Fase 9','Central de testes e integração com plataformas',
+  'Aba Testes no menu com todos os testes, pessoas e resultados. Teste externo enviado pela plataforma integrada (ex.: Vora, DISC), com o resultado voltando sozinho para o card; teste de outra plataforma com resultado, parecer e arquivo, como hoje. Depende de a plataforma ter API. Validar primeiro com a Vora.',
+  'Ideia (em aberto)','b-neu'],
+ ['Fase 10','Integração com o financeiro e o comercial',
+  '"Vagas para entrar": o app de contratos do financeiro sabe antes quando a proposta é enviada e assinada, e a vaga já nasce na plataforma.',
+  'Ideia (em aberto)','b-neu'],
+ ['Fase 11','API para outros sistemas',
+  'Entrada e saída de dados com token e permissão, para Claude, ChatGPT e outros sistemas lerem e escreverem na plataforma.',
+  'Planejada','b-neu']);
+
+// Próximos passos, em ordem. O primeiro é o que está sendo feito ou o próximo a começar.
+const PROXIMOS42=[
+ ['Página de inscrição para candidatos de fora da PS','Hoje o endereço só abre na rede privada; sem isso as inscrições continuam fora da plataforma.'],
+ ['Cópia do backup fora do computador da Gabu','O backup diário existe na VPS; a cópia de fora depende hoje do computador da Gabu ligado.'],
+ ['2 vagas do SAM que ficaram para depois','Mesmo formato das 10 já importadas.'],
+ ['Ajustes do teste da Bela e da Mari','O que elas trouxerem depois de rodar uma vaga inteira.'],
+ ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar.']];
+// Ficou para depois: pontos pequenos já conhecidos, sem data.
+const DEPOIS42=[
+ 'O contador de inscritos da vaga não sobe com as inscrições do servidor (a lista de inscrições mostra as pessoas).',
+ 'Com duas abas da plataforma abertas, a extensão do LinkedIn pode criar a mesma pessoa duas vezes (a confirmar no uso).',
+ 'Vagas antigas sem SLA real aparecem como atrasadas.'];
+
+cFases=function(){
+  const fases=FASES.map(([f,t,d,s,b])=>`<div class="ann"><div class="h"><b style="color:var(--navy);font-size:13px">${f} · ${t}</b><span class="sp"></span><span class="badge ${b}">${s}</span></div><div>${d}</div></div>`).join('');
+  const prox=PROXIMOS42.map(([t,d],i)=>`<li><b>${t}</b>${i===0?' <span class="badge b-duv">próximo</span>':''}<br><span class="muted">${d}</span></li>`).join('');
+  const dep=DEPOIS42.map(t=>`<li>${t}</li>`).join('');
+  return `<div class="panel"><h2>Fases do projeto</h2><div class="muted" style="margin:-4px 0 10px">Atualizado em ${FASES_ATUALIZADO42} (v0.42). Cada versão nova atualiza este quadro.</div>
+  <div class="ann"><div class="h"><b style="color:var(--navy);font-size:13px">Próximos passos</b></div><ol class="fases42">${prox}</ol></div>
+  ${fases}
+  <div class="ann"><div class="h"><b style="color:var(--navy);font-size:13px">Ficou para depois</b></div><ul class="fases42">${dep}</ul></div></div>`;
+};

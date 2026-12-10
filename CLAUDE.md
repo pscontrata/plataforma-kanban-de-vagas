@@ -13,6 +13,7 @@ Sistema de gestão de vagas e candidatos da PS Contrata (substituto da plataform
 - Toda mudança na plataforma vira um módulo novo em `app/src/` (ex.: `v0.21_lote_a.js` + `.css`), incluído na lista `MODULOS` do `build.py`, com `VERSAO` atualizada. Não edite `legado_v0.19.html` sem necessidade.
 - Depois de montar, teste abrindo `dist/ps_vagas_prototipo.html` (Playwright ou navegador): sem erro no console e o fluxo mexido funcionando.
 - Registre a versão em `CHANGELOG.md` e em `docs/registro-do-prototipo.md`, faça commit com a versão na mensagem e crie a tag (`git tag v0.21`). Só envie para o GitHub (push) com confirmação da Gabu.
+- A cada versão, atualize Configurações › Fases do projeto (feito, em andamento, falta e próximos passos) no módulo de fases mais recente (hoje `app/src/v0.42_fases.js`), com a data.
 - O arquivo final precisa ter `ps_vagas` no nome: é assim que a extensão encontra a plataforma.
 - As chaves internas de armazenamento (`psvagas_...`) não mudam: mudar apaga os dados das usuárias.
 
