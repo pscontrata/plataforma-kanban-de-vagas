@@ -248,6 +248,11 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.47 · 10/12/2026 · Ícone PS e descrição em Markdown na página
+- `pagina-inscricao/favicon.svg` (quadrado azul #006DC7, cantos arredondados, "PS" em #F9F8F4). Na plataforma o mesmo SVG vai embutido no `<head>` pelo build.py (data URI), para o arquivo continuar único.
+- Página: `secoes()` entende Markdown: títulos `**Título**` ou `# Título`, listas `- `/`* `, negrito inline, `\\` no fim da linha e caracteres escapados. Testado com as descrições reais das 11 vagas abertas: nenhum símbolo sobrando.
+- Receptor v2 publicado pela Gabu (pscontrata-meet) e pasta de backups compartilhada com a conta de administração. Primeiro envio do backup feito à mão e aceito (SHA-256 conferido pelo receptor).
+
 ## v0.46.1 · 10/12/2026 · Últimas vagas do SAM
 - PS 120 e PS 129 importadas da extração de 09/12 (mesmo processo das outras 10, script fora do repositório). Na PS 120 o SAM não guardou movimentação de coluna: a etapa de cada pessoa saiu das fichas (2 fichas = Entrevista 2, 1 = Entrevista 1, nenhuma = WhatsApp). Recrutadora: só a Bela. Segmento da PS 120: Agro; da PS 129, vazio (a preencher). Backup feito antes da gravação.
 

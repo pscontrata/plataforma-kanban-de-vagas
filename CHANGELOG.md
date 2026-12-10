@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.47 · 10/12/2026 · Ícone PS na aba do navegador
+- Pedido da Gabu: no lugar do globo da aba aparece o símbolo PS, em azul #006DC7 com as letras em off-white, na plataforma e na página de inscrição.
+- Página de inscrição: descrição escrita em Markdown (ex.: **negrito** e quebras com \) aparece formatada, sem os símbolos. Afetava PS 129.1, 130.1 e 131.
+- Receptor versão 2 publicado pela Gabu em 10/12: lista de vagas e cópia do backup no Drive funcionando (1º backup enviado e conferido). Fases: próximo passo passa a ser a revisão de segurança; a Fase 6 espera o retorno da Bela e da Mari.
+
 ## v0.46.1 · 10/12/2026 · Últimas vagas do SAM
 - Importadas a Gestor de Confinamento (PS 120, 23 pessoas, todas rejeitadas no SAM; etapa de cada uma deduzida pelas fichas, com o ok da Gabu) e a Comprador (PS 129, 19 pessoas). As duas só da Bela, na etapa Discussão com o cliente. Com isso todas as vagas abertas do SAM estão na plataforma.
 - Fases do projeto: item das vagas do SAM concluído.
