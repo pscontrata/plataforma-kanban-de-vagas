@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.46.1 · 10/12/2026 · Últimas vagas do SAM
+- Importadas a Gestor de Confinamento (PS 120, 23 pessoas, todas rejeitadas no SAM; etapa de cada uma deduzida pelas fichas, com o ok da Gabu) e a Comprador (PS 129, 19 pessoas). As duas só da Bela, na etapa Discussão com o cliente. Com isso todas as vagas abertas do SAM estão na plataforma.
+- Fases do projeto: item das vagas do SAM concluído.
+
 ## v0.46 · 10/12/2026 · Lista de vagas na página e backup fora da VPS
 - Pedido da Gabu: trabalhe.pscontrata.com.br (sem código) passa a mostrar as vagas abertas, com filtro por área e por cargo. Só aparecem as vagas marcadas no cadastro em "Aparece na lista de vagas da página?" (começa em Não). A área é o segmento da vaga. O link de cada vaga continua funcionando mesmo para vaga fora da lista.
 - Na página da vaga, "Ver outras vagas" leva à lista.
