@@ -5,12 +5,12 @@
 const FASES_ATUALIZADO42='10/12/2026';
 FASES.splice(0,FASES.length,
  ['Fase 1','Protótipo clicável',
-  'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador.',
+  'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador. Depois: status do hunting no card em todas as etapas do Kanban, separando desistência do candidato (tag vermelha, sem retorno) de reprovação da PS (rejeição com retorno) (v0.45).',
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
   '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44).'+
-  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet).'+
+  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45.'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
   'Funcionando','b-sim'],
  ['Fase 3','Cadastro e planejamento das vagas',
@@ -52,7 +52,6 @@ const PROXIMOS42=[
  ['Cópia do backup fora do computador da Gabu','O backup diário existe na VPS; a cópia de fora depende hoje do computador da Gabu ligado.'],
  ['2 vagas do SAM que ficaram para depois','Mesmo formato das 10 já importadas.'],
  ['Ajustes do teste da Bela e da Mari','O que elas trouxerem depois de rodar uma vaga inteira.'],
- ['Status do hunting no card em todas as etapas (F3)','O status continua no card depois do Kanban, com motivos novos (salário, não aceita PJ, senioridade inferior ou superior). Falta decidir se a desistência também rejeita.'],
  ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar.']];
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
 const DEPOIS42=[

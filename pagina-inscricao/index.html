@@ -4,77 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B3563">
 <title>PS Contrata · Vaga</title>
 <!-- Página pública de inscrição da Plataforma Kanban de Vagas (GitHub Pages).
      Link de cada vaga: https://<este endereço>/?v=<código da vaga>
      Os dados da vaga e a candidatura passam pelo receptor (backend/receptor-inscricoes), que guarda até o servidor
-     da plataforma buscar. Sem dado de candidato nem de cliente neste arquivo. -->
+     da plataforma buscar. Sem dado de candidato nem de cliente neste arquivo.
+     Visual: segue o sistema da arte de vaga da PS (navy, grade, dourado, Archivo + Inter). -->
 <script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@76..90,400..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
- body{margin:0;background:#F9F8F4;font-family:Arial,Helvetica,sans-serif;color:#24272B;font-size:15px}
- .w{max-width:720px;margin:24px auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E3E1DA}
- .hd{background:#0C3664;color:#fff;padding:24px 26px}.hd small{letter-spacing:.6px;font-size:11px;opacity:.85}.hd h1{margin:6px 0 2px;font-size:22px;line-height:1.25}
- .bd{padding:20px 26px}.tags span{display:inline-block;background:#EEF3F9;color:#0C3664;border-radius:10px;padding:4px 10px;margin:0 6px 6px 0;font-size:12.5px}
- .desc{white-space:pre-wrap;line-height:1.5}h2{color:#0C3664;font-size:17px;margin:18px 0 12px}
- .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:12.5px;font-weight:700;color:#5A5F66;margin-bottom:4px}
- input{width:100%;box-sizing:border-box;border:1px solid #D9D6CE;border-radius:8px;padding:10px;font-size:15px;font-family:inherit;background:#fff}
- input:focus{outline:2px solid #006DC7;outline-offset:0;border-color:#006DC7}
- .lgpd{font-weight:400;color:#24272B;display:flex;gap:8px;align-items:flex-start;font-size:13.5px}.lgpd input{width:auto;margin-top:2px}
- button{background:#006DC7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:default}
- .req{color:#B3261E}.mini{font-size:12.5px;color:#5A5F66}.msg{padding:11px 13px;border-radius:8px;margin-top:12px}
- .ok{background:#E3F2E8;color:#1D6B37}.er{background:#FBE7E5;color:#9B231B}.hp{position:absolute;left:-9999px;width:1px;height:1px}
- .carregando{color:#5A5F66}
- @media(max-width:600px){.g{grid-template-columns:1fr}.w{margin:0;border-radius:0;border:0}}
+ :root{--navy:#0C3664;--navy2:#0E3765;--azul:#006DC7;--off:#F9F8F4;--graf:#24272B;--cinza:#5A5F66;--claro:#DFF0FB;
+  --ouro:linear-gradient(115deg,#A68A56 0%,#E2C48C 38%,#F3DFB0 52%,#D4B574 70%,#A68A56 100%);--ouro-escuro:#8E7444}
+ *{box-sizing:border-box}[hidden]{display:none!important}
+ html,body{height:100%}body{display:flex;flex-direction:column}main{flex:1 0 auto;width:100%}
+ body{margin:0;background:var(--off);font-family:Inter,Arial,Helvetica,sans-serif;color:var(--graf);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+ .arch{font-family:Archivo,Arial,sans-serif}
+ .dourado{background:var(--ouro);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#D4B574}
+
+ /* topo navy com grade, como a arte escura */
+ .hero{position:relative;color:var(--off);overflow:hidden;
+  background:
+   linear-gradient(rgba(223,240,251,.07) 2px,transparent 2px) 0 0/180px 180px,
+   linear-gradient(90deg,rgba(223,240,251,.07) 2px,transparent 2px) 0 0/180px 180px,
+   linear-gradient(rgba(223,240,251,.035) 1px,transparent 1px) 0 0/36px 36px,
+   linear-gradient(90deg,rgba(223,240,251,.035) 1px,transparent 1px) 0 0/36px 36px,
+   radial-gradient(ellipse at 30% 35%,#12447F 0%,#0B3563 55%,#08294F 100%)}
+ .hero-in{max-width:880px;margin:0 auto;padding:28px 28px 56px}
+ .logo{display:block;height:44px;width:auto;margin-bottom:38px}
+ .topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+ .pilula{background:var(--ouro);color:var(--navy2);font-family:Archivo,Arial,sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;border-radius:999px;padding:6px 14px}
+ .cod{font-family:Archivo,Arial,sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;opacity:.8}
+ h1{font-family:Archivo,Arial,sans-serif;font-stretch:76%;font-weight:760;font-size:clamp(34px,6.4vw,60px);letter-spacing:-.03em;line-height:1.05;margin:0 0 20px}
+ .chips{display:flex;gap:10px;flex-wrap:wrap}
+ .chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(249,248,244,.35);border-radius:999px;padding:7px 16px;font-size:15px}
+ .chip svg{flex:none}
+ .ir{display:inline-block;margin-top:26px;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 22px;font-size:15px}
+ .ir:hover{background:#005BA8}
+
+ /* conteúdo */
+ .w{max-width:880px;margin:0 auto;padding:0 28px}
+ .cartao{background:#fff;border-radius:22px;box-shadow:0 2px 24px rgba(12,54,100,.08);padding:34px 40px;margin:-22px 0 28px;position:relative}
+ .secao+.secao{margin-top:28px;padding-top:24px;border-top:1px solid #EEECE6}
+ .rot{font-family:Inter,Arial,sans-serif;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--azul);margin:0 0 12px}
+ .sub{font-family:Archivo,Arial,sans-serif;font-stretch:86%;font-weight:700;font-size:17px;color:var(--navy2);margin:18px 0 8px}
+ .sub:first-child{margin-top:0}
+ .secao p{margin:0 0 10px}
+ ul.lista{list-style:none;margin:0 0 6px;padding:0}
+ ul.lista li{position:relative;padding-left:24px;margin:0 0 10px}
+ ul.lista li::before{content:"";position:absolute;left:3px;top:.55em;width:9px;height:9px;background:var(--ouro);transform:rotate(45deg);border-radius:1px}
+ ul.lista b{font-weight:600;color:var(--navy2)}
+
+ /* chamada e formulário */
+ .chamada{background:var(--navy);border-radius:22px;padding:30px 40px 34px;margin:0 0 28px;color:var(--off);
+  background-image:radial-gradient(ellipse at 20% 0%,#12447F 0%,#0B3563 60%,#08294F 100%)}
+ .chamada h2{font-family:Archivo,Arial,sans-serif;font-stretch:90%;font-weight:500;font-size:clamp(22px,3.4vw,30px);line-height:1.2;margin:0 0 6px}
+ .chamada .mini{color:rgba(249,248,244,.75);margin:0 0 20px}
+ form{background:#fff;color:var(--graf);border-radius:16px;padding:26px 26px 22px}
+ .g{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+ label{display:block;font-size:13px;font-weight:600;color:var(--navy2);margin-bottom:5px}
+ input{width:100%;border:1px solid #D9D6CE;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit;background:#FCFBF8;color:var(--graf)}
+ input[type=file]{padding:8px;font-size:14px}
+ input:focus{outline:2px solid var(--azul);outline-offset:0;border-color:var(--azul);background:#fff}
+ .dica{font-size:13px;color:var(--cinza);margin:14px 0 10px}
+ .lgpd{font-weight:400;color:var(--graf);display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+ .lgpd input{width:auto;margin-top:3px;accent-color:var(--azul)}
+ button{background:var(--azul);color:#fff;border:0;border-radius:10px;padding:13px 26px;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer;margin-top:16px}
+ button:hover{background:#005BA8}button:disabled{opacity:.55;cursor:default}
+ .req{color:#B3261E}
+ .msg{padding:12px 14px;border-radius:10px;margin-top:14px;font-size:15px}
+ .ok{background:#E3F2E8;color:#1D6B37}.er{background:#FBE7E5;color:#9B231B}
+ .hp{position:absolute;left:-9999px;width:1px;height:1px}
+
+ /* avisos (sem vaga, vaga fechada) */
+ .aviso{background:#fff;border-radius:22px;box-shadow:0 2px 24px rgba(12,54,100,.08);padding:30px 36px;margin:-22px 0 28px;position:relative}
+ .aviso h2{font-family:Archivo,Arial,sans-serif;font-stretch:86%;font-weight:700;color:var(--navy2);font-size:22px;margin:0 0 8px}
+ .aviso p{margin:0 0 8px}
+ .carregando{color:var(--cinza)}
+
+ footer{background:#08294F;color:rgba(249,248,244,.7);font-size:13px}
+ footer .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+ footer img{height:34px;width:auto}
+
+ @media(max-width:640px){
+  .hero-in{padding:22px 20px 40px}.w{padding:0 14px}.logo{margin-bottom:26px}
+  .cartao,.aviso{padding:24px 20px;border-radius:18px}.chamada{padding:24px 18px 20px;border-radius:18px}
+  form{padding:20px 16px}.g{grid-template-columns:1fr}.logo{height:36px}
+ }
 </style>
 </head>
 <body>
-<main class="w">
- <div class="hd"><small>PS CONTRATA · OPORTUNIDADE</small><h1 id="titulo">Vaga</h1></div>
- <div class="bd" id="corpo"><p class="carregando">Carregando a vaga…</p></div>
-</main>
+<header class="hero">
+ <div class="hero-in">
+  <img class="logo" src="logo-ps-offwhite.png" alt="PS Contrata">
+  <div class="topo" id="topo" hidden><span class="pilula">Vaga aberta</span><span class="cod" id="cod"></span></div>
+  <h1 id="titulo">Carregando a vaga…</h1>
+  <div class="chips" id="chips"></div>
+  <a class="ir" id="ir" href="#candidatura" hidden>Quero me candidatar</a>
+ </div>
+</header>
+<main class="w" id="corpo"></main>
+<footer><div class="w"><img src="logo-ps-offwhite.png" alt="PS Contrata"><span>Seus dados são usados só em processos seletivos da PS Contrata, conforme a LGPD.</span></div></footer>
+
 <template id="form">
- <form id="f" novalidate>
-  <h2>Quero me candidatar</h2>
-  <div class="g">
-   <div><label for="nome">Nome completo <span class="req">*</span></label><input id="nome" name="nome" autocomplete="name" required></div>
-   <div><label for="email">E-mail <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
-   <div><label for="telefone">Telefone (WhatsApp) <span class="req">*</span></label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
-   <div><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2"></div>
-   <div><label for="linkedin">Link do LinkedIn</label><input id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/..."></div>
-   <div><label for="cv">Currículo (PDF ou Word, até 5 MB)</label><input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
-   <div><label for="salario">Último salário</label><input id="salario" name="salario"></div>
-   <div><label for="pretensao">Pretensão salarial</label><input id="pretensao" name="pretensao"></div>
-  </div>
-  <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <p class="mini">Informe o LinkedIn, o currículo ou os dois.</p>
-  <label class="lgpd"><input type="checkbox" name="lgpd" required> Autorizo a PS Contrata a usar meus dados para este e outros processos seletivos, conforme a LGPD.</label>
-  <p><button id="b" type="submit">Enviar candidatura</button></p><div id="m" role="status"></div>
- </form>
+ <section class="chamada" id="candidatura">
+  <h2 class="dourado">Se esse desafio é pra você, candidate-se agora:</h2>
+  <p class="mini">Leva menos de 2 minutos. Campos com <span style="color:#F2B8B5">*</span> são obrigatórios.</p>
+  <form id="f" novalidate>
+   <div class="g">
+    <div><label for="nome">Nome completo <span class="req">*</span></label><input id="nome" name="nome" autocomplete="name" required></div>
+    <div><label for="email">E-mail <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="telefone">Telefone (WhatsApp) <span class="req">*</span></label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required></div>
+    <div><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2"></div>
+    <div><label for="linkedin">Link do LinkedIn</label><input id="linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/..."></div>
+    <div><label for="cv">Currículo (PDF ou Word, até 5 MB)</label><input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx"></div>
+    <div><label for="salario">Último salário</label><input id="salario" name="salario"></div>
+    <div><label for="pretensao">Pretensão salarial</label><input id="pretensao" name="pretensao"></div>
+   </div>
+   <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p class="dica">Informe o LinkedIn, o currículo ou os dois.</p>
+   <label class="lgpd"><input type="checkbox" name="lgpd" required> Autorizo a PS Contrata a usar meus dados para este e outros processos seletivos, conforme a LGPD.</label>
+   <button id="b" type="submit">Enviar candidatura</button><div id="m" role="status"></div>
+  </form>
+ </section>
 </template>
 <script>
 (function(){
  const RECEPTOR=(window.INSCRICAO_CFG||{}).receptor||'';
  const MAX_CV=5*1024*1024;
- const corpo=document.getElementById('corpo'),tit=document.getElementById('titulo');
+ const $=id=>document.getElementById(id);
+ const corpo=$('corpo'),tit=$('titulo');
  const v=(new URLSearchParams(location.search).get('v')||'').replace(/[^\d.]/g,'').slice(0,14);
- const aviso=t=>{corpo.innerHTML='';const p=document.createElement('p');p.className='msg er';p.textContent=t;corpo.appendChild(p);};
- if(!RECEPTOR)return aviso('A página de inscrição ainda está sendo preparada. Tente de novo mais tarde.');
- if(!v)return aviso('Link incompleto: peça à PS Contrata o link da vaga.');
+ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+
+ function aviso(titulo,texto){
+  tit.textContent=titulo;document.title='PS Contrata · '+titulo;
+  corpo.innerHTML='';const a=el('section','aviso');
+  [].concat(texto).forEach(t=>a.appendChild(el('p',null,t)));corpo.appendChild(a);
+ }
+ if(!RECEPTOR)return aviso('Página em preparação','A página de inscrição ainda está sendo preparada. Tente de novo mais tarde.');
+ if(!v)return aviso('Oportunidades PS Contrata',['Esta é a página de inscrição das vagas da PS Contrata. Cada vaga tem o seu próprio link.','Se você recebeu um link da PS ou viu uma vaga nas nossas redes, abra o link completo da vaga para se candidatar.']);
+
+ // Transforma o texto livre da vaga em seções: títulos ("Requisitos:"), listas (• - ·) e parágrafos
+ function secoes(txt){
+  const linhas=[];
+  String(txt).replace(/\r/g,'').split('\n').forEach(l=>{
+   l=l.trim();if(!l)return;
+   // "Título: • item" vira título + item; " • " no meio da linha vira itens separados
+   const m=l.match(/^([^•:]{2,60}):\s*[•·▪\-–]\s*(.+)$/);
+   if(m){linhas.push({t:'tit',x:m[1].trim()});l='• '+m[2];}
+   l.split(/\s+[•▪]\s+/).forEach((p,i)=>linhas.push(i?{t:'item',x:p}:{t:'?',x:p}));
+  });
+  linhas.forEach((o,i)=>{
+   if(o.t!=='?')return;
+   const b=o.x.match(/^[•·▪\-–*]\s*(.+)$/);
+   if(b){o.t='item';o.x=b[1];return;}
+   const prox=linhas[i+1];
+   if(/:$/.test(o.x)&&o.x.length<=70){o.t='tit';o.x=o.x.slice(0,-1);return;}
+   if(o.x.length<=40&&!/[.;!?]$/.test(o.x)&&prox&&(prox.t==='item'||/^[•·▪\-–*]/.test(prox.x))){o.t='tit';return;}
+   o.t='par';
+  });
+  const out=[];let sec=null,ul=null;
+  const novaSec=()=>{sec=el('section','secao');out.push(sec);ul=null;};
+  linhas.forEach(o=>{
+   if(o.t==='tit'){
+    // "Obrigatório", "Desejável", "Diferenciais" ficam como subtítulo dentro da seção atual
+    if(sec&&/^(obrigat|desej|diferenc|necess|essenc|importante)/i.test(o.x)){sec.appendChild(el('h3','sub',o.x));ul=null;}
+    else{novaSec();sec.appendChild(el('h2','rot',o.x));}
+    return;
+   }
+   if(!sec)novaSec();
+   if(o.t==='item'){
+    if(!ul){ul=el('ul','lista');sec.appendChild(ul);}
+    sec.dataset.temItem='1';
+    const x=o.x.replace(/[;,]\s*$/,'').replace(/^\s*(.)/,(a,c)=>c.toUpperCase());
+    const li=el('li');const k=x.match(/^([^:]{3,45}):\s+(.+)$/);
+    if(k){li.appendChild(el('b',null,k[1]+': '));li.appendChild(document.createTextNode(k[2]));}else li.textContent=x;
+    ul.appendChild(li);
+   }else{ul=null;sec.appendChild(el('p',null,o.x));}
+  });
+  return out;
+ }
+
+ const pin='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C48C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+ const pasta='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2C48C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>';
 
  fetch(RECEPTOR+'?acao=vaga&v='+encodeURIComponent(v)).then(r=>r.json()).then(vg=>{
-  if(!vg||!vg.ok)return aviso('Não foi possível carregar a vaga. Tente de novo em instantes.');
-  if(!vg.aberta)return aviso('As inscrições para esta vaga foram encerradas ou o link está incorreto. Obrigada pelo interesse!');
+  if(!vg||!vg.ok)return aviso('Não foi possível carregar a vaga','Tente de novo em instantes.');
+  if(!vg.aberta)return aviso('Inscrições encerradas',['As inscrições para esta vaga foram encerradas ou o link está incorreto.','Obrigada pelo interesse! Fique de olho nas próximas vagas da PS Contrata.']);
   tit.textContent=vg.titulo||'Vaga';document.title='PS Contrata · '+(vg.titulo||'Vaga');
+  $('cod').textContent='PS '+v.replace(/^0+(?=\d)/,'');
+  const chips=$('chips');
+  const onde=[vg.modelo,vg.local].filter(Boolean).join(' · ');
+  if(onde){const c=el('span','chip');c.innerHTML=pin;c.appendChild(document.createTextNode(onde));chips.appendChild(c);}
+  if(vg.contratacao){const c=el('span','chip');c.innerHTML=pasta;c.appendChild(document.createTextNode('Contratação '+vg.contratacao));chips.appendChild(c);}
   corpo.innerHTML='';
-  const tags=[vg.local&&'Local: '+vg.local,vg.modelo&&'Modelo: '+vg.modelo,vg.contratacao&&'Contratação: '+vg.contratacao].filter(Boolean);
-  if(tags.length){const d=document.createElement('div');d.className='tags';tags.forEach(t=>{const s=document.createElement('span');s.textContent=t;d.appendChild(s);});corpo.appendChild(d);}
-  if(vg.descricao){const p=document.createElement('p');p.className='desc';p.textContent=vg.descricao;corpo.appendChild(p);}
-  corpo.appendChild(document.getElementById('form').content.cloneNode(true));
-  ligar(vg);
- }).catch(()=>aviso('Não foi possível carregar a vaga. Confira a internet e tente de novo.'));
+  if(vg.descricao){const c=el('section','cartao');secoes(vg.descricao).forEach(s=>c.appendChild(s));corpo.appendChild(c);}
+  corpo.appendChild($('form').content.cloneNode(true));
+  if(!vg.descricao)corpo.firstElementChild.style.marginTop='-22px';
+  $('ir').hidden=false;$('topo').hidden=false;
+  ligar();
+ }).catch(()=>aviso('Não foi possível carregar a vaga','Confira a internet e tente de novo.'));
 
- function ligar(vg){
-  const f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m');
+ function ligar(){
+  const f=$('f'),b=$('b'),m=$('m');
   const msg=(t,ok)=>{m.className='msg '+(ok?'ok':'er');m.textContent=t;};
   const pronto=()=>{b.disabled=false;b.textContent='Enviar candidatura';};
   f.addEventListener('submit',async e=>{e.preventDefault();

@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.45 · 10/12/2026 · Status do hunting no card e página de inscrição nova
+- Pedido F3 da Gabu: o status que a pessoa tinha no hunting continua no card em todas as etapas do Kanban e pode ser trocado ali mesmo (ex.: depois da Entrevista 1 a pessoa desiste por salário).
+- Decisão da Gabu: nos status vermelhos, "Quem decidiu" define o que acontece. Desistência do candidato (ex.: "Desistiu por salário", "Não avalia modelo de contratação" para quem não aceita PJ): o card fica com a tag vermelha e o status, sem retorno. Reprovação da PS (ex.: "Senioridade abaixo" ou "acima"): abre a rejeição de sempre, com motivo e retorno ao candidato.
+- Status novos: "Desistiu por salário" e "Desistiu por outro motivo". Configurações › Status do hunting ganha a coluna "Quem decidiu" (desistiu, PS reprova ou só registra). Voltar o card para um status verde ou amarelo desfaz a desistência; tudo fica no histórico.
+- Página de inscrição (trabalhe.pscontrata.com.br) com o visual da arte de vaga da PS: topo azul-marinho com grade, logo oficial, tag dourada "Vaga aberta", cargo em destaque, local e contratação em etiquetas. A descrição vira seções (responsabilidades, requisitos, obrigatório, desejável) com listas, em vez de um bloco de texto corrido. Formulário embaixo, com a chamada "Se esse desafio é pra você, candidate-se agora".
+- Sem o código da vaga no link, a página explica que cada vaga tem o seu link, em vez de "Link incompleto".
+
 ## v0.44.1 · 10/12/2026 · Página de inscrição no ar
 - https://trabalhe.pscontrata.com.br no ar, com HTTPS: receptor publicado na conta pscontrata-meet, endereço criado pela Gabu na Hostinger. Testada de ponta a ponta com uma inscrição fictícia (entrou na vaga de teste e foi apagada depois).
 - Fases do projeto: Fase 2 funcionando; F3 (status do hunting no card) nos próximos passos.
