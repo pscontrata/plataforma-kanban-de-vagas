@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.43 · 10/12/2026 · Subaba "Inscrições da vaga"
+- Pedido da Gabu: quem se inscreve pela página da vaga entra na subaba nova "Inscrições da vaga", antes do Kanban. A 1ª lista do Kanban passa a se chamar só "Hunting" e fica só com o hunting.
+- Na subaba: "Mandar para o Kanban" (vai para a 1ª etapa do modelo, com a mesma regra do telefone) ou "Rejeitar" (a mesma janela do Kanban, com motivo e retorno ao candidato). Quem já foi para o Kanban continua na lista, com a etapa em que está.
+- Contadores: A avaliar (inclui as incompletas), Mandadas para o Kanban, Rejeitadas e Total. O número na subaba é quem ainda espera avaliação.
+- O card "Inscrições para avaliar" da EligIA abre a subaba nova.
+
 ## v0.42 · 10/12/2026 · Fases do projeto em dia
 - Configurações › Fases do projeto reescrita: cada fase diz o que foi feito (com a versão), o que está em andamento e o que falta. A Fase 4 passa a contar a ida para o servidor próprio; entram a Fase 10 (financeiro e comercial) e a Fase 11 (API para outros sistemas).
 - No topo, "Próximos passos" em ordem; no fim, "Ficou para depois" com os pontos pequenos conhecidos. Data da última atualização visível.

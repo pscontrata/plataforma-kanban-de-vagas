@@ -8,7 +8,7 @@ FASES.splice(0,FASES.length,
   'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador.',
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
-  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); prompts lidos do Google Drive pelo servidor (v0.30).'+
+  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '<br><b>Falta:</b> página de inscrição aberta para candidatos de fora da PS (o endereço da plataforma só abre na rede privada); definir qual prompt o botão "Gerar parecer" usa.',
   'Quase pronta','b-duv'],
  ['Fase 3','Cadastro e planejamento das vagas',
@@ -62,7 +62,7 @@ cFases=function(){
   const fases=FASES.map(([f,t,d,s,b])=>`<div class="ann"><div class="h"><b style="color:var(--navy);font-size:13px">${f} · ${t}</b><span class="sp"></span><span class="badge ${b}">${s}</span></div><div>${d}</div></div>`).join('');
   const prox=PROXIMOS42.map(([t,d],i)=>`<li><b>${t}</b>${i===0?' <span class="badge b-duv">próximo</span>':''}<br><span class="muted">${d}</span></li>`).join('');
   const dep=DEPOIS42.map(t=>`<li>${t}</li>`).join('');
-  return `<div class="panel"><h2>Fases do projeto</h2><div class="muted" style="margin:-4px 0 10px">Atualizado em ${FASES_ATUALIZADO42} (v0.42). Cada versão nova atualiza este quadro.</div>
+  return `<div class="panel"><h2>Fases do projeto</h2><div class="muted" style="margin:-4px 0 10px">Atualizado em ${FASES_ATUALIZADO42} (${APP_VERSAO}). Cada versão nova atualiza este quadro.</div>
   <div class="ann"><div class="h"><b style="color:var(--navy);font-size:13px">Próximos passos</b></div><ol class="fases42">${prox}</ol></div>
   ${fases}
   <div class="ann"><div class="h"><b style="color:var(--navy);font-size:13px">Ficou para depois</b></div><ul class="fases42">${dep}</ul></div></div>`;
