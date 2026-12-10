@@ -163,23 +163,40 @@
  const buscarLista=()=>fetch(RECEPTOR+'?acao=lista').then(r=>r.json()).then(j=>j&&j.ok&&Array.isArray(j.vagas)?j.vagas:[]).catch(()=>[]);
  if(!v){tit.textContent='Vagas abertas';buscarLista().then(l=>l.length?lista(l):semLista());return;}
 
- // Transforma o texto livre da vaga em seções: títulos ("Requisitos:"), listas (• - ·) e parágrafos
+ // Transforma o texto livre da vaga em seções: títulos ("Requisitos:", "**Requisitos**", "# Requisitos"),
+ // listas (• - * ·) e parágrafos. Entende o formato Markdown (negrito com **, quebra com \) sem mostrar os símbolos.
+ const BUL=/^(?:[•·▪–]|[-*+](?=\s))\s*(.+)$/;
+ function limpa(l){
+  return l.replace(/\\$/,'')                                    // "\" no fim da linha (quebra do Markdown)
+   .replace(/\\([\\`*_{}\[\]()#+\-.!>|~])/g,'$1')                // caractere escapado: "\." vira "."
+   .trim();
+ }
+ function inline(pai,txt){                                       // **negrito**; *itálico* e __ só perdem os símbolos
+  String(txt).replace(/__(.+?)__/g,'**$1**').split(/\*\*(.+?)\*\*/).forEach((p,i)=>{
+   if(!p)return;p=p.replace(/(^|[\s(])[*_]([^*_\s][^*_]*?)[*_](?=$|[\s.,;:!?)])/g,'$1$2').replace(/\*\*/g,'');
+   pai.appendChild(i%2?el('b',null,p):document.createTextNode(p));
+  });
+  return pai;
+ }
+ const semMd=x=>x.replace(/\*\*|__/g,'').trim();
  function secoes(txt){
   const linhas=[];
   String(txt).replace(/\r/g,'').split('\n').forEach(l=>{
-   l=l.trim();if(!l)return;
+   l=limpa(l);if(!l||/^[-*_]{3,}$/.test(l))return;           // linha vazia, só "\" ou separador "---"
+   const h=l.match(/^#{1,6}\s+(.+)$/)||l.match(/^(?:\*\*|__)([^*_]+?)(?:\*\*|__):?$/);
+   if(h){linhas.push({t:'tit',x:semMd(h[1]).replace(/:$/,'')});return;}
    // "Título: • item" vira título + item; " • " no meio da linha vira itens separados
    const m=l.match(/^([^•:]{2,60}):\s*[•·▪\-–]\s*(.+)$/);
-   if(m){linhas.push({t:'tit',x:m[1].trim()});l='• '+m[2];}
+   if(m){linhas.push({t:'tit',x:semMd(m[1])});l='• '+m[2];}
    l.split(/\s+[•▪]\s+/).forEach((p,i)=>linhas.push(i?{t:'item',x:p}:{t:'?',x:p}));
   });
   linhas.forEach((o,i)=>{
    if(o.t!=='?')return;
-   const b=o.x.match(/^[•·▪\-–*]\s*(.+)$/);
+   const b=o.x.match(BUL);
    if(b){o.t='item';o.x=b[1];return;}
-   const prox=linhas[i+1];
-   if(/:$/.test(o.x)&&o.x.length<=70){o.t='tit';o.x=o.x.slice(0,-1);return;}
-   if(o.x.length<=40&&!/[.;!?]$/.test(o.x)&&prox&&(prox.t==='item'||/^[•·▪\-–*]/.test(prox.x))){o.t='tit';return;}
+   const prox=linhas[i+1],s=semMd(o.x);
+   if(/:$/.test(s)&&s.length<=70){o.t='tit';o.x=s.slice(0,-1);return;}
+   if(s.length<=40&&!/[.;!?]$/.test(s)&&prox&&(prox.t==='item'||BUL.test(prox.x))){o.t='tit';o.x=s;return;}
    o.t='par';
   });
   const out=[];let sec=null,ul=null;
@@ -194,12 +211,11 @@
    if(!sec)novaSec();
    if(o.t==='item'){
     if(!ul){ul=el('ul','lista');sec.appendChild(ul);}
-    sec.dataset.temItem='1';
-    const x=o.x.replace(/[;,]\s*$/,'').replace(/^\s*(.)/,(a,c)=>c.toUpperCase());
-    const li=el('li');const k=x.match(/^([^:]{3,45}):\s+(.+)$/);
-    if(k){li.appendChild(el('b',null,k[1]+': '));li.appendChild(document.createTextNode(k[2]));}else li.textContent=x;
+    const x=o.x.replace(/[;,]\s*$/,'').replace(/^\s*([a-zà-ú])/,(a,c)=>c.toUpperCase());
+    const li=el('li'),k=!/\*\*|__/.test(x)&&x.match(/^([^:]{3,45}):\s+(.+)$/);
+    if(k){li.appendChild(el('b',null,k[1]+': '));inline(li,k[2]);}else inline(li,x);
     ul.appendChild(li);
-   }else{ul=null;sec.appendChild(el('p',null,o.x));}
+   }else{ul=null;sec.appendChild(inline(el('p'),o.x));}
   });
   return out;
  }
