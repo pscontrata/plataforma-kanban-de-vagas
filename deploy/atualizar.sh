@@ -15,9 +15,11 @@ ATUAL=$(git rev-parse HEAD); NOVA=$(git rev-parse origin/main)
 
 # Testes do GitHub nessa versão: todos concluídos e com sucesso
 RES=$(curl -fsS -m 20 -H 'Accept: application/vnd.github+json' "$API/commits/$NOVA/check-runs") || { echo "GitHub não respondeu; tento depois"; exit 0; }
-TOTAL=$(echo "$RES" | jq '.total_count')
-PENDENTES=$(echo "$RES" | jq '[.check_runs[] | select(.status != "completed")] | length')
-FALHAS=$(echo "$RES" | jq '[.check_runs[] | select(.status == "completed" and .conclusion != "success" and .conclusion != "skipped")] | length')
+# a publicação da página de inscrição (job "publicar", GitHub Pages) não decide nada aqui: falha dela não segura a plataforma
+TESTES='[.check_runs[] | select(.name != "publicar")]'
+TOTAL=$(echo "$RES" | jq "$TESTES | length")
+PENDENTES=$(echo "$RES" | jq "$TESTES | map(select(.status != \"completed\")) | length")
+FALHAS=$(echo "$RES" | jq "$TESTES | map(select(.status == \"completed\" and .conclusion != \"success\" and .conclusion != \"skipped\")) | length")
 if [ "$TOTAL" = "0" ] || [ "$PENDENTES" != "0" ]; then echo "testes de ${NOVA:0:7} ainda rodando; espero"; exit 0; fi
 if [ "$FALHAS" != "0" ]; then echo "testes de ${NOVA:0:7} falharam; não atualizo"; exit 0; fi
 
