@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.44.1 · 10/12/2026 · Página de inscrição no ar
+- https://trabalhe.pscontrata.com.br no ar, com HTTPS: receptor publicado na conta pscontrata-meet, endereço criado pela Gabu na Hostinger. Testada de ponta a ponta com uma inscrição fictícia (entrou na vaga de teste e foi apagada depois).
+- Fases do projeto: Fase 2 funcionando; F3 (status do hunting no card) nos próximos passos.
+
 ## v0.44 · 10/12/2026 · Página de inscrição para candidatos de fora da PS
 - O candidato se inscreve em trabalhe.pscontrata.com.br/?v=código, uma página pública e gratuita (GitHub Pages). A plataforma continua fechada na rede privada: a candidatura passa por um receptor do Google (Apps Script, numa conta da PS que não é de uma pessoa) e o servidor busca as novas a cada 5 minutos. A pessoa aparece em "Inscrições da vaga", com o currículo.
 - A página mostra só o que pode ser público (título, local, modelo, contratação e descrição, conforme as opções de publicação da vaga). O nome do cliente nunca sai do servidor. Vaga encerrada, paralisada, cancelada ou sigilosa não aparece; abrir ou encerrar as inscrições chega à página em até 5 minutos.
