@@ -1,5 +1,5 @@
 /**
- * Receptor de inscrições da Plataforma Kanban de Vagas (v1, 10/12/2026).
+ * Receptor de inscrições da Plataforma Kanban de Vagas (v2, 10/12/2026; v1 no mesmo dia).
  *
  * Por que existe: a plataforma fica fechada na rede privada da PS, então o candidato não chega nela.
  * A página pública (GitHub Pages, trabalhe.pscontrata.com.br) manda a inscrição para cá; o servidor da
@@ -12,7 +12,10 @@
  * O que guarda, na conta que publicou:
  *   - planilha "Plataforma Kanban - Inscrições recebidas": aba Vagas (as vagas abertas que o servidor
  *     manda, só com o que pode ser público) e aba Inscricoes (cada candidatura recebida);
- *   - pasta "Plataforma Kanban - Currículos": o arquivo até o servidor buscar; depois vai para a lixeira.
+ *   - pasta "Plataforma Kanban - Currículos": o arquivo até o servidor buscar; depois vai para a lixeira;
+ *   - pasta "Plataforma Kanban - Backups" (v2): a cópia diária do banco que o servidor manda, fora da VPS.
+ *     Guarda os 30 últimos dias e o do dia 1 de cada um dos últimos 12 meses. Ninguém lê os backups por aqui:
+ *     a API só recebe e lista nome e tamanho. Para restaurar, baixe o arquivo do Drive (README).
  *
  * Regras: o nome do cliente nunca chega aqui; só recebe inscrição de vaga que está na aba Vagas (aberta);
  * armadilha anti-robô; LinkedIn ou currículo obrigatório; aceite da LGPD; nada de segredo no código
@@ -26,18 +29,23 @@ const TIPOS_CV = {
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx'
 };
 const CAB = {
-  Vagas: ['codigo', 'titulo', 'local', 'modelo', 'contratacao', 'descricao', 'atualizado_em'],
+  Vagas: ['codigo', 'titulo', 'local', 'modelo', 'contratacao', 'descricao', 'atualizado_em', 'area', 'lista'],
   Inscricoes: ['id', 'recebida_em', 'codigo_vaga', 'titulo_vaga', 'nome', 'email', 'telefone', 'cidade', 'linkedin',
     'salario', 'pretensao', 'cv_id', 'cv_nome', 'cv_tipo', 'lgpd', 'importada_em']
 };
 const POR_LOTE = 5;              // inscrições entregues ao servidor por chamada (com o currículo junto)
 const PRAZO_REGISTRO_H = 48;     // depois de configurar(), o servidor tem este prazo para gravar a chave dele
+const NOME_BACKUPS = 'Plataforma Kanban - Backups';
+const MAX_BACKUP = 35 * 1024 * 1024;   // o Google aceita uns 50 MB por envio; em base64 o arquivo cresce um terço
+const NOME_BACKUP_OK = /^kanban_(\d{4})-(\d{2})-(\d{2})\.dump$/;
+const GUARDA_DIARIOS = 30, GUARDA_MENSAIS = 12;
 
 // ---------- Entrada ----------
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.acao === 'vaga') return json_(vagaPublica_(p.v));
-  return json_({ ok: true, servico: 'receptor de inscrições', versao: 'v1' });
+  if (p.acao === 'lista') return json_(listaPublica_());
+  return json_({ ok: true, servico: 'receptor de inscrições', versao: 'v2' });
 }
 
 function doPost(e) {
@@ -68,6 +76,19 @@ function vagaAberta_(cod) {
     if (codigo_(v[i][0]) === cod) { const o = {}; cab.forEach((h, j) => o[h] = String(v[i][j])); return o; }
   }
   return null;
+}
+
+/** v2: vagas que a recrutadora marcou para aparecer na lista da página (só os campos públicos, sem descrição). */
+function listaPublica_() {
+  const v = aba_('Vagas').getDataRange().getValues(), cab = v[0], c = n => cab.indexOf(n), vagas = [];
+  if (c('lista') < 0) return { ok: true, vagas: [] };
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][c('lista')]) !== 'sim' || !codigo_(v[i][0])) continue;
+    vagas.push({ codigo: String(v[i][0]), titulo: String(v[i][c('titulo')]), area: String(v[i][c('area')] || ''),
+      local: String(v[i][c('local')]), modelo: String(v[i][c('modelo')]), contratacao: String(v[i][c('contratacao')]) });
+  }
+  vagas.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+  return { ok: true, vagas: vagas };
 }
 
 /** Candidatura vinda da página. */
@@ -134,10 +155,12 @@ function api_(d) {
     return { ok: true, registrado: true };
   }
   if (!chave || d.chave !== chave) return { ok: false, erro: 'chave' };
-  if (d.acao === 'ping') return { ok: true, versao: 'v1' };
+  if (d.acao === 'ping') return { ok: true, versao: 'v2' };
   if (d.acao === 'vagas') return gravarVagas_(d.vagas);
   if (d.acao === 'novas') return novas_();
   if (d.acao === 'marcar') return marcar_(d.ids);
+  if (d.acao === 'backup') return guardarBackup_(d);
+  if (d.acao === 'backups') return { ok: true, arquivos: listaBackups_().map(f => ({ nome: f.getName(), tamanho: f.getSize(), em: f.getDateCreated().toISOString() })) };
   return { ok: false, erro: 'acao' };
 }
 
@@ -145,12 +168,14 @@ function api_(d) {
 function gravarVagas_(lista) {
   if (!Array.isArray(lista) || lista.length > 500) return { ok: false, erro: 'lista inválida' };
   const agora = new Date();
-  const linhas = lista.map(x => [codigo_(x.codigo), txt_(x.titulo, 200), txt_(x.local, 200), txt_(x.modelo, 60), txt_(x.contratacao, 60), txt_(x.descricao, 20000), agora])
-    .filter(l => l[0] && l[1]);
+  const linhas = lista.map(x => [String(x.codigo || '').replace(/[^\d.]/g, '').slice(0, 14),   // guarda como a plataforma mostra (129.1); a busca compara só os dígitos
+     txt_(x.titulo, 200), txt_(x.local, 200), txt_(x.modelo, 60), txt_(x.contratacao, 60), txt_(x.descricao, 20000), agora, txt_(x.area, 60), x.lista === true ? 'sim' : ''])
+    .filter(l => codigo_(l[0]) && l[1]);
   const sh = aba_('Vagas'), lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
+    sh.getRange(1, 1, 1, CAB.Vagas.length).setValues([CAB.Vagas]).setFontWeight('bold');   // v2 acrescentou colunas
     if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, CAB.Vagas.length).clearContent();
-    if (linhas.length) sh.getRange(2, 1, linhas.length, CAB.Vagas.length).setValues(linhas);
+    if (linhas.length) { sh.getRange(2, 1, linhas.length, 1).setNumberFormat('@'); sh.getRange(2, 1, linhas.length, CAB.Vagas.length).setValues(linhas); }
   } finally { lock.releaseLock(); }
   return { ok: true, vagas: linhas.length };
 }
@@ -192,6 +217,45 @@ function marcar_(ids) {
   return { ok: true, marcadas: n };
 }
 
+// ---------- Backup do banco (v2) ----------
+/** Guarda a cópia do banco que o servidor manda. Mesmo nome de novo (reenvio) substitui o anterior. */
+function guardarBackup_(d) {
+  const nome = String(d.nome || '');
+  if (!NOME_BACKUP_OK.test(nome)) return { ok: false, erro: 'nome do arquivo inválido' };
+  const bytes = Utilities.base64Decode(String(d.base64 || ''));
+  if (!bytes.length) return { ok: false, erro: 'arquivo vazio' };
+  if (bytes.length > MAX_BACKUP) return { ok: false, erro: 'arquivo grande demais para o receptor' };
+  // confere se chegou inteiro (o servidor manda o SHA-256 do arquivo)
+  const hash = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, bytes).map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join('');
+  if (hash !== String(d.sha256 || '').toLowerCase()) return { ok: false, erro: 'o arquivo chegou diferente do enviado' };
+  const pasta = pastaBackups_(), lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const it = pasta.getFilesByName(nome); while (it.hasNext()) it.next().setTrashed(true);
+    const arq = pasta.createFile(Utilities.newBlob(bytes, 'application/octet-stream', nome));
+    // guarda 30 diários e o do dia 1 dos últimos 12 meses; o resto vai para a lixeira do Drive (fica 30 dias lá)
+    const todos = listaBackups_().sort((a, b) => a.getName() < b.getName() ? 1 : -1);
+    let mensais = 0;
+    todos.forEach((f, i) => {
+      if (i < GUARDA_DIARIOS) return;
+      if (NOME_BACKUP_OK.exec(f.getName())[3] === '01' && ++mensais <= GUARDA_MENSAIS) return;
+      f.setTrashed(true);
+    });
+    return { ok: true, id: arq.getId(), tamanho: bytes.length, guardados: listaBackups_().length };
+  } finally { lock.releaseLock(); }
+}
+function listaBackups_() {
+  const r = [], it = pastaBackups_().getFiles();
+  while (it.hasNext()) { const f = it.next(); if (NOME_BACKUP_OK.test(f.getName())) r.push(f); }
+  return r;
+}
+function pastaBackups_() {
+  const props = PropertiesService.getScriptProperties(), id = props.getProperty('PASTA_BACKUPS_ID');
+  if (id) { try { const p = DriveApp.getFolderById(id); if (!p.isTrashed()) return p; } catch (e) {} }
+  const p = DriveApp.createFolder(NOME_BACKUPS);
+  props.setProperty('PASTA_BACKUPS_ID', p.getId());
+  return p;
+}
+
 // ---------- Planilha e pasta ----------
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function base_() {
@@ -224,11 +288,12 @@ function pasta_() {
  * para o servidor da plataforma se apresentar. Rodar de novo só reabre o prazo se ainda não houver chave.
  */
 function configurar() {
-  aba_('Vagas'); aba_('Inscricoes'); pasta_();
+  aba_('Vagas'); aba_('Inscricoes'); pasta_(); pastaBackups_();
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('CHAVE_SERVIDOR')) props.setProperty('CONFIGURADO_EM', String(Date.now()));
   Logger.log('Planilha: ' + base_().getUrl());
   Logger.log('Currículos: ' + pasta_().getUrl());
+  Logger.log('Backups: ' + pastaBackups_().getUrl());
   Logger.log(props.getProperty('CHAVE_SERVIDOR') ? 'O servidor da plataforma já está registrado.' : 'Pronto. Agora implante como App da Web (ver README).');
 }
 

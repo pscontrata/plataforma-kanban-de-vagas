@@ -32,3 +32,21 @@ O GitHub Pages coloca o HTTPS sozinho depois que o registro propaga (minutos a a
 - **Trocar o servidor da plataforma** (VPS nova): rode `trocarServidor` e, em até 48 horas, clique em "Salvar e conectar" na plataforma nova.
 - **Planilha e currículos:** "Plataforma Kanban - Inscrições recebidas" e "Plataforma Kanban - Currículos", no Drive da conta. O currículo vai para a lixeira depois que o servidor guarda (o servidor tem a cópia no backup diário). A planilha fica como registro de tudo o que chegou.
 - **Segurança:** a chave do servidor fica nas Propriedades do script (`CHAVE_SERVIDOR`), gravada pelo próprio servidor. Ninguém precisa copiar chave nem senha.
+
+## Versão 2 (v0.46): lista de vagas e backup fora da VPS
+O que muda: a página mostra a lista de vagas abertas (só as marcadas em "Aparece na lista de vagas da página?", no cadastro da vaga), com filtro por área e cargo; e o servidor manda a cópia diária do banco para a pasta **"Plataforma Kanban - Backups"**, no Drive desta conta.
+
+Para ligar (uns 3 minutos, com a conta que publicou o receptor):
+1. Abra o projeto em https://script.google.com, apague o código do editor, cole o `Code.gs` novo e salve.
+2. Escolha a função **configurar** e clique em **Executar** (cria a pasta de backups; não mexe na chave do servidor). Se o Google pedir autorização, autorize com a mesma conta.
+3. **Implantar › Gerenciar implantações › editar (lápis) › Versão: Nova versão › Implantar.** O endereço continua o mesmo.
+
+Até isso ser feito, a página continua como está e o painel da Master mostra "o receptor está numa versão antiga" no backup.
+
+## Backups no Drive
+- Pasta "Plataforma Kanban - Backups": um arquivo por dia (`kanban_AAAA-MM-DD.dump`), guarda 30 dias e o do dia 1 dos últimos 12 meses. O que sai vai para a lixeira do Drive (fica lá 30 dias).
+- A API do receptor só **recebe** backup: ninguém baixa backup pela internet. Para baixar, entre no Drive com esta conta.
+- Recomendado: compartilhar a pasta (só leitura) com a conta de administração da PS, para não depender de uma pessoa só.
+- **Restaurar** (numa VPS com a plataforma instalada, de `/opt/kanban/repo/deploy`): copie o arquivo para a VPS e rode
+  `docker compose exec -T banco pg_restore -U kanban_app -d kanban_vagas --clean --if-exists < kanban_AAAA-MM-DD.dump`.
+  Isso substitui o banco inteiro pelo do arquivo: faça antes um backup do que está lá (`bash backup.sh`).

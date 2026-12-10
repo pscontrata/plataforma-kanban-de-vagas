@@ -83,6 +83,20 @@
  .aviso p{margin:0 0 8px}
  .carregando{color:var(--cinza)}
 
+ /* lista de vagas (v0.46) */
+ .sub-hero{color:rgba(249,248,244,.8);font-size:17px;margin:-6px 0 0}
+ .filtros{background:#fff;border-radius:22px;box-shadow:0 2px 24px rgba(12,54,100,.08);padding:22px 28px;margin:-22px 0 18px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+ select{width:100%;border:1px solid #D9D6CE;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit;background:#FCFBF8;color:var(--graf)}
+ select:focus{outline:2px solid var(--azul);border-color:var(--azul)}
+ .conta{font-size:14px;color:var(--cinza);margin:0 4px 10px}
+ .vagas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+ .vg{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #ECEAE3;border-radius:18px;padding:20px 22px;text-decoration:none;color:var(--graf);transition:box-shadow .15s,border-color .15s}
+ .vg:hover{border-color:var(--azul);box-shadow:0 4px 22px rgba(12,54,100,.10)}
+ .vg .area{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ouro-escuro)}
+ .vg h3{font-family:Archivo,Arial,sans-serif;font-stretch:86%;font-weight:700;font-size:21px;line-height:1.2;color:var(--navy2);margin:0}
+ .vg .info{font-size:14px;color:var(--cinza)}
+ .vg .ver{margin-top:auto;padding-top:6px;font-weight:600;color:var(--azul);font-size:14.5px}
+ .outras{display:inline-block;margin-left:14px;color:rgba(249,248,244,.85);font-size:15px}
  footer{background:#08294F;color:rgba(249,248,244,.7);font-size:13px}
  footer .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
  footer img{height:34px;width:auto}
@@ -91,6 +105,7 @@
   .hero-in{padding:22px 20px 40px}.w{padding:0 14px}.logo{margin-bottom:26px}
   .cartao,.aviso{padding:24px 20px;border-radius:18px}.chamada{padding:24px 18px 20px;border-radius:18px}
   form{padding:20px 16px}.g{grid-template-columns:1fr}.logo{height:36px}
+  .filtros{grid-template-columns:1fr;padding:18px}.vagas{grid-template-columns:1fr}.outras{display:block;margin:14px 0 0}
  }
 </style>
 </head>
@@ -101,7 +116,7 @@
   <div class="topo" id="topo" hidden><span class="pilula">Vaga aberta</span><span class="cod" id="cod"></span></div>
   <h1 id="titulo">Carregando a vaga…</h1>
   <div class="chips" id="chips"></div>
-  <a class="ir" id="ir" href="#candidatura" hidden>Quero me candidatar</a>
+  <a class="ir" id="ir" href="#candidatura" hidden>Quero me candidatar</a><a class="outras" id="outras" href="./" hidden>Ver outras vagas</a>
  </div>
 </header>
 <main class="w" id="corpo"></main>
@@ -144,7 +159,9 @@
   [].concat(texto).forEach(t=>a.appendChild(el('p',null,t)));corpo.appendChild(a);
  }
  if(!RECEPTOR)return aviso('Página em preparação','A página de inscrição ainda está sendo preparada. Tente de novo mais tarde.');
- if(!v)return aviso('Oportunidades PS Contrata',['Esta é a página de inscrição das vagas da PS Contrata. Cada vaga tem o seu próprio link.','Se você recebeu um link da PS ou viu uma vaga nas nossas redes, abra o link completo da vaga para se candidatar.']);
+ const semLista=()=>aviso('Oportunidades PS Contrata',['Esta é a página de inscrição das vagas da PS Contrata. Cada vaga tem o seu próprio link.','Se você recebeu um link da PS ou viu uma vaga nas nossas redes, abra o link completo da vaga para se candidatar.']);
+ const buscarLista=()=>fetch(RECEPTOR+'?acao=lista').then(r=>r.json()).then(j=>j&&j.ok&&Array.isArray(j.vagas)?j.vagas:[]).catch(()=>[]);
+ if(!v){tit.textContent='Vagas abertas';buscarLista().then(l=>l.length?lista(l):semLista());return;}
 
  // Transforma o texto livre da vaga em seções: títulos ("Requisitos:"), listas (• - ·) e parágrafos
  function secoes(txt){
@@ -204,8 +221,38 @@
   corpo.appendChild($('form').content.cloneNode(true));
   if(!vg.descricao)corpo.firstElementChild.style.marginTop='-22px';
   $('ir').hidden=false;$('topo').hidden=false;
+  buscarLista().then(l=>{if(l.some(x=>x.codigo!==v))$('outras').hidden=false;});
   ligar();
  }).catch(()=>aviso('Não foi possível carregar a vaga','Confira a internet e tente de novo.'));
+
+ // Lista de vagas abertas (só as que a PS marcou para aparecer), com filtro por área e cargo
+ function lista(vagas){
+  document.title='PS Contrata · Vagas abertas';
+  const h=document.querySelector('.hero-in');const sub=el('p','sub-hero','Escolha a sua área e o cargo para ver as vagas.');h.appendChild(sub);
+  const ord=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'pt-BR'));
+  corpo.innerHTML='';
+  const fil=el('section','filtros'),mk=(id,rot)=>{const d=el('div');const l=el('label',null,rot);l.htmlFor=id;const s=el('select');s.id=id;d.append(l,s);fil.appendChild(d);return s;};
+  const sA=mk('f_area','Área'),sC=mk('f_cargo','Cargo');
+  const opts=(s,tudo,itens,atual)=>{s.innerHTML='';s.appendChild(new Option(tudo,''));itens.forEach(x=>s.appendChild(new Option(x,x)));s.value=itens.includes(atual)?atual:'';};
+  opts(sA,'Todas as áreas',ord(vagas.map(x=>x.area)),'');
+  const conta=el('p','conta'),grade=el('div','vagas');
+  corpo.append(fil,conta,grade);
+  function mostrar(){
+   const a=sA.value,daArea=vagas.filter(x=>!a||x.area===a);
+   opts(sC,'Todos os cargos',ord(daArea.map(x=>x.titulo)),sC.value);
+   const c=sC.value,ok=daArea.filter(x=>!c||x.titulo===c);
+   conta.textContent=ok.length===1?'1 vaga aberta':ok.length+' vagas abertas';
+   grade.innerHTML='';
+   if(!ok.length){grade.appendChild(el('p',null,'Nenhuma vaga aberta com esse filtro agora. Volte em breve!'));return;}
+   ok.forEach(x=>{const k=el('a','vg');k.href='?v='+encodeURIComponent(x.codigo);
+    if(x.area)k.appendChild(el('span','area',x.area));
+    k.appendChild(el('h3',null,x.titulo));
+    const info=[[x.modelo,x.local].filter(Boolean).join(' · '),x.contratacao&&'Contratação '+x.contratacao].filter(Boolean).join('  |  ');
+    if(info)k.appendChild(el('span','info',info));
+    k.appendChild(el('span','ver','Ver a vaga e me candidatar →'));grade.appendChild(k);});
+  }
+  sA.onchange=()=>{sC.value='';mostrar();};sC.onchange=mostrar;mostrar();
+ }
 
  function ligar(){
   const f=$('f'),b=$('b'),m=$('m');

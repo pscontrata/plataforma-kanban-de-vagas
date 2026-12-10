@@ -17,3 +17,9 @@ if [ "$(date +%d)" = "01" ]; then cp "$ARQ" "$PASTA/mensais/kanban_$(date +%Y-%m
 find "$PASTA/diarios" -name 'kanban_*.dump' | sort -r | tail -n +31 | xargs -r rm -f
 find "$PASTA/mensais" -name 'kanban_*.dump' | sort -r | tail -n +13 | xargs -r rm -f
 echo "backup ok: $ARQ ($(du -h "$ARQ" | cut -f1))"
+# v0.46: cópia fora da VPS. O servidor manda o arquivo ao receptor do Apps Script, que guarda numa pasta do Drive
+# da conta da PS (30 dias + 12 meses). Se falhar, o backup local continua valendo e o erro aparece para a Master
+# em Configurações › Integrações; amanhã tenta de novo.
+if ! $COMPOSE exec -T app node src/enviar-backup.js "kanban_$HOJE.dump" < "$ARQ"; then
+  echo "aviso: a cópia fora da VPS não foi feita hoje (ver Configurações › Integrações)"
+fi

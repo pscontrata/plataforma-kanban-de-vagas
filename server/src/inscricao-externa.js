@@ -14,12 +14,16 @@
 // GET  /api/inscricao-externa            situação (Master)
 // POST /api/inscricao-externa            { url } grava o endereço do receptor e já conecta (Master)
 // POST /api/inscricao-externa/rodar      busca agora (Master)
+//
+// Backup fora da VPS (v0.46): o backup diário (deploy/backup.sh) chama src/enviar-backup.js, que usa enviarBackup()
+// para mandar o arquivo ao mesmo receptor. Ele guarda numa pasta do Drive da conta da PS que publicou o receptor.
 import crypto from 'node:crypto';
 import { config } from './config.js';
 import { cifrar, decifrar } from './drive.js';
 import { aberta, entrarNaVaga, validar } from './inscricao.js';
 
 const NOME = 'receptor-inscricoes';
+const NOME_BACKUP = 'backup-externo';
 const URL_VALIDA = /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+\/|macros\/)s\/[\w-]{20,200}\/exec$/;
 const MAX_LOTES = 20;   // por rodada: 20 lotes de 5 inscrições
 
@@ -32,6 +36,10 @@ export function criarReceptor({ banco, buscar = fetch, log = console }) {
   async function ler() {
     const r = await banco.query('select dados, segredo from integracoes where nome = $1', [NOME]);
     return r.rows[0] || { dados: {}, segredo: null };
+  }
+  async function lerBackup() {
+    const r = await banco.query('select dados from integracoes where nome = $1', [NOME_BACKUP]);
+    return r.rows[0]?.dados || {};
   }
   async function salvar(dados, segredo, quem = 'servidor') {
     await banco.query(`insert into integracoes (nome, dados, segredo, atualizado_por) values ($1, $2, $3, $4)
@@ -56,7 +64,9 @@ export function criarReceptor({ banco, buscar = fetch, log = console }) {
       if (!v || v.codigo == null || !(await aberta(banco, v))) continue;
       const pub = v.pub || {};
       lista.push({ codigo: String(v.codigo), titulo: v.titulo || '', local: pub.local ? v.local || '' : '', modelo: pub.modelo ? v.modeloTrabalho || '' : '',
-        contratacao: pub.contratacao ? v.tipoContratacao || '' : '', descricao: v.descricao || '' });
+        contratacao: pub.contratacao ? v.tipoContratacao || '' : '', descricao: v.descricao || '',
+        // v0.46: só aparece na lista da página quem a recrutadora marcou; a área ajuda o candidato a filtrar
+        lista: !!pub.lista, area: pub.lista ? v.segmento || '' : '' });
     }
     return lista;
   }
@@ -147,15 +157,36 @@ export function criarReceptor({ banco, buscar = fetch, log = console }) {
     try { return await rodando; } finally { rodando = null; }
   }
 
+  // Manda o arquivo de backup do banco ao receptor (pasta do Drive da conta da PS). Grava o resultado para a tela.
+  async function enviarBackup(nome, buf) {
+    // a situação fica num registro próprio: a busca de inscrições (a cada 5 min, outro processo) não apaga
+    const reg = await ler(), dados = reg.dados || {}, antes = await lerBackup();
+    const registrar = b => banco.query(`insert into integracoes (nome, dados, atualizado_por) values ($1, $2, 'servidor')
+      on conflict (nome) do update set dados = excluded.dados, atualizado_em = now(), atualizado_por = excluded.atualizado_por`, [NOME_BACKUP, { ...antes, ...b }]);
+    try {
+      if (!dados.url || !reg.segredo) throw new Error('o receptor não está conectado (Configurações › Integrações)');
+      const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+      const j = await chamar(dados.url, { acao: 'backup', chave: decifrar(reg.segredo), nome, sha256, base64: buf.toString('base64') });
+      if (!j.ok) throw new Error(j.erro === 'acao' ? 'o receptor está numa versão antiga: publique a versão nova do Apps Script (README do receptor)'
+        : j.erro === 'chave' ? 'a chave não confere com a do receptor' : String(j.erro || '?'));
+      await registrar({ ultimo: nome, em: new Date().toISOString(), tamanho: buf.length, guardados: j.guardados ?? null, erro: null, erroEm: null });
+      return { ok: true, guardados: j.guardados };
+    } catch (e) {
+      const erro = String(e.message || e).slice(0, 300);
+      await registrar({ erro, erroEm: new Date().toISOString() });
+      return { ok: false, erro };
+    }
+  }
+
   async function iniciar() { try { const r = await ler(); situacao = { url: r.dados?.url || '', ligado: !!(r.dados?.url && r.segredo) }; } catch {} }
 
   async function rotas(api) {
     const exigeMaster = req => { if (!ehMaster(req.ctx)) throw erroPublico(403, 'Só a Master mexe no receptor de inscrições.'); };
     const mostrar = async () => {
-      const r = await ler(), d = r.dados || {};
+      const r = await ler(), d = r.dados || {}, bk = await lerBackup();
       return { url: d.url || '', pagina: config.paginaInscricao, conectado: !!r.segredo, registradoEm: d.registradoEm || null,
         ultimaVez: d.ultimaVez || null, ultimoErro: d.ultimoErro || null, ultimoErroEm: d.ultimoErroEm || null,
-        vagasAbertas: d.vagasAbertas ?? null, recebidasTotal: d.recebidasTotal || 0 };
+        vagasAbertas: d.vagasAbertas ?? null, recebidasTotal: d.recebidasTotal || 0, backup: bk.ultimo || bk.erro ? bk : null };
     };
     api.get('/api/inscricao-externa', async req => { exigeMaster(req); return mostrar(); });
     api.post('/api/inscricao-externa', async req => {
@@ -173,5 +204,5 @@ export function criarReceptor({ banco, buscar = fetch, log = console }) {
     api.post('/api/inscricao-externa/rodar', async req => { exigeMaster(req); await rodar(); return mostrar(); });
   }
 
-  return { rodar, rotas, iniciar, get situacao() { return situacao; } };
+  return { rodar, rotas, iniciar, enviarBackup, get situacao() { return situacao; } };
 }

@@ -416,6 +416,7 @@ h1{color:var(--navy)}
 .h41{margin-top:5px;font-size:13px;line-height:1.5}
 .fases42{margin:6px 0 0;padding-left:20px}.fases42 li{margin:0 0 6px}
 .st45{margin-top:6px}.st45 select{width:100%;font-size:11px;padding:3px 6px}
+.modb select[name=pubLista]{width:auto;min-width:110px}
 </style></head><body><script>
 // ===== DADOS DO PROTÓTIPO (em memória; recarregar a página volta ao estado inicial) =====
 const HOJE = new Date(); HOJE.setHours(12,0,0,0);
@@ -2165,7 +2166,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.45';
+const APP_VERSAO='v0.46';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -2385,7 +2386,7 @@ abrirFormVaga=function(id){
    <h3>${fin?6:5}. Quem vê e publicação</h3><div class="grid3">
     <div class="fld"><label>Visível para</label><select class="in" name="visibilidade"><option value="todos" ${v.visibilidade!=='restrita'?'selected':''}>Todo o time</option><option value="restrita" ${v.visibilidade==='restrita'?'selected':''}>Restrita: Master + recrutadoras da vaga</option></select></div>
     ${F('Vaga sigilosa? (nunca publica)',yn('sigilosa',v.sigilosa))}
-    ${F('Publicar localização?',yn('pubLocal',v.pub.local))}${F('Publicar modelo de trabalho?',yn('pubModelo',v.pub.modelo))}${F('Publicar tipo de contratação?',yn('pubContr',v.pub.contratacao))}
+    ${F('Publicar localização?',yn('pubLocal',v.pub.local))}${F('Publicar modelo de trabalho?',yn('pubModelo',v.pub.modelo))}${F('Publicar tipo de contratação?',yn('pubContr',v.pub.contratacao))}${F('Aparece na lista de vagas da página?',yn('pubLista',v.pub.lista))}
    </div><div class="mini" style="margin-top:6px">O nome do cliente nunca aparece na página de inscrição.</div>
   </form><div class="modf"><button class="btn" onclick="S.modal=null;render()">Cancelar</button><button class="btn pri" onclick="document.getElementById('fv').requestSubmit()">Salvar</button></div></div></div>`;
   render();
@@ -2397,7 +2398,7 @@ function salvarVaga9(e,id){
   const dados={titulo:g('titulo'),cliente:g('cliente').toUpperCase(),segmento:g('segmento'),senioridade:g('senioridade'),tipoContratacao:g('tipoContratacao'),modeloTrabalho:g('modeloTrabalho'),unidade:g('unidade')||'Belo Horizonte',local:g('local'),gestor:g('gestor'),descricao:g('descricao'),
     recrutador:g('recrutador'),apoio:fd.getAll('apoio').filter(x=>x!==g('recrutador')),abertura:g('abertura')||hojeISO(),sla1Dias:+g('sla1Dias')||25,sla2Dias:+g('sla2Dias')||30,garantiaDias:+g('garantiaDias')||45,sla1Real:g('sla1Real'),sla2Real:g('sla2Real'),
     prioridade:g('prioridade')||'Normal',tipoVaga,vagaReposta:tipoVaga==='Reposição'?g('vagaReposta'):'',classVaga:g('classVaga'),classCliente:g('classCliente'),triEntrega:g('triEntrega'),situacao:g('situacao')||'Normal',paolaEntrou:g('paolaEntrou'),
-    modeloKanban:g('modeloKanban')||'estrategica',problema:g('problema'),obsGestao:g('obsGestao'),visibilidade:g('visibilidade'),sigilosa:g('sigilosa')==='1',mostrarCliente:false,pub:{local:g('pubLocal')==='1',modelo:g('pubModelo')==='1',contratacao:g('pubContr')==='1'}};
+    modeloKanban:g('modeloKanban')||'estrategica',problema:g('problema'),obsGestao:g('obsGestao'),visibilidade:g('visibilidade'),sigilosa:g('sigilosa')==='1',mostrarCliente:false,pub:{local:g('pubLocal')==='1',modelo:g('pubModelo')==='1',contratacao:g('pubContr')==='1',lista:g('pubLista')==='1'}};
   if(P('financeiro'))Object.assign(dados,{faturamento:g('faturamento'),cobranca:g('cobranca'),percentual:g('percentual'),cancelCobrar:g('cancelCobrar'),comissaoPagar:g('comissaoPagar'),atrasoCliente:!!fd.get('atrasoCliente'),obsComissao:g('obsComissao')});
   if(id){const v=vagaById(id),velhoModelo=v.modeloKanban,eraPerda=v.situacao==='Perda';Object.assign(v,dados);logV(v,'Cadastro da vaga editado');
     if(v.modeloKanban!==velhoModelo)migrarModelo(v,velhoModelo);
@@ -5771,7 +5772,7 @@ FASES.splice(0,FASES.length,
  ['Fase 2','Captura de candidatos',
   '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44).'+
-  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45.'+
+  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46.'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
   'Funcionando','b-sim'],
  ['Fase 3','Cadastro e planejamento das vagas',
@@ -5780,9 +5781,9 @@ FASES.splice(0,FASES.length,
   'Em parte','b-duv'],
  ['Fase 4','Plataforma no ar para o time',
   'Mudança de 02/12: saiu do Apps Script e foi para servidor próprio (VPS), com o código no GitHub.'+
-  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS; endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
+  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS, com cópia no Drive da conta da PS que publicou o receptor, sem passar por computador de ninguém (v0.46); endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
   '<br><b>Em andamento:</b> Bela e Mari rodando uma vaga inteira cada, a partir de 10/12.'+
-  '<br><b>Falta:</b> 2 vagas do SAM que ficaram para depois; cópia do backup fora do computador da Gabu; revisão de segurança antes de abrir para mais gente.',
+  '<br><b>Falta:</b> 2 vagas do SAM que ficaram para depois; publicar a versão 2 do receptor (liga a cópia do backup no Drive); revisão de segurança antes de abrir para mais gente.',
   'No ar · time testando','b-duv'],
  ['Fase 5','Monitoramento e controle financeiro',
   'Contatos D0 a D180 por garantia, motivos de saída, reposição; visão do financeiro (cobrança, pagamento, comissão). Substitui a planilha "Controle Geral e Monitoramento de Vagas". Desenhar com calma com o time.',
@@ -5810,9 +5811,9 @@ FASES.splice(0,FASES.length,
 
 // Próximos passos, em ordem. O primeiro é o que está sendo feito ou o próximo a começar.
 const PROXIMOS42=[
- ['Cópia do backup fora do computador da Gabu','O backup diário existe na VPS; a cópia de fora depende hoje do computador da Gabu ligado.'],
+ ['Publicar a versão 2 do receptor (Gabu, 3 minutos)','Liga a lista de vagas na página e a cópia diária do backup no Drive da conta pscontrata-meet (passo a passo no README do receptor). Depois de 2 dias com a cópia em dia, desligar a cópia pelo computador da Gabu.'],
  ['2 vagas do SAM que ficaram para depois','Mesmo formato das 10 já importadas.'],
- ['Ajustes do teste da Bela e da Mari','O que elas trouxerem depois de rodar uma vaga inteira.'],
+ ['Ajustes do teste da Bela e da Mari','O que elas trouxerem depois de rodar uma vaga inteira. Inclui decidir como o card de quem desistiu aparece no Kanban (hoje: junto dos rejeitados, com a tag vermelha).'],
  ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar.']];
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
 const DEPOIS42=[
@@ -6019,6 +6020,25 @@ function stKanban45(id,val){const c=cand(id);if(!c)return;const v=vagaById(c.vag
     return h.replace('<h2>Status do hunting (lista Hunting / Inscrições ativas)</h2>','<h2>Status do hunting</h2><div class="mini" style="margin:-4px 0 8px">O status acompanha a pessoa em todas as etapas do Kanban. Nos vermelhos, "Quem decidiu" define o que acontece no Kanban: desistência fica com a tag vermelha sem retorno; reprovação da PS abre a rejeição com retorno.</div>');};
   // dados prontos: acrescenta os status novos
   const _r=render;render=function(){try{padroes45();}catch(e){}return _r.apply(this,arguments);};
+})();
+
+// ===================== v0.46: lista de vagas na página pública e backup fora da VPS (10/12/2026) =====================
+// 1. Cadastro da vaga › "Aparece na lista de vagas da página?" (começa em Não). As marcadas aparecem em
+//    trabalhe.pscontrata.com.br, com filtro por área (o segmento da vaga) e cargo. A troca está no build.py.
+// 2. O backup diário do banco também vai para uma pasta do Drive da conta da PS que publicou o receptor
+//    (fora da VPS e fora do computador de qualquer pessoa). A Master vê a situação no painel da página pública.
+(function(){
+  const _p=painelReceptor44;
+  painelReceptor44=function(){let h=_p();const s=INSC44.st;if(!s||!h)return h;
+    const b=s.backup,dt=x=>x?new Date(x).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
+    const kb=n=>n?(n/1048576).toFixed(1).replace('.',',')+' MB':'';
+    const linha=!b?'<span class="badge b-neu">Ainda não rodou</span> <span class="mini">O primeiro envio acontece no backup da madrugada (02:30).</span>'
+      :b.erro&&(!b.em||b.erroEm>b.em)?`<span class="badge b-nao">Com erro</span> <span class="mini">${esc(b.erro)} (${dt(b.erroEm)})${b.ultimo?' · última cópia boa: '+esc(b.ultimo):''}</span>`
+      :`<span class="badge b-sim">Em dia</span> <span class="mini">última cópia ${esc(b.ultimo||'')} (${kb(b.tamanho)}) em ${dt(b.em)} · ${b.guardados??'–'} arquivo(s) guardado(s) no Drive</span>`;
+    const bloco=`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#E3E1DA)"><b style="color:var(--navy);font-size:13px">Cópia do backup fora da VPS</b>
+      <div class="mini" style="margin:2px 0 6px">Todo dia, depois do backup das 02:30, o servidor manda o arquivo ao receptor, que guarda na pasta "Plataforma Kanban - Backups" do Drive da conta que o publicou (30 dias e 12 meses).</div>
+      <div class="row" style="gap:8px">${linha}</div></div>`;
+    const i=h.lastIndexOf('</div>');return i<0?h:h.slice(0,i)+bloco+h.slice(i);};
 })();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial

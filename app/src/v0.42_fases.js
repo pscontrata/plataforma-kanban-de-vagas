@@ -10,7 +10,7 @@ FASES.splice(0,FASES.length,
  ['Fase 2','Captura de candidatos',
   '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44).'+
-  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45.'+
+  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46.'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
   'Funcionando','b-sim'],
  ['Fase 3','Cadastro e planejamento das vagas',
@@ -19,9 +19,9 @@ FASES.splice(0,FASES.length,
   'Em parte','b-duv'],
  ['Fase 4','Plataforma no ar para o time',
   'Mudança de 02/12: saiu do Apps Script e foi para servidor próprio (VPS), com o código no GitHub.'+
-  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS; endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
+  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS, com cópia no Drive da conta da PS que publicou o receptor, sem passar por computador de ninguém (v0.46); endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
   '<br><b>Em andamento:</b> Bela e Mari rodando uma vaga inteira cada, a partir de 10/12.'+
-  '<br><b>Falta:</b> 2 vagas do SAM que ficaram para depois; cópia do backup fora do computador da Gabu; revisão de segurança antes de abrir para mais gente.',
+  '<br><b>Falta:</b> 2 vagas do SAM que ficaram para depois; publicar a versão 2 do receptor (liga a cópia do backup no Drive); revisão de segurança antes de abrir para mais gente.',
   'No ar · time testando','b-duv'],
  ['Fase 5','Monitoramento e controle financeiro',
   'Contatos D0 a D180 por garantia, motivos de saída, reposição; visão do financeiro (cobrança, pagamento, comissão). Substitui a planilha "Controle Geral e Monitoramento de Vagas". Desenhar com calma com o time.',
@@ -49,9 +49,9 @@ FASES.splice(0,FASES.length,
 
 // Próximos passos, em ordem. O primeiro é o que está sendo feito ou o próximo a começar.
 const PROXIMOS42=[
- ['Cópia do backup fora do computador da Gabu','O backup diário existe na VPS; a cópia de fora depende hoje do computador da Gabu ligado.'],
+ ['Publicar a versão 2 do receptor (Gabu, 3 minutos)','Liga a lista de vagas na página e a cópia diária do backup no Drive da conta pscontrata-meet (passo a passo no README do receptor). Depois de 2 dias com a cópia em dia, desligar a cópia pelo computador da Gabu.'],
  ['2 vagas do SAM que ficaram para depois','Mesmo formato das 10 já importadas.'],
- ['Ajustes do teste da Bela e da Mari','O que elas trouxerem depois de rodar uma vaga inteira.'],
+ ['Ajustes do teste da Bela e da Mari','O que elas trouxerem depois de rodar uma vaga inteira. Inclui decidir como o card de quem desistiu aparece no Kanban (hoje: junto dos rejeitados, com a tag vermelha).'],
  ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar.']];
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
 const DEPOIS42=[

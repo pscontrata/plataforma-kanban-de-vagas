@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.46 · 10/12/2026 · Lista de vagas na página e backup fora da VPS
+- Pedido da Gabu: trabalhe.pscontrata.com.br (sem código) passa a mostrar as vagas abertas, com filtro por área e por cargo. Só aparecem as vagas marcadas no cadastro em "Aparece na lista de vagas da página?" (começa em Não). A área é o segmento da vaga. O link de cada vaga continua funcionando mesmo para vaga fora da lista.
+- Na página da vaga, "Ver outras vagas" leva à lista.
+- Cópia do backup fora da VPS sem depender do computador da Gabu: depois do backup diário, o servidor manda o arquivo ao receptor, que guarda na pasta "Plataforma Kanban - Backups" do Drive da conta da PS (30 dias e 12 meses). Custo zero. A Master vê a situação em Configurações › Integrações e API.
+- As duas coisas ligam quando a versão 2 do receptor for publicada (3 minutos, passo a passo em `backend/receptor-inscricoes/README.md`). Até lá, tudo continua como estava.
+- Combinado com a Gabu: o card de quem desistiu fica como na v0.45; a Bela e a Mari dizem depois se preferem esconder ou esmaecer.
+
 ## v0.45 · 10/12/2026 · Status do hunting no card e página de inscrição nova
 - Pedido F3 da Gabu: o status que a pessoa tinha no hunting continua no card em todas as etapas do Kanban e pode ser trocado ali mesmo (ex.: depois da Entrevista 1 a pessoa desiste por salário).
 - Decisão da Gabu: nos status vermelhos, "Quem decidiu" define o que acontece. Desistência do candidato (ex.: "Desistiu por salário", "Não avalia modelo de contratação" para quem não aceita PJ): o card fica com a tag vermelha e o status, sem retorno. Reprovação da PS (ex.: "Senioridade abaixo" ou "acima"): abre a rejeição de sempre, com motivo e retorno ao candidato.
