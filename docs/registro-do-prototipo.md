@@ -248,6 +248,12 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.54 · 11/12/2026 · Contador do Gemini na EligIA; dúvidas de uso da plataforma
+- Módulo `v0.54_eligia_contador.js` + `.css`: `painelEli` ganha `.eliUso54` ao lado do título quando `IA51.st.ligado`, visível para todos os perfis; `srvApi` embrulhado atualiza `IA51.st.usoHoje` com o número que volta em cada `/api/ia/interpretar` (sem chamada a mais). Placeholder da chave em Integrações trocado.
+- Servidor (`server/src/ia.js`): `ehFragmento` (até 4 palavras e não começa com como/onde/o que/qual/quem/quant) decide se as 2 mensagens anteriores vão junto; quando vão, seguem num único bloco marcado como contexto. `INSTRUCAO` ganhou a regra de só juntar fragmentos, "como/onde" como `ajuda` e um guia da plataforma conferido no código (botão "Extensão LinkedIn" no Pipeline de vagas, "+ Nova vaga" no Cadastro e no Pipeline, etc.), com "se o guia não cobre, diga que não sabe". A resposta de `interpretar` traz `usoHoje` e `limiteDia`.
+- Testes: `ia.test.js` confere que pergunta completa vai sem as anteriores, que fragmento leva o contexto, que o guia está na instrução e os casos de `ehFragmento`.
+- Motivo: pedido da Gabu em 11/12 (contador para todo mundo; resposta errada à dúvida da extensão).
+
 ## v0.53 · 11/12/2026 · EligIA acha a vaga certa; chave do Gemini no formato novo
 - Módulo `v0.53_vaga_certa.js`: `vagasCitadas50` reescrita com `pontos53` (código +100; cliente +10; título: +3 por palavra que bate, −1 por palavra que falta; `VAZIAS53` tira de/da/vaga/teste; `EQUIV53` para siglas e variações; mesmo começo com 5+ letras). `positivo53` corta a pergunta em "diferente de", "não é", "nem", "exceto". `S.eliEscolha53` guarda a pergunta e as vagas empatadas; a mensagem seguinte ou o botão (`escolher53`) responde a pergunta original com a vaga escolhida.
 - `ia.js`: `CHAVE_OK` aceita 20 a 400 caracteres visíveis; a chave é limpa de espaços, quebras e aspas antes do teste. Teste com chave fictícia no formato novo.

@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.54 · 11/12/2026 · Contador do Gemini na EligIA; dúvidas de uso da plataforma
+- Topo do painel da EligIA, ao lado do título, para todo mundo: "Gemini X/200" (perguntas do time ao Gemini gratuito hoje; o detalhe aparece ao passar o mouse). Fica amarelo a partir de 80%.
+- Teste da Gabu: "como eu adiciono a extensão do LinkedIn?" foi respondida com a contagem da vaga perguntada antes. Agora as perguntas anteriores só vão ao Gemini quando a nova é curta (até 4 palavras, ex.: "tagpro"), e pergunta completa é tratada sozinha.
+- O Gemini ganhou um guia da plataforma (menu, nova vaga, extensão do LinkedIn, Pesquisa, Vagas publicadas, Gmail e Agenda, Feedback, Configurações). Se a dúvida não está no guia, ele diz que não sabe e sugere perguntar a quem é Master.
+- Integrações: o campo da chave do Gemini não fala mais em "AIza" (o formato da chave mudou).
+
 ## v0.53 · 11/12/2026 · EligIA acha a vaga certa; chave do Gemini no formato novo
 - Teste da Gabu: "quantas no hunting da vaga de gerente de RH da <cliente>?" empatava com Gerente Societário e com uma vaga teste do mesmo cliente. Agora cada palavra do título que está na pergunta soma e cada uma que não está tira ponto; siglas (RH, TI, FP&A) contam e têm equivalentes (RH = recursos humanos). Resultado: Gerente de RH direto.
 - Quando ainda há dúvida, a EligIA pergunta "Qual delas?" com um botão para cada vaga; a resposta escrita também escolhe ("gerente rh é diferente de gerente societário": o que vem depois de "diferente de", "não é", "nem" não conta).

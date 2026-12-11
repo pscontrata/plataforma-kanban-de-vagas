@@ -2,7 +2,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { preparar, pular, URL_TESTE } from './ajuda.js';
-import { limparTexto } from '../src/ia.js';
+import { limparTexto, ehFragmento } from '../src/ia.js';
 
 test('limparTexto tira o que identifica alguém', () => {
   const t = limparTexto('liga pro (31) 99999-0000 ou ana@exemplo.com, cpf 123.456.789-09, https://www.linkedin.com/in/ana-exemplo/ e veja a PS 129.1');
@@ -57,11 +57,22 @@ test('interpretar: manda só a pergunta limpa e devolve a intenção', pular, as
   resposta = { tipo: 'busca', termos: ['financeiro', 'coordenador', 'Goiânia'] };
   const r = await como('bela').post('/api/ia/interpretar', { texto: 'quem de finanças já liderou equipe em Goiânia? fala com ana@exemplo.com', anteriores: ['oi'] });
   assert.equal(r.statusCode, 200);
-  assert.deepEqual(r.json(), { tipo: 'busca', termos: ['financeiro', 'coordenador', 'Goiânia'], vaga: '', etapa: '', atalho: '', resposta: '' });
-  const corpo = enviados.at(-1).corpo;
-  assert.equal(corpo.contents.length, 2);
+  const { usoHoje, limiteDia, ...intencao } = r.json();
+  assert.deepEqual(intencao, { tipo: 'busca', termos: ['financeiro', 'coordenador', 'Goiânia'], vaga: '', etapa: '', atalho: '', resposta: '' });
+  assert.ok(usoHoje >= 1 && limiteDia > 0);
+  let corpo = enviados.at(-1).corpo;
+  // pergunta completa vai sozinha: as anteriores não entram
+  assert.equal(corpo.contents.length, 1);
+  assert.doesNotMatch(JSON.stringify(corpo.contents), /"oi"/);
   assert.doesNotMatch(JSON.stringify(corpo.contents), /ana@exemplo/);
   assert.match(corpo.systemInstruction.parts[0].text, /NÃO tem acesso a dados de candidatos/);
+  assert.match(corpo.systemInstruction.parts[0].text, /Extensão LinkedIn/);
+  // resposta curta e solta leva as anteriores como contexto
+  resposta = { tipo: 'contagem', vaga: 'tagpro', etapa: 'hunting' };
+  await como('bela').post('/api/ia/interpretar', { texto: 'tagpro', anteriores: ['quantas pessoas no hunting?'] });
+  corpo = enviados.at(-1).corpo;
+  assert.equal(corpo.contents.length, 1);
+  assert.match(corpo.contents[0].parts[0].text, /quantas pessoas no hunting\?.*\n.*tagpro/s);
   status = 429;
   assert.equal((await como('bela').post('/api/ia/interpretar', { texto: 'teste' })).statusCode, 429);
   status = 200;
@@ -78,4 +89,12 @@ test('modelo com nome novo: se o Google responder 404, escolhe na lista o mais l
   assert.ok(enviados.some(e => /\/models\?/.test(e.url)));
   assert.match(enviados.at(-1).url, /gemini-4-hydrogen:generateContent/);
   modeloSumiu = false;
+});
+
+test('ehFragmento: só mensagem curta e que não é pergunta de uso', () => {
+  assert.equal(ehFragmento('tagpro'), true);
+  assert.equal(ehFragmento('PS 129'), true);
+  assert.equal(ehFragmento('como eu adiciono a extensão do linkedin?'), false);
+  assert.equal(ehFragmento('onde fica?'), false);
+  assert.equal(ehFragmento('me diz o tamanho do hunting da vaga de gerente'), false);
 });

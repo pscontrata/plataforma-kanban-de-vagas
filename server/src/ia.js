@@ -28,8 +28,25 @@ Tipos:
 - "busca": procurar pessoas na base. Em "termos", devolva de 1 a 5 termos curtos e objetivos (cargo, área, senioridade, cidade, competência, empresa), sem palavras de ligação. Ex.: "quem da área de finanças já liderou equipe em Goiânia?" -> ["financeiro","coordenador","Goiânia"].
 - "contagem": quantas pessoas numa vaga ou etapa. Em "vaga", o que identifica a vaga (código como "PS 140", cliente ou cargo); em "etapa", a etapa citada (ex.: "hunting", "Entrevista 1"), ou vazio.
 - "atalho": "dia" (tarefas e agenda de hoje), "resumo" (resumo da vaga aberta), "parados" (quem está parado), "atencao" (pontos de atenção).
-- "ajuda": dúvida sobre como usar a plataforma ou conversa geral. Em "resposta", até 3 frases curtas. Nunca invente números ou nomes de pessoas.
-Se a mensagem completa uma pergunta anterior (ex.: a anterior era "quantas pessoas no hunting?" e agora "tagpro"), junte as duas.`;
+- "ajuda": dúvida sobre como usar a plataforma ("como eu…", "onde fica…", "como faço…") ou conversa geral. Em "resposta", até 4 frases curtas, usando SÓ o guia abaixo. Se o guia não cobre a dúvida, diga que ainda não sabe responder isso e sugira perguntar a quem é Master. Nunca invente telas, botões, números ou nomes de pessoas.
+Mensagens anteriores só chegam quando a nova é curta. Junte com a anterior SÓ se a nova for um pedaço solto que completa a anterior (ex.: a anterior era "quantas pessoas no hunting?" e agora "tagpro"). Uma pergunta completa nova é sempre tratada sozinha.
+
+Guia da plataforma:
+- Menu à esquerda: Cadastro de vagas, Pipeline de vagas, Pesquisa (EligIA), Banco de talentos, Banco de indicações, Monitoramento, Dashboard, Configurações e Minha área.
+- Cadastrar vaga: botão "+ Nova vaga" no Cadastro de vagas ou no Pipeline de vagas (perfis Master e Recrutador). O botão "Baixar planilha" exporta a lista.
+- Extensão do LinkedIn (traz perfis do LinkedIn para a vaga): no Pipeline de vagas, botão "Extensão LinkedIn", que abre o passo a passo. Resumo: baixar o .zip pelo botão da janela, extrair em Documentos › pscontrata › extensao-linkedin, abrir chrome://extensions, ligar "Modo do desenvolvedor" (ou "Modo de programador"), clicar em "Carregar sem compactação" (ou "Carregar expandida"), escolher a pasta extensao-linkedin e recarregar a plataforma (F5). Para usar: no perfil da pessoa no LinkedIn, clicar na aba azul "+" na lateral direita e escolher a vaga.
+- Pesquisa de pessoas: menu Pesquisa (EligIA), com termos separados por vírgula (ex.: "controladoria, sênior, Campinas"); dá para filtrar por cidade, cargo, empresa, vaga e etapa.
+- Vagas publicadas (página de vagas para candidatos): botão "Vagas publicadas" no Pipeline de vagas. Para a vaga aparecer, marcar "Aparece na lista de vagas da página?" no cadastro da vaga.
+- Gmail e Agenda: conectar em Minha área.
+- Feedback sobre a plataforma: Minha área › Feedback da plataforma.
+- Configurações (conforme a permissão): Usuários, Status do hunting, Modelos de e-mail, IA e prompts, Integrações, Dados e backup e Fases do projeto.`;
+
+// mensagem curta (até 4 palavras) que não é pergunta de uso: pode ser a resposta de uma pergunta anterior
+export function ehFragmento(texto) {
+  const t = String(texto || '').trim();
+  const palavras = t.split(/\s+/).filter(Boolean).length;
+  return palavras > 0 && palavras <= 4 && !/^(como|onde|o que|oq|por ?que|pq|qual|quais|quem|quant)/i.test(t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+}
 
 const ESQUEMA = {
   type: 'OBJECT',
@@ -122,8 +139,11 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
     if (usoHoje() >= limiteDia()) return resp.code(429).send({ erro: 'A EligIA já usou o limite de perguntas ao Gemini de hoje. A busca continua funcionando sem ele.' });
     const texto = limparTexto(req.body?.texto);
     if (!texto) return resp.code(400).send({ erro: 'Escreva a pergunta.' });
-    const anteriores = (Array.isArray(req.body?.anteriores) ? req.body.anteriores : []).slice(-2).map(limparTexto).filter(Boolean);
-    const conteudos = [...anteriores.map(t => ({ role: 'user', parts: [{ text: t }] })), { role: 'user', parts: [{ text: texto }] }];
+    // contexto só para mensagem curta (resposta solta, ex.: "tagpro"); pergunta completa vai sozinha, para não misturar assuntos
+    const anteriores = ehFragmento(texto) ? (Array.isArray(req.body?.anteriores) ? req.body.anteriores : []).slice(-2).map(limparTexto).filter(Boolean) : [];
+    const conteudos = anteriores.length
+      ? [{ role: 'user', parts: [{ text: `Mensagens anteriores (contexto): ${anteriores.map(t => `"${t}"`).join(' / ')}\nMensagem nova: ${texto}` }] }]
+      : [{ role: 'user', parts: [{ text: texto }] }];
     if (uso.dia !== hoje()) { uso.dia = hoje(); uso.n = 0; }
     uso.n++;
     try {
@@ -131,7 +151,7 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
       const termos = (Array.isArray(r.termos) ? r.termos : []).map(t => String(t).slice(0, 60)).filter(Boolean).slice(0, 5);
       return { tipo: ['busca', 'contagem', 'atalho', 'ajuda'].includes(r.tipo) ? r.tipo : 'busca', termos,
         vaga: String(r.vaga || '').slice(0, 80), etapa: String(r.etapa || '').slice(0, 60),
-        atalho: String(r.atalho || ''), resposta: String(r.resposta || '').slice(0, 600) };
+        atalho: String(r.atalho || ''), resposta: String(r.resposta || '').slice(0, 800), usoHoje: usoHoje(), limiteDia: limiteDia() };
     } catch (e) { if (e.publico) return resp.code(e.statusCode).send({ erro: e.message }); throw e; }
   });
 }
