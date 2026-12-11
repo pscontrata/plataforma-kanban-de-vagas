@@ -248,6 +248,14 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.49 · 10/12/2026 · Fase 7: busca rápida da EligIA
+- `server/src/busca.js`: `lerPergunta()` separa por vírgula, tira palavras de ligação ("quem já trabalhou com"), reconhece frases conhecidas ("são paulo", "recursos humanos") e expande pelos grupos de `SINONIMOS` (assunto, senioridade, lugar e modelo). Variante com 4+ letras vale como começo de palavra (advog → advogada); curta ou frase, palavra inteira.
+- Campos e pesos: cargo 5; título do LinkedIn e cidade 4; nome, área e senioridade (indicações), carreira (cargo · empresa) 3; empresa, perfil, competências 2; sobre, formação, descrição e local da carreira, comentários 1. Por termo vale o campo de maior peso; ordem: termos atendidos, pontos, nome. `normalizar()` mantém o tamanho do texto para recortar o trecho original.
+- Pessoas juntadas por LinkedIn, e-mail ou telefone; cada vaga vira uma "aparição". Lista de candidatos e indicações em memória, relida só quando o cursor do histórico avança.
+- `GET /api/busca?q=` (60 por minuto): candidatos só com a permissão de candidatos e vaga visível; indicações só com a de indicações; comentários só com verComentarios; salário e pretensão não são lidos. Testes em `server/test/busca.test.js`.
+- Tela `app/src/v0.49_busca.js`: chip "Buscar pessoas" no painel da EligIA, conversa responde a perguntas de busca com as 5 primeiras, e a página Pesquisa (EligIA) usa o servidor em tela cheia (no arquivo local continua a busca antiga). Trecho repetido aparece uma vez, com os termos em negrito.
+- Fases: Fase 7 em andamento; próximo passo novo "Fase 7: IA paga" (decisão do cartão com a Paola).
+
 ## v0.48 · 10/12/2026 · Revisão de segurança
 - `server/src/app.js`: `urlSegura()` e `opcoesLog()`; com `logger: true` (index.js), o serializador do pedido troca por `***` os valores de code, state, credential, token, chave, id_token, access_token e refresh_token. Conferido na VPS antes da mudança: o registro guardava `url` com a consulta inteira (ex.: `/api/mudancas?desde=`), então a volta do OAuth do Gmail/Drive gravaria o `code`. Teste `server/test/log_seguro.test.js`.
 - `backend/apps-script/Code.gs`: `api_()` recusa quando TOKEN_PS está vazio ou tem menos de 20 caracteres (antes, propriedade apagada + `TOKEN_PADRAO=''` deixaria `?token=` vazio passar). Vale quando a Gabu republicar o script; até lá, o TOKEN_PS atual está definido (24 caracteres), então não há brecha aberta.

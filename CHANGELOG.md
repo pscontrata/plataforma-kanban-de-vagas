@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.49 · 10/12/2026 · Fase 7: busca rápida da EligIA
+- Pedido da Gabu: busca sem IA e sem custo. Escreva os termos separados por vírgula (ex.: "advocacia, júnior, Campinas") em Pesquisa (EligIA) ou no painel da EligIA, em "Buscar pessoas". A conversa da EligIA também entende perguntas de busca ("quem já trabalhou com advocacia?") e mostra as primeiras pessoas.
+- Procura cada termo e os sinônimos (advocacia acha jurídico, advogado, direito; júnior acha jr; SP acha São Paulo) no nome, cargo, título do LinkedIn, carreira, competências, formação, cidade, comentários das entrevistas e nas indicações. Quem atende mais termos vem primeiro, com o trecho onde achou cada termo.
+- A mesma pessoa em várias vagas aparece uma vez, com um botão para cada vaga (abre a ficha).
+- Roda no servidor, com as mesmas regras de sempre: vaga restrita só para quem pode vê-la, comentários só para quem pode ver comentários, salário e pretensão nunca entram.
+- Gemini gratuito: as regras do Google pedem para não mandar dados pessoais na versão gratuita (pode ser lido por pessoas e usado para treinar). Por isso a IA da EligIA continua esperando a versão paga.
+
 ## v0.48 · 10/12/2026 · Revisão de segurança
 - Conferido e em ordem: login só com conta Google @pscontrata cadastrada e ativa; perfis checados no servidor (quem não pode ver um dado nem recebe); sessão de 14 dias em cookie protegido, só o resumo (hash) no banco; "Ver como" só para Master; pedidos que gravam exigem o cabeçalho da plataforma; limite de tentativas no login e na inscrição.
 - VPS: a plataforma só atende na própria máquina (127.0.0.1) e o HTTPS só na rede privada; o banco não tem porta aberta; firewall ligado (só SSH pela rede privada e ZeroTier).

@@ -17,6 +17,7 @@ import { criarReceptor } from './inscricao-externa.js';
 import { rotasFeedbacks } from './feedbacks.js';
 import { rotasGmail } from './gmail.js';
 import { rotasAgendados } from './agendados.js';
+import { rotasBusca } from './busca.js';
 
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -90,6 +91,7 @@ export async function montarApp(opcoes = {}) {
       await rotasDrive(api, { banco, buscar: opcoes.buscar, renovar: opcoes.renovarDrive, revogar: opcoes.revogarDrive, outroRetorno: gmail.retorno });
       await rotasInscricaoInterna(api, { banco });
       await rotasFeedbacks(api, { banco });
+      await rotasBusca(api, { banco });   // v0.49: busca rápida da EligIA
       await receptor.rotas(api);
       agendados = await rotasAgendados(api, { banco, gmail, log: app.log });
       gmail.ganchos.depoisDeEnviar = agendados.registrarEnvio;

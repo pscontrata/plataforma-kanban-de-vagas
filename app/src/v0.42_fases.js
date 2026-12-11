@@ -32,9 +32,9 @@ FASES.splice(0,FASES.length,
   '<br><b>Falta:</b> importar para o servidor a Recrutei, a plataforma anterior e o histórico do SAM, sem duplicar pessoas (LinkedIn, e-mail, telefone); busca rodando no servidor.',
   'Tela pronta, falta a base','b-neu'],
  ['Fase 7','EligIA dentro do sistema',
-  '<b>Feito:</b> painel fixo com "Seu dia" e conversa (v0.20 e v0.29, ainda sem IA); biblioteca de prompts com a versão vigente do Drive (v0.29 e v0.30).'+
-  '<br><b>Falta:</b> ligar a IA com chave paga (por causa da LGPD), pelo servidor; busca inteligente na base inteira.',
-  'Começou','b-duv'],
+  '<b>Feito:</b> painel fixo com "Seu dia" e conversa (v0.20 e v0.29, ainda sem IA); biblioteca de prompts com a versão vigente do Drive (v0.29 e v0.30); busca rápida no servidor, sem IA e sem custo (v0.49, 10/12): termos separados por vírgula, com sinônimos, no nome, cargo, carreira do LinkedIn, competências, cidade, comentários e indicações, em Pesquisa (EligIA) e no painel da EligIA.'+
+  '<br><b>Falta:</b> decidir a IA paga (Gemini pelo Google Cloud; a versão gratuita não pode receber dados de candidatos), para conversa livre, parecer e a IA ler os primeiros resultados da busca e explicar por que cada pessoa serve. A busca fica completa quando a Fase 6 trouxer Recrutei, plataforma anterior e SAM.',
+  'Em andamento','b-duv'],
  ['Fase 8','Painel de pré-seleção da 1ª lista',
   'Botão na vaga que abre um painel com todas as pessoas de Hunting e Inscrições para filtrar por headline, palavras-chave, tempo de experiência, senioridade, empresa e outros critérios, e mandar as escolhidas em lote para a próxima lista. Como e quando: a definir com o time.',
   'Ideia (em aberto)','b-neu'],
@@ -51,6 +51,7 @@ FASES.splice(0,FASES.length,
 // Próximos passos, em ordem. O primeiro é o que está sendo feito ou o próximo a começar.
 const PROXIMOS42=[
  ['Ajustes do teste da Bela e da Mari (semana de 14/12)','O que elas trouxerem depois de rodar uma vaga inteira. Inclui decidir como o card de quem desistiu aparece no Kanban (hoje: junto dos rejeitados, com a tag vermelha).'],
+ ['Fase 7: IA paga','Gabu vê com a Paola o cartão no projeto PS Contrata Vagas do Google Cloud (cerca de US$ 10 a 20 por mês no uso típico, com alerta de gasto). Até lá a EligIA usa só a busca rápida.'],
  ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar. Combinado com a Gabu: depois do retorno da Bela e da Mari.']];
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
 const DEPOIS42=[
