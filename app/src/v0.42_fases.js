@@ -10,7 +10,7 @@ FASES.splice(0,FASES.length,
  ['Fase 2','Captura de candidatos',
   '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44).'+
-  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46.'+
+  ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46, com o botão Vagas publicadas no Pipeline (v0.47.1).'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
   'Funcionando','b-sim'],
  ['Fase 3','Cadastro e planejamento das vagas',

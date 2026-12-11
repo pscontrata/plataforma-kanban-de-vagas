@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.47.1 · 10/12/2026 · Botão "Vagas publicadas"
+- Pedido da Gabu: no Pipeline de vagas, ao lado de "Extensão LinkedIn", o botão "Vagas publicadas" abre https://trabalhe.pscontrata.com.br/ numa aba nova, com a lista das vagas marcadas para aparecer.
+
 ## v0.47 · 10/12/2026 · Ícone PS na aba do navegador
 - Pedido da Gabu: no lugar do globo da aba aparece o símbolo PS, em azul #006DC7 com as letras em off-white, na plataforma e na página de inscrição.
 - Página de inscrição: descrição escrita em Markdown (ex.: **negrito** e quebras com \) aparece formatada, sem os símbolos. Afetava PS 129.1, 130.1 e 131.
