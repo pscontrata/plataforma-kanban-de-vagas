@@ -479,6 +479,15 @@ h1{color:var(--navy)}
 .tablewrap.h55 .li55 .btn{padding:0 5px;font-size:11px}
 .tablewrap.h55 td.ac55{white-space:nowrap}
 .tablewrap.h55 td.ac55 .btn{padding:2px 7px}
+/* v0.57: feedbacks com cor e filtro */
+.bol57{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex-shrink:0;vertical-align:middle}
+.fbfil57{margin:4px 0 10px}
+.chips57{display:flex;flex-wrap:wrap;gap:6px}
+.chip57{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 10px;font-size:12px;cursor:pointer;color:#5b6470}
+.chip57 b{margin-left:4px;color:#24272B}
+.chip57.on{border-color:var(--blue);background:#EAF3FC;color:#24272B}
+.chip57:not(.on) .bol57{opacity:.45}
+.ann.fb57 .h{display:flex;align-items:center;gap:4px}
 </style></head><body><script>
 // ===== DADOS DO PROTÓTIPO (em memória; recarregar a página volta ao estado inicial) =====
 const HOJE = new Date(); HOJE.setHours(12,0,0,0);
@@ -2228,7 +2237,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.56';
+const APP_VERSAO='v0.57';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -5843,7 +5852,7 @@ FASES.splice(0,FASES.length,
   'Em parte','b-duv'],
  ['Fase 4','Plataforma no ar para o time',
   'Mudança de 02/12: saiu do Apps Script e foi para servidor próprio (VPS), com o código no GitHub.'+
-  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS, com cópia no Drive da conta da PS que publicou o receptor, sem passar por computador de ninguém (v0.46); endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
+  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS, com cópia no Drive da conta da PS que publicou o receptor, sem passar por computador de ninguém (v0.46); endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33), com status coloridos, "Fica para outro momento" e filtro (v0.57, 11/12); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
   '<br><b>Em andamento:</b> Bela e Mari rodando uma vaga inteira cada, a partir de 10/12.'+
   '<br><b>Revisão de segurança (v0.48, 10/12):</b> login, permissões, sessões, portas da VPS e repositório público conferidos e em ordem; o registro do servidor não guarda mais o código que o Google devolve ao conectar Gmail ou Drive; o Apps Script antigo passa a recusar pedidos sem chave.'+
   '<br><b>Chave do Apps Script antigo trocada pela Gabu em 10/12:</b> a chave velha não abre mais nada; os links antigos de inscrição continuam funcionando.',
@@ -6852,6 +6861,44 @@ async function naoAjudou56(id){
     if(foi){m.acoes=(m.acoes||[]).filter(([k])=>k!=='nao56_'+id);m.txt+=' (Guardado em Feedback da plataforma, para melhorar a EligIA. Obrigada!)';}
     render();}
 }
+
+// ===================== v0.57: feedbacks com cor e filtro (pedido da Gabu, 11/12/2026) =====================
+// Em Minha área › Feedback da plataforma, cada feedback ganha uma bolinha com a cor do status e a lista ganha filtro
+// por status (com a contagem) e por texto. Status novo: "Fica para outro momento" (vai ser feito, mas não agora).
+// Cores: Recebido amarelo · Em avaliação laranja · Fica para outro momento azul · Feito verde · Não vamos fazer vermelho.
+// O filtro começa mostrando só o que está em aberto e fica guardado neste navegador. Os status já gravados não mudam.
+const PARA_DEPOIS57='Fica para outro momento';
+if(!ST_FB29.includes(PARA_DEPOIS57))ST_FB29.splice(2,0,PARA_DEPOIS57);
+const COR_FB57={'Recebido':'#D4A72C','Em avaliação':'#E07B24',[PARA_DEPOIS57]:'#5B8DC9','Feito':'#2F7A4E','Não vamos fazer':'#C0392B'};
+const ABERTOS57=['Recebido','Em avaliação',PARA_DEPOIS57];
+const stFb57=f=>ST_FB29.includes(f.status)?f.status:'Recebido';
+function filtroFb57(){if(!S.fbF57){let s=null;try{s=JSON.parse(lsG('kv_fb_filtro57','null'));}catch(e){}
+  S.fbF57=Array.isArray(s)?s.filter(x=>ST_FB29.includes(x)):ABERTOS57.slice();}return S.fbF57;}
+function fbFiltra57(st){const f=filtroFb57();S.fbF57=f.includes(st)?f.filter(x=>x!==st):f.concat(st);lsS('kv_fb_filtro57',JSON.stringify(S.fbF57));render();}
+function fbFiltraTodos57(lista){S.fbF57=lista;lsS('kv_fb_filtro57',JSON.stringify(S.fbF57));render();}
+const bolinha57=st=>`<span class="bol57" style="background:${COR_FB57[st]||'#999'}" title="${esc(st)}"></span>`;
+
+fbBloco29=function(){
+  const master=U().perfil==='Master',todos=CONFIG.feedbacks.filter(f=>master||f.autor===S.user);
+  const sel=filtroFb57(),q=semAc(S.fbQ57||'').toLowerCase();
+  const l=todos.filter(f=>sel.includes(stFb57(f))&&(!q||semAc((f.texto||'')+' '+nomePessoa(f.autor)+' '+(f.resposta||'')).toLowerCase().includes(q)));
+  const n=st=>todos.filter(f=>stFb57(f)===st).length;
+  const chips=ST_FB29.map(st=>`<button class="chip57 ${sel.includes(st)?'on':''}" onclick="fbFiltra57('${st}')">${bolinha57(st)}${esc(st)} <b>${n(st)}</b></button>`).join('');
+  const atalhos=`<button class="btn sm" onclick='fbFiltraTodos57(${JSON.stringify(ABERTOS57)})'>Só os em aberto</button><button class="btn sm" onclick='fbFiltraTodos57(${JSON.stringify(ST_FB29)})'>Todos</button>`;
+  const item=f=>{const i=CONFIG.feedbacks.indexOf(f),st=stFb57(f);
+    return `<div class="ann fb57" style="border-left:3px solid ${COR_FB57[st]}"><div class="h">${bolinha57(st)}<b>${esc(nomePessoa(f.autor))}</b> · ${esc(f.data)}<span class="sp"></span>
+     ${master?`<select class="in" style="max-width:200px;border-color:${COR_FB57[st]}" onchange="CONFIG.feedbacks[${i}].status=this.value;render()">${ST_FB29.map(s=>`<option ${s===st?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="badge b-neu">${bolinha57(st)}${esc(st)}</span>`}</div>
+     ${f.texto?`<pre>${esc(f.texto)}</pre>`:''}${(f.prints||[]).length?`<div class="row" style="flex-wrap:wrap">${f.prints.map(p=>`<a href="${p}" target="_blank" rel="noopener" class="pr29"><img src="${p}" alt="print"></a>`).join('')}</div>`:''}
+     <div class="mini">Resposta: ${esc(f.resposta||'Recebido, vamos avaliar.')}</div></div>`;};
+  return `<div class="panel fb29"><h2>Feedback da plataforma</h2><div class="mini" style="margin-bottom:8px">Conte o que você quer mudar ou o que não funcionou. Pode colar um print (Ctrl+V) aqui ou anexar.</div>
+   <textarea class="in" rows="5" id="fbTxt" placeholder="Ex.: na ficha do candidato, eu queria ver o telefone ao lado do nome" oninput="S.fb29.texto=this.value">${esc(S.fb29.texto)}</textarea>
+   ${S.fb29.prints.length?`<div class="row" style="margin-top:6px;flex-wrap:wrap">${S.fb29.prints.map((p,i)=>`<span class="pr29"><img src="${p}" alt="print ${i+1}"><button class="x" title="Tirar" onclick="S.fb29.prints.splice(${i},1);render()">×</button></span>`).join('')}</div>`:''}
+   <div class="row" style="margin-top:8px"><label class="btn sm">Anexar print<input type="file" accept="image/*" hidden onchange="fbPrint29(this.files[0])"></label><span class="sp"></span><button class="btn pri" onclick="fbEnviar29()">Enviar feedback</button></div>
+   <h3>${master?'Feedbacks do time':'Meus feedbacks'} (${l.length} de ${todos.length})</h3>
+   <div class="fbfil57"><div class="chips57">${chips}</div>
+    <div class="row" style="gap:6px;margin-top:6px"><input class="in" style="flex:1;min-width:180px" placeholder="Procurar no texto ou pelo nome" value="${esc(S.fbQ57||'')}" onchange="S.fbQ57=this.value;render()">${atalhos}</div></div>
+   ${l.map(item).join('')||`<div class="mini" style="margin-top:8px">${todos.length?'Nenhum feedback com esse filtro.':'Nenhum feedback ainda.'}</div>`}</div>`;
+};
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
 if(!carregar())semear();

@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.57 · 11/12/2026 · Feedbacks com cor e filtro
+- Minha área › Feedback da plataforma: cada feedback tem uma bolinha (e a borda) com a cor do status: Recebido amarelo, Em avaliação laranja, Fica para outro momento azul, Feito verde, Não vamos fazer vermelho.
+- Status novo: "Fica para outro momento" (vai ser feito, mas não agora).
+- Filtro por status com a contagem de cada um (clicar liga e desliga), busca no texto ou pelo nome e atalhos "Só os em aberto" e "Todos". Começa mostrando só os em aberto e a escolha fica guardada no navegador.
+
 ## v0.56 · 11/12/2026 · EligIA: Master, Google ocupado e "Não ajudou"
 - "Quem é Master?" e "eu sou a Master" a própria plataforma responde, pela lista de usuários (primeiro nome), sem passar pelo Google.
 - Google ocupado (erro 503): o servidor tenta de novo uma vez sozinho. Se continuar, a EligIA só faz a busca simples quando a frase parece busca (vírgula, "buscar", "quem"…); senão avisa e pede para tentar de novo.

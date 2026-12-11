@@ -248,6 +248,11 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.57 · 11/12/2026 · Feedbacks com cor e filtro
+- Módulo `v0.57_feedback_filtro.js` + `.css`: `fbBloco29` reescrita com o mesmo formulário (mesmo `id="fbTxt"`, então colar print e o rascunho continuam iguais). `ST_FB29` ganha "Fica para outro momento" (só acrescenta; o servidor não restringe os status). `COR_FB57` dá as cores; status fora da lista conta como Recebido só na tela, sem mudar o dado.
+- Filtro em `S.fbF57`, guardado em `kv_fb_filtro57` (preferência de tela, não dado); padrão `ABERTOS57` (Recebido, Em avaliação, Fica para outro momento). Busca em `S.fbQ57`.
+- Motivo: pedido da Gabu em 11/12 (controle dos feedbacks que vão chegar, inclusive os do botão "Não ajudou").
+
 ## v0.56 · 11/12/2026 · EligIA: Master, Google ocupado e "Não ajudou"
 - Módulo `v0.56_eligia_ajustes.js`: `respMaster56` responde antes de tudo (USERS com perfil Master e ativos, `apelido`/primeiro nome, ordem alfabética). `eliBuscar51` embrulhada: quando o prefixo é "Busquei do jeito simples" e `pareceBusca56` é falso, troca a busca por um aviso. `srvApi` embrulhado marca a resposta de `ajuda` (`S.__ajuda56`); o `render` põe `id56`/`perg56` e a ação `nao56_<id>` na mensagem; `eliChip29` embrulhada chama `naoAjudou56`, que usa `fbEnviar29` com `S.fb29` temporário e devolve o rascunho da pessoa depois.
 - Servidor (`ia.js`): status 500+ do Google na 1ª tentativa espera `GEMINI_PAUSA_MS` (padrão 1,2 s) e tenta de novo; na 2ª, erro 502 "O Google está ocupado agora". Teste novo em `ia.test.js` com o Google falso respondendo 503.

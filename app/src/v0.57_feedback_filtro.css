@@ -1,0 +1,9 @@
+/* v0.57: feedbacks com cor e filtro */
+.bol57{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex-shrink:0;vertical-align:middle}
+.fbfil57{margin:4px 0 10px}
+.chips57{display:flex;flex-wrap:wrap;gap:6px}
+.chip57{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 10px;font-size:12px;cursor:pointer;color:#5b6470}
+.chip57 b{margin-left:4px;color:#24272B}
+.chip57.on{border-color:var(--blue);background:#EAF3FC;color:#24272B}
+.chip57:not(.on) .bol57{opacity:.45}
+.ann.fb57 .h{display:flex;align-items:center;gap:4px}
