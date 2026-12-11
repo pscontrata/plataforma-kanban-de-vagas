@@ -78,6 +78,8 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
       catch { throw erroIa(502, 'Não consegui falar com o Google agora. Tente de novo em instantes.'); }
       // modelo trocado ou aposentado pelo Google: procura o Flash-Lite (ou Flash) gratuito mais novo e tenta de novo
       if (r.status === 404 && tentativa === 1 && await escolherModelo(chave)) continue;
+      // Google ocupado (500, 503, 504): tenta mais uma vez, depois de uma pausa curta
+      if (r.status >= 500 && tentativa === 1) { await new Promise(ok => setTimeout(ok, Number(process.env.GEMINI_PAUSA_MS || 1200))); continue; }
       if (r.status === 429) throw erroIa(429, 'O limite gratuito do Gemini acabou por hoje (ou muitas perguntas seguidas). A busca continua funcionando sem ele.');
       if (r.status === 400 || r.status === 401 || r.status === 403) {
         const j = await r.json().catch(() => ({}));
@@ -85,6 +87,7 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
         if (/api key|API_KEY/i.test(msg)) throw erroIa(400, 'A chave do Gemini não foi aceita pelo Google. Confira em Configurações › Integrações.');
         throw erroIa(502, r.status === 403 ? 'O Google recusou o acesso (o AI Studio pode estar bloqueado na conta da PS).' : 'O Gemini recusou a pergunta.');
       }
+      if (r.status >= 500) throw erroIa(502, 'O Google está ocupado agora e o Gemini não respondeu.');
       if (!r.ok) throw erroIa(502, `O Gemini respondeu com erro (${r.status}).`);
       const j = await r.json();
       const txt = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';

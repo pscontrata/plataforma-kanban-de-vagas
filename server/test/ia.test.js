@@ -15,6 +15,7 @@ const CHAVE = 'chaveFicticiaDeTeste_0123456789abcdefghij';   // fictícia (não 
 const enviados = [];
 let resposta = { tipo: 'busca', termos: ['financeiro', 'Goiânia'] };
 let status = 200;
+let ocupado = 0;   // quantas respostas 503 o Google falso dá antes de responder
 let modeloSumiu = false;   // simula o Google sem o modelo antigo (nomes novos como gemini-4-hydrogen)
 const geminiFalso = async (url, op = {}) => {
   enviados.push({ url, headers: op.headers || {}, corpo: op.body ? JSON.parse(op.body) : null });
@@ -24,6 +25,7 @@ const geminiFalso = async (url, op = {}) => {
     { name: 'models/gemini-embedding-2', supportedGenerationMethods: ['embedContent'] },
     { name: 'models/gemini-4-hydrogen-preview-tts', supportedGenerationMethods: ['generateContent'] }] }) };
   if (modeloSumiu && !/hydrogen/.test(url)) return { ok: false, status: 404, json: async () => ({}) };
+  if (ocupado > 0 && /generateContent/.test(url)) { ocupado--; return { ok: false, status: 503, json: async () => ({}) }; }
   if (status !== 200) return { ok: false, status, json: async () => ({ error: { message: status === 400 ? 'API key not valid' : 'x' } }) };
   return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(resposta) }] } }] }) };
 };
@@ -97,4 +99,20 @@ test('ehFragmento: só mensagem curta e que não é pergunta de uso', () => {
   assert.equal(ehFragmento('como eu adiciono a extensão do linkedin?'), false);
   assert.equal(ehFragmento('onde fica?'), false);
   assert.equal(ehFragmento('me diz o tamanho do hunting da vaga de gerente'), false);
+});
+
+test('Google ocupado (503): tenta de novo uma vez; se continuar, avisa sem erro genérico', pular, async () => {
+  const { como } = t;
+  process.env.GEMINI_PAUSA_MS = '5';
+  assert.equal((await como('gabu').post('/api/ia/chave', { chave: 'chaveFicticiaDeTeste_0123456789abcdefghij' })).statusCode, 200);
+  resposta = { tipo: 'ajuda', resposta: 'Em Configurações.' };
+  ocupado = 1;
+  const r1 = await como('bela').post('/api/ia/interpretar', { texto: 'onde mudo o status do hunting?' });
+  assert.equal(r1.statusCode, 200);
+  assert.equal(r1.json().resposta, 'Em Configurações.');
+  ocupado = 2;
+  const r2 = await como('bela').post('/api/ia/interpretar', { texto: 'onde mudo o status do hunting?' });
+  assert.equal(r2.statusCode, 502);
+  assert.match(r2.json().erro, /ocupado/);
+  ocupado = 0;
 });

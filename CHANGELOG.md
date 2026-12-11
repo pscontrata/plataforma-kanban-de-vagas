@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.56 · 11/12/2026 · EligIA: Master, Google ocupado e "Não ajudou"
+- "Quem é Master?" e "eu sou a Master" a própria plataforma responde, pela lista de usuários (primeiro nome), sem passar pelo Google.
+- Google ocupado (erro 503): o servidor tenta de novo uma vez sozinho. Se continuar, a EligIA só faz a busca simples quando a frase parece busca (vírgula, "buscar", "quem"…); senão avisa e pede para tentar de novo.
+- Respostas de dúvida de uso ganham o botão "Não ajudou": a pergunta e a resposta vão para Minha área › Feedback da plataforma, para o guia da EligIA ser melhorado. Um feedback que a pessoa esteja escrevendo não é mexido.
+
 ## v0.55 · 11/12/2026 · Subaba Hunting de volta, em lista
 - A vaga volta a ter a subaba "Hunting", antes de "Inscrições da vaga". Uma pessoa por linha: nome, cargo, empresa, telefone, e-mail, LinkedIn, observações e status, tudo editável direto na linha, sem abrir o card.
 - Mini dash em cima, como o das inscrições: total de hunting, passados para o Kanban, sem resposta ou sem status, declinaram/desistiram/reprovados e com outro status. Cada pessoa conta em um só grupo, então a soma dá o total. Clicar num número filtra a lista.

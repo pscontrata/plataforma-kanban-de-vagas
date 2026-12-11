@@ -248,6 +248,11 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.56 · 11/12/2026 · EligIA: Master, Google ocupado e "Não ajudou"
+- Módulo `v0.56_eligia_ajustes.js`: `respMaster56` responde antes de tudo (USERS com perfil Master e ativos, `apelido`/primeiro nome, ordem alfabética). `eliBuscar51` embrulhada: quando o prefixo é "Busquei do jeito simples" e `pareceBusca56` é falso, troca a busca por um aviso. `srvApi` embrulhado marca a resposta de `ajuda` (`S.__ajuda56`); o `render` põe `id56`/`perg56` e a ação `nao56_<id>` na mensagem; `eliChip29` embrulhada chama `naoAjudou56`, que usa `fbEnviar29` com `S.fb29` temporário e devolve o rascunho da pessoa depois.
+- Servidor (`ia.js`): status 500+ do Google na 1ª tentativa espera `GEMINI_PAUSA_MS` (padrão 1,2 s) e tenta de novo; na 2ª, erro 502 "O Google está ocupado agora". Teste novo em `ia.test.js` com o Google falso respondendo 503.
+- Motivo: teste da Gabu em 11/12 ("e quem é master?" sem resposta; "eu sou a master" virou busca de 28 pessoas depois de um 503) e a pergunta "ela aprende com as respostas?": não aprende sozinha; o "Não ajudou" junta os casos para eu atualizar o guia.
+
 ## v0.55 · 11/12/2026 · Subaba Hunting de volta, em lista
 - Módulo `v0.55_hunting_aba.js` + `.css`. Aba `hunt55` montada como a de inscrições da v0.43 (usa o lugar da "Análise de teste" para o conteúdo) e inserida antes de "Inscrições da vaga". O contador da aba mostra quem está no hunting sem etapa e sem status vermelho.
 - `tHunting55`: mini dash com `grupoHunt55` (kanban = tem etapa; fora = rejeitada ou status vermelho; semresp = sem status ou "sem resposta"/"não respondeu"; outro = o resto). Filtro em `S.hf55`.
