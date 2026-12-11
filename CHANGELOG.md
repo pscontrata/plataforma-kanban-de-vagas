@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.60 · 11/12/2026 · Hunting entregue direto pelo Claude
+- Servidor: `POST /api/hunting/lote` grava uma rodada de hunting (até 100 pessoas) direto na vaga, na lista Hunting, tudo ou nada, sem repetir quem já está na vaga (LinkedIn ou nome + empresa) e sem gravar duas vezes o mesmo lote. `GET /api/hunting/conversao` devolve entregues, avaliados, verdes e taxa por rodada (ou por vaga).
+- As duas rotas só aceitam o token do hunting (`Authorization: Bearer`), que a Master gera, troca ou desliga em Configurações › Integrações. Ele aparece uma vez só e o banco guarda só o hash. O token não abre nenhuma outra rota.
+- Candidato de hunting ganha `rodada`, `procedencia` ("Hunting LinkedIn", "Banco de talentos", "Indicação" ou "SAM"), `capturadoEm` e `loteId`. O `status` entra vazio: é o veredito da recrutadora.
+- Subaba Hunting: tabela "Conversão por rodada" (entregues, avaliados, verdes, taxa); clicar numa rodada filtra a lista e o mini dash.
+
 ## v0.59.1 · 11/12/2026 · Relatório final: aviso mais claro
 - "Falta confirmar" explica que quem está sem status, em "Hunting LinkedIn" ou "Em avaliação" fica fora de "Qualificados e abordados".
 

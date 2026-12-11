@@ -37,10 +37,14 @@ export async function ler(banco, colecao, id) {
 // Grava um registro. versaoEsperada: a versão que a tela tinha quando a pessoa começou a mexer
 // (0 para registro novo). Se alguém gravou antes, lança Conflito com o que está no banco: nada é sobrescrito.
 export async function gravar(banco, colecao, id, dados, versaoEsperada, quem) {
+  return transacao(banco, c => gravarEm(c, colecao, id, dados, versaoEsperada, quem));
+}
+// O mesmo, dentro de uma transação já aberta (c): usado para gravar vários registros juntos, tudo ou nada.
+export async function gravarEm(c, colecao, id, dados, versaoEsperada, quem) {
   const { tabela, extras } = COLECOES[colecao];
   const novo = { ...dados, id };
   const nomesExtras = Object.keys(extras), valoresExtras = nomesExtras.map(k => extras[k](novo));
-  return transacao(banco, async c => {
+  {
     const atual = (await c.query(`select * from ${tabela} where id = $1 for update`, [id])).rows[0];
     const versaoAtual = atual ? atual.versao : 0;
     if (versaoEsperada !== versaoAtual || (atual && atual.excluido_em)) throw new Conflito(linha(atual));
@@ -58,7 +62,7 @@ export async function gravar(banco, colecao, id, dados, versaoEsperada, quem) {
     await c.query(`insert into historico (colecao, registro_id, operacao, versao, antes, depois, quem) values ($1,$2,$3,$4,$5,$6,$7)`,
       [colecao, id, atual ? 'alterar' : 'criar', versao, atual ? atual.dados : null, novo, quem]);
     return { id, versao, dados: novo };
-  });
+  }
 }
 
 // "Excluir" só marca: o registro e todo o histórico continuam no banco.

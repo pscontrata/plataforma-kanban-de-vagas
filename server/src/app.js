@@ -19,6 +19,7 @@ import { rotasGmail } from './gmail.js';
 import { rotasAgendados } from './agendados.js';
 import { rotasBusca } from './busca.js';
 import { rotasIa } from './ia.js';
+import { rotasHunting, rotasHuntingAdmin } from './hunting.js';
 
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
@@ -64,7 +65,8 @@ export async function montarApp(opcoes = {}) {
   // Proteção contra pedidos forjados por outro site: tudo que grava precisa do cabeçalho X-Kanban,
   // que um site de fora não consegue mandar.
   app.addHook('onRequest', async (req, resp) => {
-    if (req.url.startsWith('/api/') && METODOS_QUE_GRAVAM.has(req.method) && req.headers['x-kanban'] !== '1')
+    // /api/hunting/: só por token (Authorization), sem cookie de login, então não precisa do X-Kanban (ver hunting.js)
+    if (req.url.startsWith('/api/') && !req.url.startsWith('/api/hunting/') && METODOS_QUE_GRAVAM.has(req.method) && req.headers['x-kanban'] !== '1')
       return resp.code(403).send({ erro: 'pedido sem o cabeçalho X-Kanban' });
   });
 
@@ -84,6 +86,8 @@ export async function montarApp(opcoes = {}) {
     await app.register(async api => { await rotasLogin(api, { banco }); });
     // Página pública de inscrição da vaga: sem login, com limite de envios por endereço
     await app.register(async api => { await rotasInscricaoPublica(api, { banco }); });
+    // v0.60: entrada da sessão de hunting (Claude), só por token gerado pela Master
+    await app.register(async api => { await rotasHunting(api, { banco }); });
     // Dados: só com login. O contexto (quem é e o que pode) é montado antes de qualquer leitura ou gravação.
     await app.register(async api => {
       api.addHook('onRequest', async req => { req.ctx = await contextoDe(banco, req); });
@@ -93,7 +97,8 @@ export async function montarApp(opcoes = {}) {
       await rotasInscricaoInterna(api, { banco });
       await rotasFeedbacks(api, { banco });
       await rotasBusca(api, { banco });   // v0.49: busca rápida da EligIA
-      await rotasIa(api, { banco, buscar: opcoes.buscarGemini });   // v0.51: Gemini gratuito, só a pergunta (nunca dado de candidato)
+      await rotasIa(api, { banco, buscar: opcoes.buscarGemini });
+      await rotasHuntingAdmin(api, { banco });   // v0.60: Master gera e troca o token do hunting   // v0.51: Gemini gratuito, só a pergunta (nunca dado de candidato)
       await receptor.rotas(api);
       agendados = await rotasAgendados(api, { banco, gmail, log: app.log });
       gmail.ganchos.depoisDeEnviar = agendados.registrarEnvio;
