@@ -67,8 +67,11 @@ export async function gravarEm(c, colecao, id, dados, versaoEsperada, quem) {
 
 // "Excluir" só marca: o registro e todo o histórico continuam no banco.
 export async function excluir(banco, colecao, id, versaoEsperada, quem) {
+  return transacao(banco, c => excluirEm(c, colecao, id, versaoEsperada, quem));
+}
+export async function excluirEm(c, colecao, id, versaoEsperada, quem) {
   const { tabela } = COLECOES[colecao];
-  return transacao(banco, async c => {
+  {
     const atual = (await c.query(`select * from ${tabela} where id = $1 for update`, [id])).rows[0];
     if (!atual || atual.excluido_em || atual.versao !== versaoEsperada) throw new Conflito(linha(atual));
     const versao = atual.versao + 1;
@@ -76,7 +79,7 @@ export async function excluir(banco, colecao, id, versaoEsperada, quem) {
     await c.query(`insert into historico (colecao, registro_id, operacao, versao, antes, depois, quem) values ($1,$2,'excluir',$3,$4,null,$5)`,
       [colecao, id, versao, atual.dados, quem]);
     return { id, versao };
-  });
+  }
 }
 
 // Configurações: um bloco por chave, com a mesma regra de versão.

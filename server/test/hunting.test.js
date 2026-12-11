@@ -50,8 +50,10 @@ test('lote: cria, derruba duplicado, entra no histórico e é idempotente', pula
   const r = await comToken(token, 'POST', '/api/hunting/lote', lote());
   assert.equal(r.statusCode, 200, r.body);
   const j = r.json();
-  assert.equal(j.vagaId, 'v131_sam'); assert.equal(j.criados, 2); assert.equal(j.duplicados, 1);
-  assert.deepEqual(j.duplicados_detalhe, [{ nome: 'Pessoa Dois', motivo: 'linkedin já está na vaga', id: 'c1' }]);
+  assert.equal(j.vagaId, 'v131_sam'); assert.equal(j.criados, 2); assert.equal(j.duplicados, 0); assert.equal(j.revistos, 1);
+  assert.deepEqual(j.revistos_detalhe, [{ nome: 'Pessoa Dois', id: 'c1', rodadaOriginal: null, por: 'linkedin' }]);
+  const c1 = (await t.como('bela').get('/api/candidatos/c1')).json().dados;
+  assert.deepEqual(c1.revistas, [1]); assert.equal(c1.log[0].txt, 'Apareceu também na rodada 1 do hunting (Claude)');
   const c = (await t.como('bela').get(`/api/candidatos/${j.ids[0]}`)).json().dados;
   assert.equal(c.origem, 'rascunho'); assert.equal(c.fonte, 'hunting'); assert.equal(c.procedencia, 'Hunting LinkedIn');
   assert.equal(c.rodada, 1); assert.equal(c.status, ''); assert.equal(c.etapa, null); assert.equal(c.obs, 'C1 de teste');
@@ -61,7 +63,11 @@ test('lote: cria, derruba duplicado, entra no histórico e é idempotente', pula
   const de_novo = (await comToken(token, 'POST', '/api/hunting/lote', lote())).json();
   assert.equal(de_novo.repetido, true); assert.deepEqual(de_novo.ids, j.ids);
   const outro = (await comToken(token, 'POST', '/api/hunting/lote', lote({ loteId: 'ps131-r1-outro' }))).json();
-  assert.equal(outro.criados, 0); assert.equal(outro.duplicados, 3, 'nome + empresa também derruba quem não tem LinkedIn');
+  assert.equal(outro.criados, 0); assert.equal(outro.revistos, 0); assert.equal(outro.duplicados, 3, 'mesma rodada: duplicado (nome + empresa também vale)');
+  assert.match(outro.duplicados_detalhe[0].motivo, /já entregue nesta rodada/);
+  const r2 = (await comToken(token, 'POST', '/api/hunting/lote', lote({ loteId: 'ps131-r2', rodada: 2, itens: [...lote().itens, { nome: 'Pessoa Um', linkedin: 'https://linkedin.com/in/pessoa-um' }] }))).json();
+  assert.equal(r2.criados, 0); assert.equal(r2.revistos, 3, 'rodada nova: reaparição vira revisto'); assert.equal(r2.duplicados, 1);
+  assert.match(r2.duplicados_detalhe[0].motivo, /repetido neste lote/);
 });
 
 test('lote: vaga inexistente, item ruim e limite não gravam nada', pular, async () => {
@@ -75,14 +81,35 @@ test('lote: vaga inexistente, item ruim e limite não gravam nada', pular, async
   assert.equal((await t.banco.query('select count(*)::int n from candidatos')).rows[0].n, antes);
 });
 
+test('desfazer lote: apaga só quem ninguém tocou', pular, async () => {
+  const j = (await comToken(token, 'POST', '/api/hunting/lote', lote({ loteId: 'ps131-r3', rodada: 3, itens: [
+    { nome: 'Nova A', linkedin: 'https://linkedin.com/in/nova-a' }, { nome: 'Nova B', linkedin: 'https://linkedin.com/in/nova-b' },
+    { nome: 'Nova C', linkedin: 'https://linkedin.com/in/nova-c' }, { nome: 'Nova D', linkedin: 'https://linkedin.com/in/nova-d' }] }))).json();
+  const [a, b, c] = j.ids;
+  const ler = async id => (await t.como('bela').get(`/api/candidatos/${id}`)).json();
+  let x = await ler(a); await t.como('bela').put(`/api/candidatos/${a}`, { dados: { ...x.dados, status: 'Acima da faixa' }, versao: x.versao });
+  x = await ler(b); await t.como('bela').put(`/api/candidatos/${b}`, { dados: { ...x.dados, etapa: 'k_e1' }, versao: x.versao });
+  x = await ler(c); await t.como('bela').put(`/api/candidatos/${c}`, { dados: { ...x.dados, telefone: '31 90000-0000' }, versao: x.versao });
+  assert.equal((await comToken(token, 'DELETE', '/api/hunting/lote/nao-existe')).statusCode, 404);
+  const d = (await comToken(token, 'DELETE', '/api/hunting/lote/ps131-r3')).json();
+  assert.equal(d.apagados, 1); assert.equal(d.mantidos, 3);
+  assert.deepEqual(d.mantidos_detalhe.map(m => m.motivo), ['já avaliado (Acima da faixa)', 'já no Kanban', 'alterado por alguém da PS']);
+  assert.equal((await t.como('bela').get(`/api/candidatos/${j.ids[3]}`)).json().excluido, true, 'apagado (só marcado, o histórico fica)');
+  assert.equal((await comToken(token, 'DELETE', '/api/hunting/lote/ps131-r3')).json().repetido, true);
+  for (const id of [a, b, c]) { const y = await ler(id); await t.como('gabu').del(`/api/candidatos/${id}?versao=${y.versao}`); }   // limpa para o próximo teste
+});
+
 test('conversão por rodada e consolidada; trocar o token derruba o anterior', pular, async () => {
   const ids = (await t.banco.query("select id, versao, dados from candidatos where dados->>'rodada' = '1' order by id")).rows;
   await t.como('bela').put(`/api/candidatos/${ids[0].id}`, { dados: { ...ids[0].dados, status: 'Ok' }, versao: ids[0].versao });
   await t.como('bela').put(`/api/candidatos/${ids[1].id}`, { dados: { ...ids[1].dados, status: 'Acima da faixa' }, versao: ids[1].versao });
   const r = (await comToken(token, 'GET', '/api/hunting/conversao?vaga=PS%20131')).json();
-  assert.deepEqual(r, [{ rodada: 1, entregues: 2, avaliados: 2, verdes: 1, taxa: 0.5 }, { rodada: null, entregues: 1, avaliados: 1, verdes: 1, taxa: 1 }]);
+  assert.deepEqual(r, [
+    { rodada: null, rotulo: 'Entrou antes da integração', entregues: 1, avaliados: 1, semVeredito: 0, verdes: 1, revistos: 0, taxaAvaliados: 1, taxaEntregues: 1, taxa: 1 },
+    { rodada: 1, rotulo: 'Rodada 1', entregues: 2, avaliados: 2, semVeredito: 0, verdes: 1, revistos: 1, taxaAvaliados: 0.5, taxaEntregues: 0.5, taxa: 0.5 },
+    { rodada: 2, rotulo: 'Rodada 2', entregues: 0, avaliados: 0, semVeredito: 0, verdes: 0, revistos: 3, taxaAvaliados: null, taxaEntregues: null, taxa: null }]);
   const tudo = (await comToken(token, 'GET', '/api/hunting/conversao')).json();
-  assert.equal(tudo[0].vaga, 'PS 131'); assert.equal(tudo[0].entregues, 3);
+  assert.equal(tudo[0].vaga, 'PS 131'); assert.equal(tudo[0].entregues, 3); assert.equal(tudo[0].integracao.entregues, 2);
   const novo = (await t.como('gabu').post('/api/integracoes/hunting', {})).json().token;
   assert.equal((await comToken(token, 'GET', '/api/hunting/conversao')).statusCode, 401, 'o token antigo parou');
   assert.equal((await comToken(novo, 'GET', '/api/hunting/conversao')).statusCode, 200);

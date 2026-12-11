@@ -7,7 +7,7 @@
 //   Não lê nem grava usuários, configurações, financeiro, e não exclui nada.
 import crypto from 'node:crypto';
 import { transacao } from './banco.js';
-import { gravarEm } from './registros.js';
+import { gravarEm, excluirEm } from './registros.js';
 
 const NOME = 'hunting-token';
 export const SERVICO = { id: 'hunting-claude', nome: 'Hunting (Claude)' };
@@ -16,6 +16,7 @@ const hashDe = t => crypto.createHash('sha256').update(t).digest('hex');
 const FONTES = { 'hunting linkedin': 'hunting', 'banco de talentos': 'hunting', 'sam': 'hunting', 'indicação': 'indicacao', 'indicacao': 'indicacao' };
 const STATUS_PADRAO = [{ nome: 'Ok', cor: 'verde' }];
 const ENCERRADAS = new Set(['finalizada', 'cancelada']);
+export const ROTULO_SEM_RODADA = 'Entrou antes da integração';
 
 // LinkedIn comparável: minúsculas, sem protocolo/www/subdomínio de país, sem parâmetros e sem barra no fim
 export function normLinkedin(u) {
@@ -98,21 +99,33 @@ export async function rotasHunting(app, { banco }) {
         const vagas = await vagasAtivas(c);
         const vaga = acharVaga(vagas, b.vaga);
         if (!vaga) { const e = new Error('vaga'); e.vagaNaoAchada = true; e.abertas = abertas(vagas); throw e; }
-        const existentes = (await c.query('select id, dados from candidatos where vaga_id = $1 and excluido_em is null', [vaga.id])).rows;
-        const porLi = new Map(), porNome = new Map();
+        const existentes = (await c.query('select id, versao, dados from candidatos where vaga_id = $1 and excluido_em is null', [vaga.id])).rows;
+        const porLi = new Map(), porNome = new Map(), nesteLote = new Set();
         for (const x of existentes) {
-          const l = normLinkedin(x.dados.linkedin); if (l) porLi.set(l, x.id);
-          porNome.set(chaveNomeEmpresa(x.dados.nome, x.dados.empresa), x.id);
+          const l = normLinkedin(x.dados.linkedin); if (l) porLi.set(l, x);
+          porNome.set(chaveNomeEmpresa(x.dados.nome, x.dados.empresa), x);
         }
         const ordMax = Number((await c.query(`select coalesce(max((dados->>'ord')::numeric), 0) as m from candidatos where dados->>'ord' ~ '^[0-9.]+$'`)).rows[0].m) || 0;
         const agora = new Date(), base = agora.getTime().toString(36) + crypto.randomBytes(2).toString('hex');
         const logLote = `Rodada ${rodada} · entregue pelo hunting (Claude) em ${dataBR(agora)}` + (texto(b.obs, 500) ? ` · ${texto(b.obs, 500)}` : '');
-        const ids = [], duplicados = [];
+        const ids = [], duplicados = [], revistos = [];
         let n = 0;
         for (const it of itens) {
           const nome = texto(it.nome, 200), empresa = texto(it.empresa, 200), li = texto(it.linkedin, 500), nl = normLinkedin(li);
-          const dup = nl ? porLi.get(nl) : porNome.get(chaveNomeEmpresa(nome, empresa));
-          if (dup) { duplicados.push({ nome, motivo: nl ? 'linkedin já está na vaga' : 'nome e empresa já estão na vaga', id: dup }); continue; }
+          const ja = nl ? porLi.get(nl) : porNome.get(chaveNomeEmpresa(nome, empresa));
+          if (ja) {
+            const por = nl ? 'linkedin' : 'nome e empresa';
+            // duplicado: repetido no próprio lote ou já entregue nesta mesma rodada. Revisto: já estava na vaga e reapareceu numa rodada nova.
+            if (nesteLote.has(ja.id)) { duplicados.push({ nome, motivo: `${por} repetido neste lote`, id: ja.id }); continue; }
+            const revs = Array.isArray(ja.dados.revistas) ? ja.dados.revistas : [];
+            if (ja.dados.rodada === rodada || revs.includes(rodada)) { duplicados.push({ nome, motivo: `${por} já entregue nesta rodada`, id: ja.id }); continue; }
+            const dados = { ...ja.dados, revistas: [...revs, rodada].sort((x, y) => x - y),
+              log: [{ data: agoraBR(agora), txt: `Apareceu também na rodada ${rodada} do hunting (Claude)` }, ...(Array.isArray(ja.dados.log) ? ja.dados.log : [])] };
+            const g = await gravarEm(c, 'candidatos', ja.id, dados, ja.versao, SERVICO.id);
+            Object.assign(ja, { versao: g.versao, dados: g.dados }); nesteLote.add(ja.id);
+            revistos.push({ nome, id: ja.id, rodadaOriginal: Number.isInteger(ja.dados.rodada) ? ja.dados.rodada : null, por });
+            continue;
+          }
           const id = `h${base}${(n++).toString(36).padStart(2, '0')}`;
           const dados = {
             id, vagaId: vaga.id, nome, cargo: texto(it.cargo, 200), empresa, cidade: texto(it.cidade, 200), linkedin: li,
@@ -124,9 +137,11 @@ export async function rotasHunting(app, { banco }) {
           };
           await gravarEm(c, 'candidatos', id, dados, 0, SERVICO.id);
           ids.push(id);
-          if (nl) porLi.set(nl, id); porNome.set(chaveNomeEmpresa(nome, empresa), id);   // repetido dentro do próprio lote
+          const reg = { id, versao: 1, dados }; nesteLote.add(id);
+          if (nl) porLi.set(nl, reg); porNome.set(chaveNomeEmpresa(nome, empresa), reg);   // repetido dentro do próprio lote
         }
-        const resultado = { vagaId: vaga.id, vaga: codigoTxt(vaga.dados), rodada, criados: ids.length, duplicados: duplicados.length, ids, duplicados_detalhe: duplicados };
+        const resultado = { vagaId: vaga.id, vaga: codigoTxt(vaga.dados), rodada, criados: ids.length, revistos: revistos.length, duplicados: duplicados.length,
+          ids, revistos_detalhe: revistos, duplicados_detalhe: duplicados };
         await c.query('insert into hunting_lotes (lote_id, vaga_id, resultado, criado_por) values ($1,$2,$3,$4)', [loteId, vaga.id, resultado, SERVICO.id]);
         return resultado;
       });
@@ -137,16 +152,48 @@ export async function rotasHunting(app, { banco }) {
     }
   });
 
+  // Desfazer um lote: apaga só quem o lote criou e ninguém tocou (sem status, fora do Kanban e sem alteração de outra pessoa).
+  // Apagar é marcar: o registro e o histórico continuam no banco. A anotação "apareceu também na rodada N" dos revistos fica.
+  app.delete('/api/hunting/lote/:loteId', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, resp) => {
+    const loteId = texto(req.params.loteId, 120);
+    const r = await transacao(banco, async c => {
+      const row = (await c.query('select resultado from hunting_lotes where lote_id = $1 for update', [loteId])).rows[0];
+      if (!row) return null;
+      if (row.resultado.desfeito) return { ...row.resultado.desfeito, repetido: true };
+      let apagados = 0; const mantidos = [];
+      for (const id of row.resultado.ids || []) {
+        const x = (await c.query('select versao, dados, excluido_em from candidatos where id = $1 for update', [id])).rows[0];
+        if (!x || x.excluido_em) { mantidos.push({ id, nome: x?.dados?.nome || '', motivo: 'já tinha sido apagado' }); continue; }
+        const d = x.dados;
+        if (d.etapa) { mantidos.push({ id, nome: d.nome, motivo: 'já no Kanban' }); continue; }
+        if (String(d.status || '').trim()) { mantidos.push({ id, nome: d.nome, motivo: `já avaliado (${d.status})` }); continue; }
+        const outro = (await c.query('select 1 from historico where colecao = $1 and registro_id = $2 and quem <> $3 limit 1', ['candidatos', id, SERVICO.id])).rows[0];
+        if (outro) { mantidos.push({ id, nome: d.nome, motivo: 'alterado por alguém da PS' }); continue; }
+        await excluirEm(c, 'candidatos', id, x.versao, SERVICO.id);
+        apagados++;
+      }
+      const desfeito = { loteId, vaga: row.resultado.vaga, rodada: row.resultado.rodada, apagados, mantidos: mantidos.length, mantidos_detalhe: mantidos, em: new Date().toISOString() };
+      await c.query('update hunting_lotes set resultado = $2 where lote_id = $1', [loteId, { ...row.resultado, desfeito }]);
+      return desfeito;
+    });
+    if (!r) return resp.code(404).send({ erro: 'lote não encontrado', loteId });
+    return r;
+  });
+
   // Conversão por rodada: entregues, avaliados (status preenchido ou já no Kanban), verdes (status verde ou já no Kanban)
   app.get('/api/hunting/conversao', async (req, resp) => {
     const vagas = await vagasAtivas(banco);
     const cfg = (await banco.query("select dados from configuracoes where chave = 'statusRascunho'")).rows[0]?.dados;
     const verdes = new Set((Array.isArray(cfg) ? cfg : STATUS_PADRAO).filter(s => s && s.cor === 'verde').map(s => semAcento(s.nome)));
-    const conta = lista => {
+    const tx = (a, b) => (b ? Math.round(a / b * 1000) / 1000 : null);
+    // taxaAvaliados = verdes / avaliados (qualidade do recorte); taxaEntregues = verdes / entregues.
+    // A diferença vem de semVeredito (entregues ainda sem status): é o passivo da recrutadora. "taxa" = taxaAvaliados (compatibilidade).
+    const conta = (lista, revistos = 0) => {
       const entregues = lista.length;
       const avaliados = lista.filter(d => d.etapa || String(d.status || '').trim()).length;
       const v = lista.filter(d => d.etapa || verdes.has(semAcento(d.status))).length;
-      return { entregues, avaliados, verdes: v, taxa: entregues ? Math.round(v / entregues * 1000) / 1000 : 0 };
+      return { entregues, avaliados, semVeredito: entregues - avaliados, verdes: v, revistos,
+        taxaAvaliados: tx(v, avaliados), taxaEntregues: tx(v, entregues), taxa: tx(v, avaliados) };
     };
     const huntingDa = async vagaId => (await banco.query(`select dados from candidatos where vaga_id = $1 and excluido_em is null and dados->>'origem' = 'rascunho'`, [vagaId])).rows.map(r => r.dados);
     if (req.query.vaga) {
@@ -154,12 +201,18 @@ export async function rotasHunting(app, { banco }) {
       if (!vaga) return resp.code(404).send({ erro: 'vaga não encontrada', vaga: texto(req.query.vaga, 60), vagasAbertas: abertas(vagas) });
       const lista = await huntingDa(vaga.id), rodadas = new Map();
       for (const d of lista) { const k = Number.isInteger(d.rodada) ? d.rodada : null; if (!rodadas.has(k)) rodadas.set(k, []); rodadas.get(k).push(d); }
-      return [...rodadas.entries()].sort((a, b) => (a[0] ?? 1e9) - (b[0] ?? 1e9)).map(([rodada, l]) => ({ rodada, ...conta(l) }));
+      // revistos da rodada N: quem já estava na vaga e reapareceu na rodada N (não conta como entregue de novo)
+      const rev = k => lista.filter(d => Array.isArray(d.revistas) && d.revistas.includes(k)).length;
+      for (const d of lista) for (const k of (Array.isArray(d.revistas) ? d.revistas : [])) if (!rodadas.has(k)) rodadas.set(k, []);
+      return [...rodadas.entries()].sort((a, b) => (a[0] ?? -1) - (b[0] ?? -1))
+        .map(([rodada, l]) => ({ rodada, rotulo: rodada == null ? ROTULO_SEM_RODADA : `Rodada ${rodada}`, ...conta(l, rodada == null ? 0 : rev(rodada)) }));
     }
     const out = [];
     for (const v of vagas) {
       const lista = await huntingDa(v.id);
-      if (lista.length) out.push({ vaga: codigoTxt(v.dados), vagaId: v.id, titulo: v.dados.titulo || '', ...conta(lista) });
+      const daIntegracao = lista.filter(d => Number.isInteger(d.rodada));
+      if (lista.length) out.push({ vaga: codigoTxt(v.dados), vagaId: v.id, titulo: v.dados.titulo || '', ...conta(lista),
+        integracao: conta(daIntegracao, lista.reduce((a, d) => a + (Array.isArray(d.revistas) ? d.revistas.length : 0), 0)) });
     }
     return out.sort((a, b) => a.vaga.localeCompare(b.vaga, 'pt', { numeric: true }));
   });

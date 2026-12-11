@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.61 · 11/12/2026 · Hunting pelo Claude: desfazer lote, revistos e duas taxas
+- `DELETE /api/hunting/lote/<loteId>` desfaz um lote: apaga só quem o lote criou e ninguém da PS tocou (sem status, fora do Kanban e sem alteração de outra pessoa). Devolve apagados, mantidos e o motivo de cada um que ficou. Apagar continua sendo só marcar.
+- Revistos: quem já estava na vaga e reaparece numa rodada nova não é criado de novo; ganha no histórico "Apareceu também na rodada N" e conta como revisto da rodada (sinal de recorte esgotado). Duplicado fica só para repetido no próprio lote ou na mesma rodada.
+- Conversão: cada linha tem `rotulo` (a sem rodada é "Entrou antes da integração"), `semVeredito`, `revistos`, `taxaAvaliados` e `taxaEntregues`. Na subaba Hunting, a tabela mostra as colunas com nome e as duas taxas.
+- Selo único no card: "Hunting PS · R4", com a procedência (Hunting LinkedIn, Banco de talentos, SAM) na dica.
+
 ## v0.60 · 11/12/2026 · Hunting entregue direto pelo Claude
 - Servidor: `POST /api/hunting/lote` grava uma rodada de hunting (até 100 pessoas) direto na vaga, na lista Hunting, tudo ou nada, sem repetir quem já está na vaga (LinkedIn ou nome + empresa) e sem gravar duas vezes o mesmo lote. `GET /api/hunting/conversao` devolve entregues, avaliados, verdes e taxa por rodada (ou por vaga).
 - As duas rotas só aceitam o token do hunting (`Authorization: Bearer`), que a Master gera, troca ou desliga em Configurações › Integrações. Ele aparece uma vez só e o banco guarda só o hash. O token não abre nenhuma outra rota.
