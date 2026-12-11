@@ -454,6 +454,31 @@ h1{color:var(--navy)}
 .eli .eh .eliUso54{font-size:11px;color:#5b6470;background:#eef4fb;border-radius:10px;padding:2px 8px;white-space:nowrap}
 .eli .eh .eliUso54.perto{color:#8a5a00;background:#fff4dc}
 .eli .eh .seg{flex-shrink:0}
+/* v0.55: card achatado da lista Hunting no Kanban */
+.ccard.hc55{padding:6px 9px;margin-bottom:6px}
+.ccard.hc55 .tags40{margin-bottom:3px}
+.ccard.hc55 .nm55{display:flex;align-items:center;gap:5px;font-size:12.5px;min-width:0}
+.ccard.hc55 .nm55 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard.hc55 .nm55 svg{flex-shrink:0;width:13px;height:13px}
+.ccard.hc55 .nm55 .badge{font-size:9.5px;padding:1px 6px;flex-shrink:0}
+.ccard.hc55 .sub55{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard.hc55 .st55{display:flex;align-items:center;gap:6px;margin-top:4px}
+.ccard.hc55 .st55 select{flex:1;min-width:0;font-size:11px;padding:2px 6px;height:24px}
+.ccard.hc55 .semtel55{font-size:10.5px;color:#A12A1F;white-space:nowrap}
+/* v0.55: lista da subaba Hunting */
+.tablewrap.h55{max-height:calc(100vh - 330px)}
+.tablewrap.h55 table.t{table-layout:fixed;width:100%;font-size:12px}
+.tablewrap.h55 thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line)}
+.tablewrap.h55 td{padding:4px 5px;vertical-align:top}
+.tablewrap.h55 td input.in,.tablewrap.h55 td select.in{width:100%;min-width:0;font-size:12px;padding:4px 6px;border:1px solid transparent;background:transparent;text-overflow:ellipsis}
+.tablewrap.h55 td input.in:hover,.tablewrap.h55 td select.in{border-color:var(--line)}
+.tablewrap.h55 td input.in:focus{border-color:var(--blue);background:#fff}
+.tablewrap.h55 td input[type=checkbox]{margin-top:7px}
+.tablewrap.h55 .li55{display:flex;align-items:center;gap:4px;padding-top:4px}
+.tablewrap.h55 .li55 a{white-space:nowrap}
+.tablewrap.h55 .li55 .btn{padding:0 5px;font-size:11px}
+.tablewrap.h55 td.ac55{white-space:nowrap}
+.tablewrap.h55 td.ac55 .btn{padding:2px 7px}
 </style></head><body><script>
 // ===== DADOS DO PROTÓTIPO (em memória; recarregar a página volta ao estado inicial) =====
 const HOJE = new Date(); HOJE.setHours(12,0,0,0);
@@ -2203,7 +2228,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.54';
+const APP_VERSAO='v0.55';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -5807,7 +5832,7 @@ FASES.splice(0,FASES.length,
   'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador. Depois: status do hunting no card em todas as etapas do Kanban, separando desistência do candidato (tag vermelha, sem retorno) de reprovação da PS (rejeição com retorno) (v0.45).',
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
-  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); prompts lidos do Google Drive pelo servidor (v0.30).'+
+  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44).'+
   ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46, com o botão Vagas publicadas no Pipeline (v0.47.1).'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
@@ -6651,6 +6676,106 @@ function escolher53(id,falou,pergunta){
       h=h.replace('<b>EligIA</b><span class="sp"></span>',`<b>EligIA</b><span class="eliUso54${perto?' perto':''}" title="${n} de ${lim} perguntas do time ao Gemini gratuito hoje. Quando acaba, a busca continua sem ele e o contador volta a zero no dia seguinte.">Gemini ${n}/${lim}</span><span class="sp"></span>`);}
     return h;};
   const _g=painelGemini51;painelGemini51=function(){return _g.apply(this,arguments).replace('Cole aqui a chave (começa com AIza…)','Cole aqui a chave copiada do AI Studio');};
+})();
+
+// ===================== v0.55: subaba "Hunting" de volta (pedido da Gabu, 11/12/2026) =====================
+// - A lista de hunting volta como subaba da vaga, antes de "Inscrições da vaga": uma pessoa por linha, com status,
+//   LinkedIn, nome, e-mail, empresa, cargo, telefone e observações editáveis direto na linha, sem abrir o card
+//   (é a mesma tabela que abria pelo botão "Tabela" do Kanban).
+// - Em cima, um mini dash como o das inscrições: total, passados para o Kanban, sem resposta ou sem status,
+//   declinaram/desistiram/reprovados ainda no hunting e com outro status. Clicar num número filtra a lista.
+// - O Kanban continua com a lista Hunting: são as mesmas pessoas e os mesmos dados (nada é copiado). O card dessa
+//   lista ficou achatado: nome, origem, cargo e empresa numa linha e o status embaixo.
+// Nada muda nos dados: hunting continua sendo origem 'rascunho', como sempre foi.
+const ehHunt55=c=>c.origem==='rascunho';
+const semResp55=c=>!c.status||/sem resposta|n[aã]o respond/i.test(c.status);
+const declinou55=c=>!!c.rej||stCor(c.status)==='vermelho';
+// em que quadradinho do mini dash a pessoa conta (cada uma conta em um só, para a soma bater com o total)
+const grupoHunt55=c=>c.etapa?'kanban':declinou55(c)?'fora':semResp55(c)?'semresp':'outro';
+S.hf55=S.hf55||'todos';
+
+function tHunting55(v,cs){
+  const h=cs.filter(ehHunt55),n=k=>k==='todos'?h.length:h.filter(c=>grupoHunt55(c)===k).length;
+  const k=(id,l,t)=>`<div class="kpi f ${S.hf55===id?'on':''}" title="${t}" onclick="S.hf55='${id}';render()"><div class="v">${n(id)}</div><div class="l">${l}</div></div>`;
+  const lst=S.hf55==='todos'?h:h.filter(c=>grupoHunt55(c)===S.hf55);
+  return `<div class="kpis hunt55">${k('todos','Total de hunting','Todas as pessoas do hunting desta vaga, inclusive as que já foram para o Kanban')}
+    ${k('kanban','Passados para o Kanban','Já estão numa etapa do Kanban')}
+    ${k('semresp','Sem resposta ou sem status','Ainda no hunting, com status "Sem resposta do candidato" ou sem status')}
+    ${k('fora','Declinaram, desistiram ou reprovados','Ainda no hunting, com status vermelho (não segue) ou rejeitadas')}
+    ${k('outro','Com outro status','Ainda no hunting, com outro status (ex.: em avaliação)')}</div>
+  ${S.hf55!=='todos'?`<div class="mini" style="margin:-4px 0 8px">Mostrando só um grupo. <a href="#" onclick="S.hf55='todos';render();return false">Ver todos</a></div>`:''}
+  ${lista55(v,lst)}`;
+}
+
+// Lista: as colunas que mais se mexem primeiro, cabendo na tela (salário e pretensão ficam no card da pessoa). Cada campo grava ao sair dele (como a tabela antiga).
+function lista55(v,todos){
+  const q=semAc(S.rf.q||'');
+  const lst=todos.filter(c=>(!q||semAc(c.nome||'').includes(q))&&(!S.rf.st||c.status===S.rf.st||(S.rf.st==='__sem'&&!c.status))).sort((a,b)=>(b.ord||0)-(a.ord||0));
+  const marcaveis=lst.filter(c=>!c.etapa).map(c=>c.id),todosMarc=marcaveis.length&&marcaveis.every(id=>S.sel.has(id));
+  const stOpts=c=>`<option value="">Sem status</option>`+CONFIG.statusRascunho.map(s=>`<option ${s.nome===c.status?'selected':''}>${esc(s.nome)}</option>`).join('')+(c.status&&!CONFIG.statusRascunho.some(s=>s.nome===c.status)?`<option selected>${esc(c.status)}</option>`:'');
+  const inp=(c,k,ph)=>`<input class="in" value="${esc(c[k]||'')}" placeholder="${ph}" title="${esc(c[k]||'')}" onchange="editC('${c.id}','${k}',this.value)">`;
+  const li=c=>c.linkedin?`<div class="li55"><a href="${esc(c.linkedin)}" target="_blank" rel="noopener" title="${esc(c.linkedin)}">${IC.li} perfil</a><button class="btn sm" title="Trocar o link" onclick="S.liEd55='${c.id}';render()">✎</button></div>`:'';
+  const linha=c=>{const cor=stCor(c.status);
+    return `<tr class="st-${cor}">
+    <td>${c.etapa?'':`<input type="checkbox" ${S.sel.has(c.id)?'checked':''} onchange="selTog('${c.id}',this.checked)">`}</td>
+    <td>${inp(c,'nome','nome')}</td><td>${inp(c,'cargo','cargo')}</td><td>${inp(c,'empresa','empresa')}</td>
+    <td>${inp(c,'telefone','+ telefone')}${!temTel(c)&&!c.etapa&&CONFIG.exigirTelefone?'<div class="mini" style="color:#A12A1F">falta telefone</div>':''}</td>
+    <td>${inp(c,'email','+ e-mail')}</td>
+    <td>${c.linkedin&&S.liEd55!==c.id?li(c):inp(c,'linkedin','+ link')}</td>
+    <td>${inp(c,'obs','+ observação')}</td>
+    <td><select class="in" style="${cor?'border-color:'+COR_HST[cor]:''}" onchange="editC('${c.id}','status',this.value)">${stOpts(c)}</select>
+     ${c.etapa?`<div class="mini">No Kanban: <b>${esc(nomeEtapaC(c))}</b></div>`:''}</td>
+    <td class="ac55"><button class="btn sm" onclick="abrirCand('${c.id}')">Abrir</button><button class="btn sm red" title="Excluir linha" onclick="excluirCand('${c.id}')">×</button></td></tr>`;};
+  return `<div class="row" style="margin-bottom:10px;flex-wrap:wrap;gap:6px"><input class="in" placeholder="Filtrar por nome" value="${esc(S.rf.q||'')}" onchange="S.rf.q=this.value;render()">
+   <select class="in" onchange="S.rf.st=this.value;render()"><option value="">Todos os status</option><option value="__sem" ${S.rf.st==='__sem'?'selected':''}>Sem status</option>${CONFIG.statusRascunho.map(s=>`<option ${s.nome===S.rf.st?'selected':''}>${esc(s.nome)}</option>`).join('')}</select>
+   <span class="mini">${lst.length} pessoa(s) · mais recentes em cima</span><span class="sp"></span>
+   <button class="btn" onclick="csvRasc('${v.id}')">Baixar planilha</button>
+   <button class="btn" onclick="addLinha('${v.id}')">+ Adicionar linha</button>
+   <button class="btn dk" onclick="abrirExtensao('${v.id}')">${IC.li} Adicionar pelo LinkedIn</button>
+   <button class="btn pri" onclick="moverSelecionados('${v.id}')">Mover marcados para o Kanban <span id="nsel">${S.sel.size?'('+S.sel.size+')':''}</span></button></div>
+  <div class="tablewrap h55"><table class="t"><colgroup><col style="width:30px"><col style="width:12%"><col style="width:12%"><col style="width:8%"><col style="width:12%"><col style="width:13%"><col style="width:8%"><col><col style="width:14%"><col style="width:84px"></colgroup>
+   <thead><tr><th><input type="checkbox" title="Marcar todos" ${todosMarc?'checked':''} onchange="selTodos(this.checked,'${marcaveis.join(',')}')"></th><th>Nome</th><th>Cargo</th><th>Empresa</th><th>Telefone</th><th>E-mail</th><th>LinkedIn</th><th>Observações</th><th>Status</th><th></th></tr></thead>
+   <tbody>${lst.map(linha).join('')||`<tr><td colspan="12" class="empty">${todos.length?'Ninguém com esse filtro.':'Ninguém no hunting ainda. Use "Adicionar pelo LinkedIn" ou "+ Adicionar linha".'}</td></tr>`}</tbody></table></div>
+  <div class="note">Clique no campo para escrever; grava quando você sai dele. Escolher o status <b>${esc(ST_MOVE)}</b> já manda a pessoa para o Kanban. ${CONFIG.exigirTelefone?'Sem telefone, o sistema pergunta antes (dá para abrir exceção).':'Telefone não é exigido (regra desligada).'} Cores: verde = seguiu · amarelo = pendente · vermelho = não segue.</div>`;
+}
+
+(function(){
+  // Subaba nova, antes de "Inscrições da vaga". Mesmo jeito da v0.43: usa o lugar da aba de teste para o conteúdo.
+  const _vVaga=vVaga;
+  vVaga=function(){
+    const v=vagaById(S.vagaId),pc=P('candidatos');
+    if(!v)return _vVaga();
+    if(S.tab==='hunt55'&&!pc)S.tab='detalhes';
+    const em=S.tab==='hunt55',tt=tTeste;let h;
+    if(em){S.tab='teste';tTeste=tHunting55;}
+    try{h=_vVaga();}finally{if(em){tTeste=tt;S.tab='hunt55';}}
+    if(em)h=h.replace(`<button class="on" onclick="S.tab='teste';render()">`,`<button class="" onclick="S.tab='teste';render()">`);
+    const n=CANDS.filter(c=>c.vagaId===v.id&&ehHunt55(c)&&!c.etapa&&!declinou55(c)).length;
+    const btn=`<button class="${em?'on':''}" ${pc?`onclick="S.tab='hunt55';render()"`:'disabled title="Seu perfil não vê candidatos"'} title="Pessoas no hunting que ainda não foram para o Kanban nem saíram">Hunting (${n})</button>`;
+    let i=h.indexOf('>Inscrições da vaga');if(i<0)i=h.indexOf('>Kanban de candidatos');
+    const j=i<0?-1:h.lastIndexOf('<button',i);
+    return j<0?h:h.slice(0,j)+btn+h.slice(j);
+  };
+
+  // Kanban: o botão "Tabela" da lista Hunting leva para a subaba
+  const _tk=tKanban;
+  tKanban=function(v,cs){return _tk(v,cs).replace(`onclick="abrirTabelaEntrada('${v.id}')">Tabela</button>`,`onclick="S.tab='hunt55';render()" title="Abre a subaba Hunting, com a lista para editar">Ver em lista</button>`);};
+
+  // Card achatado da lista Hunting no Kanban (só nessa lista; as etapas seguintes continuam iguais)
+  cardEntrada=function(c){
+    const cor=stCor(c.status),fora=entradaFora(c);
+    const ops=`<option value="">Status</option>`+CONFIG.statusRascunho.map(s=>`<option ${s.nome===c.status?'selected':''}>${esc(s.nome)}</option>`).join('')+(c.status&&!CONFIG.statusRascunho.some(s=>s.nome===c.status)?`<option selected>${esc(c.status)}</option>`:'');
+    const sub=[c.cargo,c.empresa].filter(Boolean).map(esc).join(' · ');
+    const tag=typeof tagCard40==='function'?tagCard40(c):'';
+    const semTel=!temTel(c)&&CONFIG.exigirTelefone;
+    return `<div class="ccard hc55 ${fora?'fora ':''}${c.rej?'rej':''}" style="border-left:4px solid ${cor?COR_HST[cor]:'#D5D2C8'}" ${c.rej?'':'draggable="true"'} data-cand="${c.id}" onclick="abrirCand('${c.id}')">
+     ${tag?`<div class="tags40">${tag}</div>`:''}
+     <div class="nm55"><b>${esc(c.nome||'(sem nome)')}</b>${c.linkedin?IC.li:''}<span class="sp"></span>${badgeFonte(c)}</div>
+     ${sub?`<div class="sub55" title="${sub}">${sub}</div>`:''}
+     <div class="st55" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()">
+      <select class="in" style="${cor?'border-color:'+COR_HST[cor]+';':''}" onchange="stEntrada('${c.id}',this.value)">${ops}</select>
+      ${semTel?'<span class="semtel55" title="Falta telefone">sem tel.</span>':''}</div></div>`;
+  };
 })();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial

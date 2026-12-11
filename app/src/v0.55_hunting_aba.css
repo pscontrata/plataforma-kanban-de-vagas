@@ -1,0 +1,25 @@
+/* v0.55: card achatado da lista Hunting no Kanban */
+.ccard.hc55{padding:6px 9px;margin-bottom:6px}
+.ccard.hc55 .tags40{margin-bottom:3px}
+.ccard.hc55 .nm55{display:flex;align-items:center;gap:5px;font-size:12.5px;min-width:0}
+.ccard.hc55 .nm55 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard.hc55 .nm55 svg{flex-shrink:0;width:13px;height:13px}
+.ccard.hc55 .nm55 .badge{font-size:9.5px;padding:1px 6px;flex-shrink:0}
+.ccard.hc55 .sub55{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard.hc55 .st55{display:flex;align-items:center;gap:6px;margin-top:4px}
+.ccard.hc55 .st55 select{flex:1;min-width:0;font-size:11px;padding:2px 6px;height:24px}
+.ccard.hc55 .semtel55{font-size:10.5px;color:#A12A1F;white-space:nowrap}
+/* v0.55: lista da subaba Hunting */
+.tablewrap.h55{max-height:calc(100vh - 330px)}
+.tablewrap.h55 table.t{table-layout:fixed;width:100%;font-size:12px}
+.tablewrap.h55 thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line)}
+.tablewrap.h55 td{padding:4px 5px;vertical-align:top}
+.tablewrap.h55 td input.in,.tablewrap.h55 td select.in{width:100%;min-width:0;font-size:12px;padding:4px 6px;border:1px solid transparent;background:transparent;text-overflow:ellipsis}
+.tablewrap.h55 td input.in:hover,.tablewrap.h55 td select.in{border-color:var(--line)}
+.tablewrap.h55 td input.in:focus{border-color:var(--blue);background:#fff}
+.tablewrap.h55 td input[type=checkbox]{margin-top:7px}
+.tablewrap.h55 .li55{display:flex;align-items:center;gap:4px;padding-top:4px}
+.tablewrap.h55 .li55 a{white-space:nowrap}
+.tablewrap.h55 .li55 .btn{padding:0 5px;font-size:11px}
+.tablewrap.h55 td.ac55{white-space:nowrap}
+.tablewrap.h55 td.ac55 .btn{padding:2px 7px}

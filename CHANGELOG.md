@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.55 · 11/12/2026 · Subaba Hunting de volta, em lista
+- A vaga volta a ter a subaba "Hunting", antes de "Inscrições da vaga". Uma pessoa por linha: nome, cargo, empresa, telefone, e-mail, LinkedIn, observações e status, tudo editável direto na linha, sem abrir o card.
+- Mini dash em cima, como o das inscrições: total de hunting, passados para o Kanban, sem resposta ou sem status, declinaram/desistiram/reprovados e com outro status. Cada pessoa conta em um só grupo, então a soma dá o total. Clicar num número filtra a lista.
+- O Kanban continua com a lista Hunting: são as mesmas pessoas e os mesmos dados. O botão "Tabela" virou "Ver em lista" e leva para a subaba.
+- O card da lista Hunting no Kanban ficou achatado (mais ou menos metade da altura): nome, LinkedIn e origem na 1ª linha, cargo e empresa na 2ª, status na 3ª. As outras etapas do Kanban não mudaram.
+
 ## v0.54 · 11/12/2026 · Contador do Gemini na EligIA; dúvidas de uso da plataforma
 - Topo do painel da EligIA, ao lado do título, para todo mundo: "Gemini X/200" (perguntas do time ao Gemini gratuito hoje; o detalhe aparece ao passar o mouse). Fica amarelo a partir de 80%.
 - Teste da Gabu: "como eu adiciono a extensão do LinkedIn?" foi respondida com a contagem da vaga perguntada antes. Agora as perguntas anteriores só vão ao Gemini quando a nova é curta (até 4 palavras, ex.: "tagpro"), e pergunta completa é tratada sozinha.

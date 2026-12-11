@@ -248,6 +248,13 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.55 · 11/12/2026 · Subaba Hunting de volta, em lista
+- Módulo `v0.55_hunting_aba.js` + `.css`. Aba `hunt55` montada como a de inscrições da v0.43 (usa o lugar da "Análise de teste" para o conteúdo) e inserida antes de "Inscrições da vaga". O contador da aba mostra quem está no hunting sem etapa e sem status vermelho.
+- `tHunting55`: mini dash com `grupoHunt55` (kanban = tem etapa; fora = rejeitada ou status vermelho; semresp = sem status ou "sem resposta"/"não respondeu"; outro = o resto). Filtro em `S.hf55`.
+- `lista55`: tabela própria (a `tRascunho` antiga deixava telefone e observações fora da tela), com `table-layout:fixed`, campos que gravam ao sair (`editC`, como antes), marcar e "Mover marcados para o Kanban", baixar planilha, adicionar linha e pelo LinkedIn. Salário e pretensão saíram da lista e continuam no card. A tela não redesenha enquanto alguém digita (`renderQuieto`/`ocupado`).
+- Kanban: `cardEntrada` reescrita só para a lista Hunting (`.hc55`, 69 px no teste contra cerca de 150 antes), com a tag da v0.40 quando houver; "Tabela" virou "Ver em lista". Nenhum dado muda: hunting continua sendo origem `rascunho`.
+- Motivo: pedido da Gabu em 11/12 (lista para atualizar rápido, visão do todo, card menor no Kanban).
+
 ## v0.54 · 11/12/2026 · Contador do Gemini na EligIA; dúvidas de uso da plataforma
 - Módulo `v0.54_eligia_contador.js` + `.css`: `painelEli` ganha `.eliUso54` ao lado do título quando `IA51.st.ligado`, visível para todos os perfis; `srvApi` embrulhado atualiza `IA51.st.usoHoje` com o número que volta em cada `/api/ia/interpretar` (sem chamada a mais). Placeholder da chave em Integrações trocado.
 - Servidor (`server/src/ia.js`): `ehFragmento` (até 4 palavras e não começa com como/onde/o que/qual/quem/quant) decide se as 2 mensagens anteriores vão junto; quando vão, seguem num único bloco marcado como contexto. `INSTRUCAO` ganhou a regra de só juntar fragmentos, "como/onde" como `ajuda` e um guia da plataforma conferido no código (botão "Extensão LinkedIn" no Pipeline de vagas, "+ Nova vaga" no Cadastro e no Pipeline, etc.), com "se o guia não cobre, diga que não sabe". A resposta de `interpretar` traz `usoHoje` e `limiteDia`.
