@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.49.1 · 11/12/2026 · Busca mais precisa
+- `busca.js`: grupos de sinônimos estreitos e `AMPLOS` (palavra geral → grupos vizinhos). Variante do próprio grupo ganha +0,5 de peso sobre a de grupo vizinho. Conferido no servidor com os 161 candidatos reais (só contagens e cargos, sem nomes): controladoria 121 → 44, tesouraria 121 → 39 (Tesoureira primeiro), FP&A 121 → 73 (FP&A no cargo primeiro); 30 a 190 ms por busca.
+
 ## v0.49 · 10/12/2026 · Fase 7: busca rápida da EligIA
 - `server/src/busca.js`: `lerPergunta()` separa por vírgula, tira palavras de ligação ("quem já trabalhou com"), reconhece frases conhecidas ("são paulo", "recursos humanos") e expande pelos grupos de `SINONIMOS` (assunto, senioridade, lugar e modelo). Variante com 4+ letras vale como começo de palavra (advog → advogada); curta ou frase, palavra inteira.
 - Campos e pesos: cargo 5; título do LinkedIn e cidade 4; nome, área e senioridade (indicações), carreira (cargo · empresa) 3; empresa, perfil, competências 2; sobre, formação, descrição e local da carreira, comentários 1. Por termo vale o campo de maior peso; ordem: termos atendidos, pontos, nome. `normalizar()` mantém o tamanho do texto para recortar o trecho original.

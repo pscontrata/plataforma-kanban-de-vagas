@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.49.1 · 11/12/2026 · Busca mais precisa
+- Testada com os dados reais: "controladoria", "tesouraria" e "FP&A" traziam o financeiro inteiro (121 pessoas) e o especialista não vinha primeiro. Agora cada termo procura só o próprio assunto (controladoria acha controller; tesouraria acha tesoureira), e a palavra geral (financeiro, jurídico, RH, comercial, TI, agro) continua abrindo os assuntos vizinhos. A palavra digitada vale mais que a de um assunto vizinho. Resultado: controladoria 44 pessoas, com os especialistas em controladoria no topo.
+
 ## v0.49 · 10/12/2026 · Fase 7: busca rápida da EligIA
 - Pedido da Gabu: busca sem IA e sem custo. Escreva os termos separados por vírgula (ex.: "advocacia, júnior, Campinas") em Pesquisa (EligIA) ou no painel da EligIA, em "Buscar pessoas". A conversa da EligIA também entende perguntas de busca ("quem já trabalhou com advocacia?") e mostra as primeiras pessoas.
 - Procura cada termo e os sinônimos (advocacia acha jurídico, advogado, direito; júnior acha jr; SP acha São Paulo) no nome, cargo, título do LinkedIn, carreira, competências, formação, cidade, comentários das entrevistas e nas indicações. Quem atende mais termos vem primeiro, com o trecho onde achou cada termo.

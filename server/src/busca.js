@@ -14,35 +14,69 @@ export function normalizar(s) {
 const tamanhoIgual = (a, b) => String(a).normalize('NFC').length === b.length;
 
 // Grupos de sinônimos (sem acento). Termo com 4+ letras vale como começo de palavra (advog → advogado, advogada).
-// Para acrescentar: uma linha nova, palavras do mesmo assunto.
+// Cada grupo é um assunto estreito: "controladoria" acha controladoria e controller, não o financeiro inteiro.
+// A palavra geral do assunto (AMPLOS) abre os grupos vizinhos: "financeiro" acha também controladoria, tesouraria, FP&A, contábil.
+// Para acrescentar: uma linha nova com palavras do mesmo assunto.
 export const SINONIMOS = [
-  ['juridico', 'advocacia', 'advogado', 'advogada', 'advog', 'direito', 'contencioso', 'trabalhista', 'tributarista', 'compliance', 'paralegal', 'escritorio de advocacia'],
-  ['financeiro', 'financas', 'financ', 'controladoria', 'controller', 'fp&a', 'tesouraria', 'planejamento financeiro', 'orcamento', 'custos'],
-  ['contabil', 'contabilidade', 'contador', 'contadora', 'fiscal', 'tributario', 'contas a pagar', 'contas a receber'],
-  ['rh', 'recursos humanos', 'gente e gestao', 'gente e cultura', 'talent acquisition', 'recrutamento', 'recrutador', 'recrutadora', 'departamento pessoal', 'dp', 'business partner', 'hrbp', 'human resources', 'people'],
-  ['comercial', 'vendas', 'vendedor', 'vendedora', 'key account', 'executivo de contas', 'executiva de contas', 'inside sales', 'business development', 'pre vendas', 'sdr', 'account manager'],
-  ['ti', 'tecnologia', 'desenvolvedor', 'desenvolvedora', 'developer', 'programador', 'software', 'sistemas', 'infraestrutura', 'devops'],
+  ['juridico', 'juridica', 'advocacia', 'advogado', 'advogada', 'advog', 'direito'],
+  ['contencioso', 'litigio', 'contenciosa'], ['trabalhista', 'direito do trabalho'], ['tributarista', 'direito tributario'],
+  ['compliance', 'conformidade', 'integridade'], ['societario', 'direito societario', 'm&a'],
+  ['financeiro', 'financeira', 'financas', 'financ', 'finance'],
+  ['controladoria', 'controller', 'controle financeiro'],
+  ['tesouraria', 'tesoureiro', 'tesoureira', 'treasury', 'fluxo de caixa'],
+  ['fp&a', 'planejamento financeiro', 'orcamento', 'budget', 'forecast'],
+  ['contabil', 'contabilidade', 'contador', 'contadora', 'accounting'],
+  ['fiscal', 'tributario', 'tributos', 'impostos'], ['contas a pagar', 'contas a receber', 'faturamento', 'cobranca'],
+  ['custos', 'custeio', 'analista de custos'],
+  ['rh', 'recursos humanos', 'gente e gestao', 'gente e cultura', 'human resources', 'people'],
+  ['recrutamento', 'recrutador', 'recrutadora', 'talent acquisition', 'hunting', 'headhunter', 'selecao'],
+  ['departamento pessoal', 'dp', 'folha de pagamento'], ['business partner', 'hrbp'],
+  ['treinamento', 'desenvolvimento humano', 't&d', 'educacao corporativa'],
+  ['comercial', 'vendas', 'vendedor', 'vendedora', 'sales'],
+  ['key account', 'executivo de contas', 'executiva de contas', 'account manager', 'kam'],
+  ['inside sales', 'pre vendas', 'sdr', 'bdr'], ['business development', 'novos negocios', 'desenvolvimento de negocios'],
+  ['ti', 'tecnologia', 'tecnologia da informacao'],
+  ['desenvolvedor', 'desenvolvedora', 'developer', 'programador', 'programadora', 'software', 'engenheiro de software'],
+  ['infraestrutura', 'devops', 'redes', 'suporte tecnico', 'cloud'],
   ['dados', 'analytics', 'bi', 'business intelligence', 'cientista de dados', 'engenheiro de dados', 'power bi'],
-  ['marketing', 'mkt', 'branding', 'growth', 'comunicacao', 'midias sociais'],
-  ['logistica', 'supply chain', 'supply', 'armazem', 'transporte', 'distribuicao', 'pcp'],
-  ['compras', 'comprador', 'compradora', 'suprimentos', 'procurement', 'buyer', 'sourcing'],
-  ['agro', 'agronegocio', 'agronomo', 'agronoma', 'agronomia', 'agricola', 'fazenda', 'pecuaria', 'confinamento', 'graos', 'produtor rural', 'zootecnia', 'zootecnista', 'usina', 'sucroenergetico'],
+  ['marketing', 'mkt'], ['branding', 'marca'], ['growth', 'performance digital', 'midia paga'], ['comunicacao', 'midias sociais', 'social media', 'conteudo'],
+  ['logistica', 'armazem', 'transporte', 'distribuicao', 'expedicao'], ['supply chain', 'supply', 'cadeia de suprimentos'], ['pcp', 'planejamento e controle da producao'],
+  ['compras', 'comprador', 'compradora', 'procurement', 'buyer'], ['suprimentos', 'sourcing', 'strategic sourcing'],
+  ['agro', 'agronegocio'], ['agronomo', 'agronoma', 'agronomia', 'agricola', 'graos', 'lavoura'],
+  ['pecuaria', 'pecuarista', 'zootecnia', 'zootecnista', 'bovinos'], ['confinamento', 'confinamentos'],
+  ['fazenda', 'produtor rural', 'propriedade rural'], ['usina', 'sucroenergetico', 'sucroalcooleiro', 'cana'],
   ['engenharia', 'engenheiro', 'engenheira', 'engenh'],
-  ['operacoes', 'operacional', 'producao', 'industria', 'industrial', 'fabril', 'manufatura', 'planta'],
+  ['operacoes', 'operacional'], ['producao', 'industria', 'industrial', 'fabril', 'manufatura', 'planta'],
   ['administrativo', 'administrativa', 'backoffice', 'back office', 'assistente administrativo', 'auxiliar administrativo'],
-  ['atendimento', 'customer success', 'sucesso do cliente', 'sac', 'relacionamento com cliente'],
+  ['atendimento', 'sac', 'relacionamento com cliente'], ['customer success', 'sucesso do cliente'],
   // senioridade
   ['junior', 'jr', 'junior i', 'nivel i'],
   ['pleno', 'pl', 'nivel ii'],
   ['senior', 'sr', 'nivel iii'],
+  ['especialista', 'specialist', 'expert'],
   ['estagio', 'estagiario', 'estagiaria', 'trainee', 'aprendiz'],
-  ['coordenador', 'coordenadora', 'coordenacao', 'coord', 'supervisor', 'supervisora', 'lider', 'lideranca'],
+  ['coordenador', 'coordenadora', 'coordenacao', 'coord'], ['supervisor', 'supervisora', 'lider', 'lideranca'],
   ['gerente', 'gerencia', 'manager', 'head'],
   ['diretor', 'diretora', 'diretoria', 'director', 'c level', 'ceo', 'cfo', 'coo', 'cto'],
   // lugar e modelo
   ['sao paulo', 'sp'], ['belo horizonte', 'bh'], ['rio de janeiro', 'rj'], ['porto alegre', 'poa'],
   ['remoto', 'home office', 'remote', 'anywhere'], ['hibrido', 'hibrida', 'hybrid'],
 ];
+// palavra geral → grupos vizinhos que ela também abre
+export const AMPLOS = {
+  juridico: ['contencioso', 'trabalhista', 'tributarista', 'compliance', 'societario'],
+  financeiro: ['controladoria', 'tesouraria', 'fp&a', 'contabil', 'fiscal', 'contas a pagar', 'custos'],
+  rh: ['recrutamento', 'departamento pessoal', 'business partner', 'treinamento'],
+  comercial: ['key account', 'inside sales', 'business development'],
+  ti: ['desenvolvedor', 'infraestrutura', 'dados'],
+  marketing: ['branding', 'growth', 'comunicacao'],
+  logistica: ['supply chain', 'pcp'],
+  compras: ['suprimentos'],
+  agro: ['agronomo', 'pecuaria', 'confinamento', 'fazenda', 'usina'],
+  operacoes: ['producao', 'pcp'],
+  atendimento: ['customer success'],
+  coordenador: ['supervisor'],
+};
 
 // Palavras que só ligam a frase ("quem já trabalhou com advocacia nível júnior")
 const VAZIAS = new Set(('a o as os de da do das dos e ou em no na nos nas com para por que quem ja trabalhou trabalha trabalhando atuou atua ' +
@@ -52,6 +86,12 @@ const VAZIAS = new Set(('a o as os de da do das dos e ou em no na nos nas com pa
 const FRASES = SINONIMOS.flat().filter(t => t.includes(' ')).sort((a, b) => b.length - a.length);
 const grupoDe = new Map();
 for (const g of SINONIMOS) for (const t of g) if (!grupoDe.has(t)) grupoDe.set(t, g);
+// variantes de um termo: o próprio termo, o grupo dele e, se for a palavra geral do assunto, os grupos vizinhos
+function variantesDe(t) {
+  const g = grupoDe.get(t) || [];
+  const amplo = g.length ? AMPLOS[g[0]] || [] : [];
+  return [...new Set([t, ...g, ...amplo.flatMap(x => grupoDe.get(x) || [x])])];
+}
 
 // "advocacia, júnior, Campinas" → [{ termo: 'advocacia', variantes: [...] }, ...]
 export function lerPergunta(texto) {
@@ -67,7 +107,7 @@ export function lerPergunta(texto) {
   for (const t of termos) {
     if (t.length < 2 || vistos.has(t)) continue;
     vistos.add(t);
-    out.push({ termo: t, variantes: [...new Set([t, ...(grupoDe.get(t) || [])])] });
+    out.push({ termo: t, variantes: variantesDe(t) });
   }
   return out.slice(0, 8);
 }
@@ -116,7 +156,7 @@ function decodeURIComponentSeguro(s) { try { return decodeURIComponent(s); } cat
 export function buscar(candidatos, pergunta, { comComentarios = false, limite = 100 } = {}) {
   const termos = lerPergunta(pergunta);
   if (!termos.length) return { termos: [], total: 0, pessoas: [] };
-  const regs = termos.map(t => t.variantes.map(v => ({ v, re: padrao(v) })));
+  const regs = termos.map(t => { const g = new Set([t.termo, ...(grupoDe.get(t.termo) || [])]); return t.variantes.map(v => ({ v, re: padrao(v), perto: g.has(v) })); });
   const pessoas = new Map();
   for (const c of candidatos) {
     const campos = camposDe(c, comComentarios);
@@ -124,10 +164,12 @@ export function buscar(candidatos, pergunta, { comComentarios = false, limite = 
     termos.forEach((t, i) => {
       let melhor = null;
       for (const campo of campos) {
-        if (melhor && campo.peso <= melhor.peso) continue;
-        for (const { v, re } of regs[i]) {
+        if (melhor && campo.peso + 0.5 <= melhor.peso) continue;
+        for (const { v, re, perto } of regs[i]) {
+          const peso = campo.peso + (perto ? 0.5 : 0);   // a palavra digitada (ou do mesmo grupo) vale meio ponto a mais que a de um grupo vizinho
+          if (melhor && peso <= melhor.peso) continue;
           const m = re.exec(campo.norm);
-          if (m) { melhor = { peso: campo.peso, campo, idx: m.index + (m[0].length - v.length), v }; break; }
+          if (m) { melhor = { peso, campo, idx: m.index + (m[0].length - v.length), v }; if (perto) break; }
         }
       }
       if (melhor) { atende++; pontos += melhor.peso; motivos.push({ termo: t.termo, achou: melhor.v, onde: melhor.campo.rot, trecho: trecho(melhor.campo, melhor.idx, melhor.v.length) }); }

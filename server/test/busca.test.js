@@ -87,3 +87,18 @@ test('indicações entram para quem pode ver indicações, e o nome também é b
   assert.equal((await como('bela').get('/api/busca?q=' + encodeURIComponent('Pessoa Dois'))).json().total, 0);   // restrita continua fora
   assert.equal((await como('mari').get('/api/busca?q=' + encodeURIComponent('Pessoa Dois'))).json().pessoas[0].nome, 'Pessoa Dois');
 });
+
+test('termo específico não abre o assunto inteiro; a palavra geral abre; o termo exato vem primeiro', () => {
+  const [ctrl] = lerPergunta('controladoria'), [fin] = lerPergunta('financeiro');
+  assert.ok(ctrl.variantes.includes('controller') && !ctrl.variantes.includes('tesouraria'));
+  assert.ok(fin.variantes.includes('controladoria') && fin.variantes.includes('tesouraria'));
+  const base = [
+    { id: 'f1', nome: 'Geral', cargo: 'Analista Financeiro' },
+    { id: 'f2', nome: 'Exata', cargo: 'Analista de Controladoria' },
+    { id: 'f3', nome: 'Vizinha', cargo: 'Analista de Tesouraria' },
+  ];
+  assert.deepEqual(buscar(base, 'controladoria').pessoas.map(p => p.nome), ['Exata']);
+  const r = buscar(base, 'financeiro');
+  assert.equal(r.total, 3);
+  assert.equal(r.pessoas[0].nome, 'Geral');   // a palavra digitada pesa mais que o grupo vizinho
+});
