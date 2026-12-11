@@ -53,6 +53,8 @@ after(async () => {
 
 const AG = { candidatoId: 'cand1', para: 'pessoa.ficticia@exemplo.com', assunto: 'Retorno do processo', corpo: 'Olá! Obrigada.', dias: 7, origem: 'rejeicao' };
 const venceu = id => t.banco.query(`update envios_agendados set enviar_em = now() - interval '1 minute' where id = $1`, [id]);
+// um "Enviar agora" de outro teste roda a fila em segundo plano (setImmediate) e pode pegar o envio no meio: espera terminar
+const semEnviando = async () => { for (let i = 0; i < 60; i++) { if (!(await t.banco.query("select 1 from envios_agendados where situacao = 'enviando'")).rows.length) return; await new Promise(ok => setTimeout(ok, 50)); } };
 const situacao = async id => (await t.banco.query('select situacao, erro from envios_agendados where id = $1', [id])).rows[0];
 const logCand = async () => (await t.como('gabu').get('/api/candidatos/cand1')).json().dados.log.map(x => x.txt);
 
@@ -154,8 +156,10 @@ test('Gmail fora do ar (5xx): tenta de novo mais tarde; editar e cancelar; lista
   const r0 = await t.como('bela').post('/api/email/agendar', { ...AG, origem: 'feedback', dias: 2 });
   const id = r0.json().envio.id;
   respostaGmail = () => new Response('erro', { status: 500 });
+  await semEnviando();
   await venceu(id);
   await t.app.rodarFila();
+  await semEnviando();
   respostaGmail = null;
   const s = (await t.banco.query('select situacao, tentativas, enviar_em > now() futuro from envios_agendados where id = $1', [id])).rows[0];
   assert.equal(s.situacao, 'agendado'); assert.equal(s.tentativas, 1); assert.equal(s.futuro, true);
