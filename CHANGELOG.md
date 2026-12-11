@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.59.1 · 11/12/2026 · Relatório final: aviso mais claro
+- "Falta confirmar" explica que quem está sem status, em "Hunting LinkedIn" ou "Em avaliação" fica fora de "Qualificados e abordados".
+
 ## v0.59 · 11/12/2026 · Relatório final da vaga
 - Subaba nova "Relatório final", depois de "Pipeline da vaga": a página A4 de fechamento (com contratação) ou de encerramento (sem contratação) para o cliente, no esqueleto do Prompt Mestre de Relatório de Fechamento v1.0.
 - A plataforma preenche: cargo, cliente, cidade, headhunters, datas, leads selecionados (hunting), qualificados e abordados com a divisão (não responderam, recusaram, não avançaram, seguiram), entrevistados pela PS (com 2ª entrevista e case), apresentados ao cliente, proposta, contratado e inscritos. Todo número pode ser trocado à mão; zero ou vazio sai da página.

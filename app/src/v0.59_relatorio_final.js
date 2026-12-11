@@ -76,7 +76,7 @@ function rfPend59(v,r,N){
   if(fechada){if(!r.inicio)p.push('Data de início do contratado');if(!r.garantia)p.push('Dias de garantia');if(!r.trajetoria)p.push('Uma linha de trajetória do contratado');
     if(!N.auto.contratadoNome&&!r.contratadoNome)p.push('Nome do contratado');}
   else if(!r.motivo)p.push('Motivo do encerramento, na visão do cliente');
-  if(N.auto.semStatus&&!num59(r.ov.abordados))p.push(`${N.auto.semStatus} pessoa(s) do hunting sem status: confirmar com a headhunter antes de contar como "não responderam"`);
+  if(N.auto.semStatus&&!num59(r.ov.abordados))p.push(`${N.auto.semStatus} pessoa(s) do hunting ainda sem resultado da abordagem (sem status, Hunting LinkedIn ou Em avaliação): ficam fora de "Qualificados e abordados". Confirmar com a headhunter antes de contar como "não responderam"`);
   if(r.corCliente==='#24272B')p.push('Cor da marca do cliente (para o selo)');
   return p;
 }

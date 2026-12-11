@@ -2251,7 +2251,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.59';
+const APP_VERSAO='v0.59.1';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -5866,7 +5866,7 @@ FASES.splice(0,FASES.length,
   'Em parte','b-duv'],
  ['Fase 4','Plataforma no ar para o time',
   'Mudança de 02/12: saiu do Apps Script e foi para servidor próprio (VPS), com o código no GitHub.'+
-  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS, com cópia no Drive da conta da PS que publicou o receptor, sem passar por computador de ninguém (v0.46); endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33), com status coloridos, "Fica para outro momento" e filtro (v0.57, 11/12); subaba "Relatório final" da vaga, com a página A4 de fechamento ou encerramento para o cliente, preenchida com os números da plataforma e baixada em PDF (v0.59, 11/12); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
+  '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS, com cópia no Drive da conta da PS que publicou o receptor, sem passar por computador de ninguém (v0.46); endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33), com status coloridos, "Fica para outro momento" e filtro (v0.57, 11/12); subaba "Relatório final" da vaga, com a página A4 de fechamento ou encerramento para o cliente, preenchida com os números da plataforma e baixada em PDF (v0.59 e v0.59.1, 11/12); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
   '<br><b>Em andamento:</b> Bela e Mari rodando uma vaga inteira cada, a partir de 10/12.'+
   '<br><b>Revisão de segurança (v0.48, 10/12):</b> login, permissões, sessões, portas da VPS e repositório público conferidos e em ordem; o registro do servidor não guarda mais o código que o Google devolve ao conectar Gmail ou Drive; o Apps Script antigo passa a recusar pedidos sem chave.'+
   '<br><b>Chave do Apps Script antigo trocada pela Gabu em 10/12:</b> a chave velha não abre mais nada; os links antigos de inscrição continuam funcionando.',
@@ -7012,7 +7012,7 @@ function rfPend59(v,r,N){
   if(fechada){if(!r.inicio)p.push('Data de início do contratado');if(!r.garantia)p.push('Dias de garantia');if(!r.trajetoria)p.push('Uma linha de trajetória do contratado');
     if(!N.auto.contratadoNome&&!r.contratadoNome)p.push('Nome do contratado');}
   else if(!r.motivo)p.push('Motivo do encerramento, na visão do cliente');
-  if(N.auto.semStatus&&!num59(r.ov.abordados))p.push(`${N.auto.semStatus} pessoa(s) do hunting sem status: confirmar com a headhunter antes de contar como "não responderam"`);
+  if(N.auto.semStatus&&!num59(r.ov.abordados))p.push(`${N.auto.semStatus} pessoa(s) do hunting ainda sem resultado da abordagem (sem status, Hunting LinkedIn ou Em avaliação): ficam fora de "Qualificados e abordados". Confirmar com a headhunter antes de contar como "não responderam"`);
   if(r.corCliente==='#24272B')p.push('Cor da marca do cliente (para o selo)');
   return p;
 }
