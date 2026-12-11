@@ -248,6 +248,10 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.57.1 · 11/12/2026 · Decisão sobre o acesso pelo celular nas Fases
+- Só `v0.42_fases.js` (`DEPOIS42`). Comparação apresentada à Gabu: ZeroTier gratuito (10 aparelhos, 1 rede, descrito como uso pessoal), ZeroTier Essential (US$ 18/mês com 10 aparelhos + US$ 2 por aparelho) e Cloudflare Access + Tunnel (gratuito até 50 pessoas, exige o DNS do domínio na Cloudflare). Preços de sites de terceiros, a conferir nas páginas oficiais antes da troca.
+- Decisão da Gabu: fica o ZeroTier gratuito, sem celulares do time por enquanto; Cloudflare Access no futuro, antes se faltar aparelho.
+
 ## v0.57 · 11/12/2026 · Feedbacks com cor e filtro
 - Módulo `v0.57_feedback_filtro.js` + `.css`: `fbBloco29` reescrita com o mesmo formulário (mesmo `id="fbTxt"`, então colar print e o rascunho continuam iguais). `ST_FB29` ganha "Fica para outro momento" (só acrescenta; o servidor não restringe os status). `COR_FB57` dá as cores; status fora da lista conta como Recebido só na tela, sem mudar o dado.
 - Filtro em `S.fbF57`, guardado em `kv_fb_filtro57` (preferência de tela, não dado); padrão `ABERTOS57` (Recebido, Em avaliação, Fica para outro momento). Busca em `S.fbQ57`.

@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.57.1 · 11/12/2026 · Decisão sobre o acesso pelo celular nas Fases
+- Configurações › Fases do projeto › Ficou para depois: ZeroTier gratuito por enquanto (até 10 aparelhos, sem celulares do time); Cloudflare Access quando faltar aparelho.
+
 ## v0.57 · 11/12/2026 · Feedbacks com cor e filtro
 - Minha área › Feedback da plataforma: cada feedback tem uma bolinha (e a borda) com a cor do status: Recebido amarelo, Em avaliação laranja, Fica para outro momento azul, Feito verde, Não vamos fazer vermelho.
 - Status novo: "Fica para outro momento" (vai ser feito, mas não agora).
