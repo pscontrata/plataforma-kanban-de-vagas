@@ -51,6 +51,7 @@ FASES.splice(0,FASES.length,
 // Próximos passos, em ordem. O primeiro é o que está sendo feito ou o próximo a começar.
 const PROXIMOS42=[
  ['Ajustes do teste da Bela e da Mari (semana de 14/12)','O que elas trouxerem depois de rodar uma vaga inteira. Inclui decidir como o card de quem desistiu aparece no Kanban (hoje: junto dos rejeitados, com a tag vermelha).'],
+ ['Relatório final da vaga','Subaba nova na vaga, ao lado do Kanban. O relatório tem o mesmo esqueleto para todas as vagas: a plataforma já preenche o que sabe (dados da vaga, funil, candidatos, prazos) e a pessoa completa à mão os pontos principais. Aguardando a Gabu mandar o prompt "Relatório final da vaga" (pedido de 11/12).'],
  ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar. Combinado com a Gabu: depois do retorno da Bela e da Mari.']];
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
 const DEPOIS42=[

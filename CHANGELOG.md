@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.58.1 · 11/12/2026 · Relatório final da vaga nos próximos passos
+- Configurações › Fases do projeto › Próximos passos: subaba "Relatório final da vaga" (esqueleto igual para todas as vagas, preenchido com o que a plataforma já sabe e completado à mão). Aguardando o prompt.
+
 ## v0.58 · 11/12/2026 · Contador de inscritos da vaga
 - O número de inscritos (lista de vagas, card do Pipeline e planilha de vagas) agora conta também as inscrições que chegam pelo servidor. Vale o maior entre o número gravado na vaga (vagas da plataforma anterior) e as inscrições reais. Nada é gravado de novo.
 
