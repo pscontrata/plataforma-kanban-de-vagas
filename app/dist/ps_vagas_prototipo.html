@@ -2237,7 +2237,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.57.1';
+const APP_VERSAO='v0.58';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -5842,7 +5842,7 @@ FASES.splice(0,FASES.length,
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
   '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
-  '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44).'+
+  '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44); contador de inscritos da vaga contando também as inscrições do servidor (v0.58, 11/12).'+
   ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46, com o botão Vagas publicadas no Pipeline (v0.47.1).'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
   'Funcionando','b-sim'],
@@ -5888,7 +5888,6 @@ const PROXIMOS42=[
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
 const DEPOIS42=[
  'Acesso pelo celular: por enquanto o ZeroTier gratuito (até 10 aparelhos: computadores, tablet da Paola e o celular da Gabu). Quando faltar aparelho, trocar o ZeroTier pelo Cloudflare Access (gratuito até 50 pessoas, nada instalado nos aparelhos; exige passar o DNS do pscontrata.com.br para a Cloudflare, copiando os registros do e-mail). Decisão da Gabu, 11/12.',
- 'O contador de inscritos da vaga não sobe com as inscrições do servidor (a lista de inscrições mostra as pessoas).',
  'Com duas abas da plataforma abertas, a extensão do LinkedIn pode criar a mesma pessoa duas vezes (a confirmar no uso).',
  'Vagas antigas sem SLA real aparecem como atrasadas.'];
 
@@ -6900,6 +6899,26 @@ fbBloco29=function(){
     <div class="row" style="gap:6px;margin-top:6px"><input class="in" style="flex:1;min-width:180px" placeholder="Procurar no texto ou pelo nome" value="${esc(S.fbQ57||'')}" onchange="S.fbQ57=this.value;render()">${atalhos}</div></div>
    ${l.map(item).join('')||`<div class="mini" style="margin-top:8px">${todos.length?'Nenhum feedback com esse filtro.':'Nenhum feedback ainda.'}</div>`}</div>`;
 };
+
+// ===================== v0.58: contador de inscritos da vaga (11/12/2026) =====================
+// O número "inscritos" da vaga só subia com a busca do Apps Script antigo. As inscrições que chegam pelo
+// servidor (página pública, v0.44) aparecem em "Inscrições da vaga", mas o número ficava parado.
+// Agora o número mostrado é o maior entre o que está gravado na vaga (vagas trazidas da plataforma anterior
+// têm só o número, sem as pessoas) e quantas inscrições a vaga tem de verdade. Nada é gravado: o valor
+// gravado só é trocado durante o desenho da tela e volta em seguida.
+function nInscritos58(v){
+  const reais=CANDS.filter(c=>c.vagaId===v.id&&c.origem==='matriz').length;
+  return Math.max(+v.inscritos||0,reais);
+}
+function comInscritos58(fn){
+  return function(){
+    const antes=VAGAS.map(v=>[v,v.inscritos]);
+    try{VAGAS.forEach(v=>{v.inscritos=nInscritos58(v);});return fn.apply(this,arguments);}
+    finally{antes.forEach(([v,n])=>{v.inscritos=n;});}
+  };
+}
+vPipeline=comInscritos58(vPipeline);
+csvVagas=comInscritos58(csvVagas);
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
 if(!carregar())semear();

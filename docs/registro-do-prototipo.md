@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.58 · 11/12/2026 · Contador de inscritos da vaga
+Item que estava em "Ficou para depois". O campo `inscritos` da vaga só subia na busca do Apps Script antigo; as inscrições do servidor (v0.44) entravam como candidatos de origem 'matriz', mas o número ficava parado. Decisão: mostrar o maior entre o número gravado (vagas da plataforma anterior só têm o número) e a contagem real de inscrições da vaga. Somar daria contagem dupla nas vagas do Apps Script, que gravam o número e a pessoa. O valor é trocado só durante o desenho do Pipeline e da planilha de vagas e volta em seguida, para não disparar gravação nem sincronização.
+
 ## v0.57.1 · 11/12/2026 · Decisão sobre o acesso pelo celular nas Fases
 - Só `v0.42_fases.js` (`DEPOIS42`). Comparação apresentada à Gabu: ZeroTier gratuito (10 aparelhos, 1 rede, descrito como uso pessoal), ZeroTier Essential (US$ 18/mês com 10 aparelhos + US$ 2 por aparelho) e Cloudflare Access + Tunnel (gratuito até 50 pessoas, exige o DNS do domínio na Cloudflare). Preços de sites de terceiros, a conferir nas páginas oficiais antes da troca.
 - Decisão da Gabu: fica o ZeroTier gratuito, sem celulares do time por enquanto; Cloudflare Access no futuro, antes se faltar aparelho.

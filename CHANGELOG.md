@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.58 · 11/12/2026 · Contador de inscritos da vaga
+- O número de inscritos (lista de vagas, card do Pipeline e planilha de vagas) agora conta também as inscrições que chegam pelo servidor. Vale o maior entre o número gravado na vaga (vagas da plataforma anterior) e as inscrições reais. Nada é gravado de novo.
+
 ## v0.57.1 · 11/12/2026 · Decisão sobre o acesso pelo celular nas Fases
 - Configurações › Fases do projeto › Ficou para depois: ZeroTier gratuito por enquanto (até 10 aparelhos, sem celulares do time); Cloudflare Access quando faltar aparelho.
 
