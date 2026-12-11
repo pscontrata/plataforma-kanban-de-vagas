@@ -8,7 +8,8 @@ import { cifrar, decifrar } from './drive.js';
 
 const NOME = 'gemini';
 const URL_API = 'https://generativelanguage.googleapis.com/v1beta';
-const CHAVE_OK = /^[A-Za-z0-9_-]{30,80}$/;
+// 11/12: o AI Studio passou a gerar chaves em formato novo; aqui só barra o que claramente não é chave (quem decide é o teste no Google)
+const CHAVE_OK = /^[\x21-\x7E]{20,400}$/;
 const erroIa = (status, msg) => Object.assign(new Error(msg), { statusCode: status, publico: true });
 
 // Tira do texto o que identifica alguém antes de mandar para o Google
@@ -102,7 +103,7 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
   // Master: guarda a chave (testando antes) ou apaga (chave vazia)
   app.post('/api/ia/chave', { config: { rateLimit: { max: 10, timeWindow: '10 minutes' } } }, async (req, resp) => {
     if (!ehMaster(req.ctx)) return resp.code(403).send({ erro: 'Só a Master configura o Gemini.' });
-    const chave = String(req.body?.chave || '').trim();
+    const chave = String(req.body?.chave || '').replace(/\s+/g, '').replace(/^["'`]+|["'`]+$/g, '');   // tira espaço, quebra de linha e aspas que vêm junto ao copiar
     if (!chave) { await banco.query('delete from integracoes where nome = $1', [NOME]); return { ok: true, ligado: false }; }
     if (!CHAVE_OK.test(chave)) return resp.code(400).send({ erro: 'Isso não parece uma chave do Gemini (copie a chave inteira do AI Studio).' });
     try { await chamar(chave, [{ role: 'user', parts: [{ text: 'bom dia' }] }]); }

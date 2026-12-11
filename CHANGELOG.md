@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.53 · 11/12/2026 · EligIA acha a vaga certa; chave do Gemini no formato novo
+- Teste da Gabu: "quantas no hunting da vaga de gerente de RH da <cliente>?" empatava com Gerente Societário e com uma vaga teste do mesmo cliente. Agora cada palavra do título que está na pergunta soma e cada uma que não está tira ponto; siglas (RH, TI, FP&A) contam e têm equivalentes (RH = recursos humanos). Resultado: Gerente de RH direto.
+- Quando ainda há dúvida, a EligIA pergunta "Qual delas?" com um botão para cada vaga; a resposta escrita também escolhe ("gerente rh é diferente de gerente societário": o que vem depois de "diferente de", "não é", "nem" não conta).
+- Chave do Gemini: o AI Studio passou a gerar chaves num formato novo e a plataforma recusava ("não parece uma chave"). Agora aceita qualquer formato e tira espaço, quebra de linha e aspas que vêm ao copiar; quem decide se vale é o teste no Google.
+
 ## v0.52.1 · 11/12/2026 · Gemini com nomes novos de modelo
 - O AI Studio passou a mostrar modelos com nome novo (ex.: "Gemini 4 Hydrogen"). Se o modelo configurado não existir, a plataforma escolhe na lista do Google o mais leve (lite, depois flash, depois qualquer Gemini estável que não seja Pro, que costuma sair do plano gratuito).
 

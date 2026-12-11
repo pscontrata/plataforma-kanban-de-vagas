@@ -248,6 +248,10 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.53 · 11/12/2026 · EligIA acha a vaga certa; chave do Gemini no formato novo
+- Módulo `v0.53_vaga_certa.js`: `vagasCitadas50` reescrita com `pontos53` (código +100; cliente +10; título: +3 por palavra que bate, −1 por palavra que falta; `VAZIAS53` tira de/da/vaga/teste; `EQUIV53` para siglas e variações; mesmo começo com 5+ letras). `positivo53` corta a pergunta em "diferente de", "não é", "nem", "exceto". `S.eliEscolha53` guarda a pergunta e as vagas empatadas; a mensagem seguinte ou o botão (`escolher53`) responde a pergunta original com a vaga escolhida.
+- `ia.js`: `CHAVE_OK` aceita 20 a 400 caracteres visíveis; a chave é limpa de espaços, quebras e aspas antes do teste. Teste com chave fictícia no formato novo.
+
 ## v0.52.1 · 11/12/2026 · Gemini com nomes novos de modelo
 - `ia.js` `escolherModelo`: aceita qualquer modelo com generateContent fora de preview/experimental/imagem/voz/embedding, na ordem lite → flash → gemini sem "pro". Teste com lista falsa (gemini-4-pro, gemini-4-hydrogen, embedding, tts) escolhe gemini-4-hydrogen.
 

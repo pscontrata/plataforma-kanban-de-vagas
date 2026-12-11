@@ -36,6 +36,8 @@ test('chave: só Master guarda; testa antes; fica cifrada; desligar apaga', pula
   const { como, banco } = t;
   assert.equal((await como('bela').post('/api/ia/chave', { chave: CHAVE })).statusCode, 403);
   assert.equal((await como('gabu').post('/api/ia/chave', { chave: 'curta' })).statusCode, 400);
+  status = 200;
+  assert.equal((await como('gabu').post('/api/ia/chave', { chave: ' "AQ.Ab8RN6Formato-Novo_0123456789.abcdefghijklmnop"\n' })).statusCode, 200);   // formato novo, com aspas e quebra de linha do copiar
   status = 400;
   assert.match((await como('gabu').post('/api/ia/chave', { chave: CHAVE })).json().erro, /não foi aceita/);
   status = 200;
