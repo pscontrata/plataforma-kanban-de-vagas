@@ -254,6 +254,7 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - Conferido sem mudança: `trustProxy` ligado fora do ambiente local é seguro porque a porta 3000 só escuta em 127.0.0.1 (o Caddy repassa pela rede interna do Docker e sobrescreve o X-Forwarded-For); permissões por coleção e campos ocultos (`permissoes.js`, `rotas.js`), criação e exclusão de usuário só com Configurações, Gmail e Drive com estado (state) conferido em tempo constante e tokens cifrados (AES-256-GCM).
 - Varredura do repositório e do histórico (git log -S/-G): sem IP da VPS, rede do ZeroTier, link da pasta de backups, chaves do Google ou de IA, nenhum `.env` adicionado em commit algum.
 - Pendente (Gabu): novo TOKEN_PS no Apps Script antigo (Propriedades do script; não apagar) e token removido de Configurações › Integrações e API. Com o receptor (v0.44) e o Drive pelo servidor (v0.30), a plataforma não depende mais dele; os links antigos de inscrição continuam funcionando porque não usam a chave.
+- Feito em 10/12: a Gabu criou TOKEN_PS com valor novo nas Propriedades do script (a chave antiga estava escrita no código dela, nunca no GitHub; a propriedade tem prioridade). Teste pelo servidor: chave antiga e chave vazia recusadas, link antigo de inscrição abrindo com o formulário.
 
 ## v0.47.1 · 10/12/2026 · Botão "Vagas publicadas"
 - Módulo `v0.47_1_vagas_publicadas.js`: link (abre em aba nova) antes do botão da extensão no Pipeline de vagas. Endereço: o do modelo de link que o servidor informa (`/api/saude`), sem o `?v=`; sem servidor, https://trabalhe.pscontrata.com.br/.

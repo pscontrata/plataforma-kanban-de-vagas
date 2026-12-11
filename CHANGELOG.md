@@ -9,6 +9,7 @@ Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo
 - Corrigido: o registro do servidor guardava o endereço completo de cada pedido, inclusive o código de uso único que o Google devolve ao conectar Gmail ou Drive. Agora esse código (e state, token, chave) sai como ***.
 - Corrigido: o Apps Script antigo aceitaria pedidos sem chave se a propriedade TOKEN_PS fosse apagada. Agora, sem chave (ou com chave curta), recusa tudo.
 - Falta (Gabu): trocar o TOKEN_PS do Apps Script antigo por um valor novo e tirar o token de Configurações › Integrações e API. A plataforma no servidor não usa mais essa chave.
+- Feito em 10/12: a Gabu criou TOKEN_PS com valor novo nas Propriedades do script (a chave antiga estava escrita no código dela, nunca no GitHub; a propriedade tem prioridade). Teste pelo servidor: chave antiga e chave vazia recusadas, link antigo de inscrição abrindo com o formulário.
 
 ## v0.47.1 · 10/12/2026 · Botão "Vagas publicadas"
 - Pedido da Gabu: no Pipeline de vagas, ao lado de "Extensão LinkedIn", o botão "Vagas publicadas" abre https://trabalhe.pscontrata.com.br/ numa aba nova, com a lista das vagas marcadas para aparecer.

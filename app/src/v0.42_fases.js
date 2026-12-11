@@ -22,7 +22,7 @@ FASES.splice(0,FASES.length,
   '<br><b>Feito:</b> banco de dados com histórico de toda alteração (nada se apaga de verdade); login com a conta Google @pscontrata e perfis checados no servidor; a tela grava no servidor e junta o que as colegas mudam (v0.25); backup diário na VPS, com cópia no Drive da conta da PS que publicou o receptor, sem passar por computador de ninguém (v0.46); endereço https://vagas.pscontrata.com.br na rede privada (v0.38); versão nova entra sozinha, só com os testes aprovados; Gmail, Agenda e Meu cadastro de cada pessoa (v0.34 a v0.36); feedback da plataforma (v0.33); retorno agendado ao candidato e tags de rejeição no card (v0.39 a v0.41); vagas abertas do SAM importadas com o Kanban, as rejeitadas e as fichas de entrevista (10/12).'+
   '<br><b>Em andamento:</b> Bela e Mari rodando uma vaga inteira cada, a partir de 10/12.'+
   '<br><b>Revisão de segurança (v0.48, 10/12):</b> login, permissões, sessões, portas da VPS e repositório público conferidos e em ordem; o registro do servidor não guarda mais o código que o Google devolve ao conectar Gmail ou Drive; o Apps Script antigo passa a recusar pedidos sem chave.'+
-  '<br><b>Falta:</b> a Gabu trocar a chave (TOKEN_PS) do Apps Script antigo e apagar o token em Configurações › Integrações e API.',
+  '<br><b>Chave do Apps Script antigo trocada pela Gabu em 10/12:</b> a chave velha não abre mais nada; os links antigos de inscrição continuam funcionando.',
   'No ar · time testando','b-duv'],
  ['Fase 5','Monitoramento e controle financeiro',
   'Contatos D0 a D180 por garantia, motivos de saída, reposição; visão do financeiro (cobrança, pagamento, comissão). Substitui a planilha "Controle Geral e Monitoramento de Vagas". Desenhar com calma com o time.',
@@ -50,7 +50,6 @@ FASES.splice(0,FASES.length,
 
 // Próximos passos, em ordem. O primeiro é o que está sendo feito ou o próximo a começar.
 const PROXIMOS42=[
- ['Trocar a chave do Apps Script antigo','Último item da revisão de segurança (v0.48): a Gabu troca o TOKEN_PS por um valor novo (sem apagar) e tira o token de Configurações › Integrações e API. 5 minutos, sem custo.'],
  ['Ajustes do teste da Bela e da Mari (semana de 14/12)','O que elas trouxerem depois de rodar uma vaga inteira. Inclui decidir como o card de quem desistiu aparece no Kanban (hoje: junto dos rejeitados, com a tag vermelha).'],
  ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar. Combinado com a Gabu: depois do retorno da Bela e da Mari.']];
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
