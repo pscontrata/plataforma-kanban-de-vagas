@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.50 · 11/12/2026 · Pesquisa em lista e EligIA que busca e conta
+- Pedido da Gabu: na página Pesquisa (EligIA), o resultado vem em lista: nome, termos atendidos, cargo e empresa, cidade, onde achou (com os termos em negrito) e onde a pessoa está (botão para cada vaga).
+- Pedido da Gabu: a conversa da EligIA responde igual à página. Qualquer texto que não seja atalho (meu dia, resumo, parados, atenção) vira busca, e a resposta mostra as primeiras pessoas com "Ver todas".
+- Perguntas de contagem respondidas na hora, com os dados da tela: "quantas pessoas tem em hunting na <cliente, cargo ou código da vaga>?" ou "quantas em Entrevista 1 na PS 140?". Sem etapa na pergunta, mostra a lista de hunting e cada etapa do Kanban; rejeitados e desistentes ficam fora da conta (e o número aparece à parte). Botão "Abrir a vaga".
+
 ## v0.49.1 · 11/12/2026 · Busca mais precisa
 - Testada com os dados reais: "controladoria", "tesouraria" e "FP&A" traziam o financeiro inteiro (121 pessoas) e o especialista não vinha primeiro. Agora cada termo procura só o próprio assunto (controladoria acha controller; tesouraria acha tesoureira), e a palavra geral (financeiro, jurídico, RH, comercial, TI, agro) continua abrindo os assuntos vizinhos. A palavra digitada vale mais que a de um assunto vizinho. Resultado: controladoria 44 pessoas, com os especialistas em controladoria no topo.
 

@@ -248,6 +248,11 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.50 · 11/12/2026 · Pesquisa em lista e EligIA que busca e conta
+- Módulo `v0.50_eligia_lista.js`: `tabela50()` monta a tabela a partir dos mesmos trechos da v0.49 (`pessoa49`); `vPesquisa` troca os cartões pela tabela só na plataforma online.
+- `contar50()`: pergunta que começa com quant/qtd/total de; acha a vaga pelo código (o mais comprido ganha: 129.1 antes de 129), por palavras do cliente (sem genéricas como ltda, grupo) e do cargo; empate prefere vaga aberta e, se continuar empatado, pede o código. Etapa: nome inteiro na pergunta primeiro, senão palavra de 4+ letras; "hunting" = candidatos da vaga ainda sem etapa do Kanban. Só vagas que a pessoa pode ver.
+- `eliEnviar29`: contagem primeiro; atalhos seguem para a resposta antiga; o resto passa pela busca da v0.49 (o "buscar" que a tela acrescenta é palavra de ligação no servidor).
+
 ## v0.49.1 · 11/12/2026 · Busca mais precisa
 - `busca.js`: grupos de sinônimos estreitos e `AMPLOS` (palavra geral → grupos vizinhos). Variante do próprio grupo ganha +0,5 de peso sobre a de grupo vizinho. Conferido no servidor com os 161 candidatos reais (só contagens e cargos, sem nomes): controladoria 121 → 44, tesouraria 121 → 39 (Tesoureira primeiro), FP&A 121 → 73 (FP&A no cargo primeiro); 30 a 190 ms por busca.
 

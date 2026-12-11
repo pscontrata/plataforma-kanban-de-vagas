@@ -2,7 +2,7 @@
 // Configurações › Fases do projeto: o que foi feito (com a versão), o que está em andamento, o que falta
 // e os próximos passos. Atualizar este quadro a cada versão nova (regra do CLAUDE.md desde a v0.42).
 // Repositório público: nada de nome de cliente nem de candidato aqui.
-const FASES_ATUALIZADO42='10/12/2026';
+const FASES_ATUALIZADO42='11/12/2026';
 FASES.splice(0,FASES.length,
  ['Fase 1','Protótipo clicável',
   'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador. Depois: status do hunting no card em todas as etapas do Kanban, separando desistência do candidato (tag vermelha, sem retorno) de reprovação da PS (rejeição com retorno) (v0.45).',
@@ -32,7 +32,7 @@ FASES.splice(0,FASES.length,
   '<br><b>Falta:</b> importar para o servidor a Recrutei, a plataforma anterior e o histórico do SAM, sem duplicar pessoas (LinkedIn, e-mail, telefone); busca rodando no servidor.',
   'Tela pronta, falta a base','b-neu'],
  ['Fase 7','EligIA dentro do sistema',
-  '<b>Feito:</b> painel fixo com "Seu dia" e conversa (v0.20 e v0.29, ainda sem IA); biblioteca de prompts com a versão vigente do Drive (v0.29 e v0.30); busca rápida no servidor, sem IA e sem custo (v0.49, 10/12): termos separados por vírgula, com sinônimos, no nome, cargo, carreira do LinkedIn, competências, cidade, comentários e indicações, em Pesquisa (EligIA) e no painel da EligIA.'+
+  '<b>Feito:</b> painel fixo com "Seu dia" e conversa (v0.20 e v0.29, ainda sem IA); biblioteca de prompts com a versão vigente do Drive (v0.29 e v0.30); busca rápida no servidor, sem IA e sem custo (v0.49, 10/12): termos separados por vírgula, com sinônimos, no nome, cargo, carreira do LinkedIn, competências, cidade, comentários e indicações, em Pesquisa (EligIA), em lista, e no painel da EligIA. A conversa busca com qualquer texto e responde contagens ("quantas pessoas tem em hunting na vaga X?") (v0.50, 11/12).'+
   '<br><b>Falta:</b> decidir a IA paga (Gemini pelo Google Cloud; a versão gratuita não pode receber dados de candidatos), para conversa livre, parecer e a IA ler os primeiros resultados da busca e explicar por que cada pessoa serve. A busca fica completa quando a Fase 6 trouxer Recrutei, plataforma anterior e SAM.',
   'Em andamento','b-duv'],
  ['Fase 8','Painel de pré-seleção da 1ª lista',
