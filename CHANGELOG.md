@@ -2,6 +2,14 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.59 · 11/12/2026 · Relatório final da vaga
+- Subaba nova "Relatório final", depois de "Pipeline da vaga": a página A4 de fechamento (com contratação) ou de encerramento (sem contratação) para o cliente, no esqueleto do Prompt Mestre de Relatório de Fechamento v1.0.
+- A plataforma preenche: cargo, cliente, cidade, headhunters, datas, leads selecionados (hunting), qualificados e abordados com a divisão (não responderam, recusaram, não avançaram, seguiram), entrevistados pela PS (com 2ª entrevista e case), apresentados ao cliente, proposta, contratado e inscritos. Todo número pode ser trocado à mão; zero ou vazio sai da página.
+- À mão: leads ranqueados, marcos, entrevistadores do cliente, motivo do encerramento ou trajetória, início e garantia do contratado, cor do selo do cliente e tráfego pago. A lista "Falta confirmar" mostra o que ainda está em aberto.
+- "Baixar PDF" abre a página pronta para salvar em PDF pela impressão do navegador. Sem IA e sem custo.
+- Textos fixos (estratégia, agradecimento, rodapé) podem ser ajustados por relatório; a Master salva como padrão.
+- Nunca vão para a página: código da vaga, salário, honorários e nome de candidato não contratado.
+
 ## v0.58.1 · 11/12/2026 · Relatório final da vaga nos próximos passos
 - Configurações › Fases do projeto › Próximos passos: subaba "Relatório final da vaga" (esqueleto igual para todas as vagas, preenchido com o que a plataforma já sabe e completado à mão). Aguardando o prompt.
 

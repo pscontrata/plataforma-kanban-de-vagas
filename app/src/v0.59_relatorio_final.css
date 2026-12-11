@@ -1,0 +1,14 @@
+/* v0.59: subaba Relatório final (formulário à esquerda, prévia A4 à direita) */
+.rf59{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.rf59-form{background:#fff;border:1px solid var(--line,#E6E2D8);border-radius:10px;padding:12px 14px;max-height:calc(100vh - 230px);overflow:auto}
+.rf59-form details{border-top:1px solid var(--line,#E6E2D8);padding:8px 0}.rf59-form summary{cursor:pointer;font-weight:700;color:var(--navy,#0C3664);margin-bottom:6px}
+.rf59-l{display:block;font-size:12px;color:#5B6066;margin:6px 0}.rf59-l .in{width:100%;margin-top:3px;box-sizing:border-box}
+.rf59-l input[type=color]{height:32px;padding:2px}
+.rf59-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rf59-c{display:block;font-size:13px;margin:6px 0}
+.rf59-n{display:grid;grid-template-columns:1fr 110px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}.rf59-n.ind span{padding-left:14px;color:#5B6066}
+.rf59-n .in{padding:4px 8px}
+.rf59-pend{background:#FFF7E6;border:1px solid #F0D9A8;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:8px}.rf59-pend ul{margin:4px 0 0 16px;padding:0}
+.rf59-ok{background:#EAF6EE;border:1px solid #BFE3CB;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:8px}
+.rf59-prev{overflow:auto}.rf59-esc{width:794px;height:1123px;transform:scale(.78);transform-origin:top left;margin-bottom:-247px;box-shadow:0 2px 14px rgba(12,54,100,.14)}
+@media (max-width:1400px){.rf59-esc{transform:scale(.62);margin-bottom:-427px;margin-right:-302px}}
