@@ -15,8 +15,15 @@ const CHAVE = 'chaveFicticiaDeTeste_0123456789abcdefghij';   // fictícia (não 
 const enviados = [];
 let resposta = { tipo: 'busca', termos: ['financeiro', 'Goiânia'] };
 let status = 200;
+let modeloSumiu = false;   // simula o Google sem o modelo antigo (nomes novos como gemini-4-hydrogen)
 const geminiFalso = async (url, op = {}) => {
   enviados.push({ url, headers: op.headers || {}, corpo: op.body ? JSON.parse(op.body) : null });
+  if (/\/models\?/.test(url)) return { ok: true, status: 200, json: async () => ({ models: [
+    { name: 'models/gemini-4-pro', supportedGenerationMethods: ['generateContent'] },
+    { name: 'models/gemini-4-hydrogen', supportedGenerationMethods: ['generateContent'] },
+    { name: 'models/gemini-embedding-2', supportedGenerationMethods: ['embedContent'] },
+    { name: 'models/gemini-4-hydrogen-preview-tts', supportedGenerationMethods: ['generateContent'] }] }) };
+  if (modeloSumiu && !/hydrogen/.test(url)) return { ok: false, status: 404, json: async () => ({}) };
   if (status !== 200) return { ok: false, status, json: async () => ({ error: { message: status === 400 ? 'API key not valid' : 'x' } }) };
   return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(resposta) }] } }] }) };
 };
@@ -58,4 +65,15 @@ test('interpretar: manda só a pergunta limpa e devolve a intenção', pular, as
   status = 200;
   assert.equal((await como('gabu').post('/api/ia/chave', { chave: '' })).json().ligado, false);
   assert.equal((await como('bela').post('/api/ia/interpretar', { texto: 'teste' })).statusCode, 409);
+});
+
+test('modelo com nome novo: se o Google responder 404, escolhe na lista o mais leve que não seja pro', pular, async () => {
+  const { como } = t;
+  modeloSumiu = true; enviados.length = 0; status = 200; resposta = { tipo: 'ajuda', resposta: 'ok' };
+  const r = await como('gabu').post('/api/ia/chave', { chave: CHAVE });
+  assert.equal(r.statusCode, 200);
+  assert.equal(r.json().modelo, 'gemini-4-hydrogen');
+  assert.ok(enviados.some(e => /\/models\?/.test(e.url)));
+  assert.match(enviados.at(-1).url, /gemini-4-hydrogen:generateContent/);
+  modeloSumiu = false;
 });

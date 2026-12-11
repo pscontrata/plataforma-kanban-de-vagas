@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.52.1 · 11/12/2026 · Gemini com nomes novos de modelo
+- O AI Studio passou a mostrar modelos com nome novo (ex.: "Gemini 4 Hydrogen"). Se o modelo configurado não existir, a plataforma escolhe na lista do Google o mais leve (lite, depois flash, depois qualquer Gemini estável que não seja Pro, que costuma sair do plano gratuito).
+
 ## v0.52 · 11/12/2026 · EligIA responde "quem" numa vaga
 - Teste da Gabu: "quem foi o contratado da vaga de FP&A da <cliente>?" trazia uma busca com 132 pessoas. Agora a EligIA acha a vaga (código, cliente ou cargo) e a etapa citada (contratado, uma etapa do Kanban, hunting, rejeitados) e responde com os nomes, que abrem a ficha. Se ninguém estiver na etapa Contratado, procura nos comentários das entrevistas da vaga (contratado, aceitou a proposta, admitido) e mostra o trecho.
 - Lembra a última vaga da conversa: "mas quem foi o contratado?", "quem está na lista de contratados?" e "quantas no hunting?" usam a vaga citada antes (a resposta avisa).

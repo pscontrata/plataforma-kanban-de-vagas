@@ -78,8 +78,11 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
       const r = await buscar(`${URL_API}/models?pageSize=200`, { headers: { 'x-goog-api-key': chave } });
       if (!r.ok) return false;
       const nomes = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
-        .map(m => String(m.name || '').replace(/^models\//, '')).filter(n => /flash/.test(n) && !/preview|exp|image|tts|audio|live/.test(n));
-      const novo = nomes.filter(n => /lite/.test(n)).sort().reverse()[0] || nomes.sort().reverse()[0];
+        .map(m => String(m.name || '').replace(/^models\//, '')).filter(n => !/preview|exp|image|tts|audio|live|embed|aqa|imagen|veo|robotics|computer/.test(n));
+      // o Google muda os nomes (ex.: 11/12/2026 o AI Studio mostra "gemini-4-hydrogen"): prefere o mais leve (lite), depois flash,
+      // depois qualquer gemini estável que não seja pro (pro costuma sair do plano gratuito)
+      const ordem = n => (/lite/.test(n) ? 0 : /flash/.test(n) ? 1 : /^gemini/.test(n) && !/pro/.test(n) ? 2 : 3);
+      const novo = nomes.filter(n => ordem(n) < 3).sort((a, b) => ordem(a) - ordem(b) || b.localeCompare(a))[0];
       if (!novo || novo === modelo) return false;
       modelo = novo; return true;
     } catch { return false; }
