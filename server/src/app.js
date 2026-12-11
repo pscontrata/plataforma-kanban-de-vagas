@@ -21,8 +21,28 @@ import { rotasAgendados } from './agendados.js';
 const PASTA_PUBLICO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'publico');
 const METODOS_QUE_GRAVAM = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
+// Revisão de segurança (v0.48): o registro do servidor guarda o endereço de cada pedido. Na volta do Google
+// (conectar Gmail ou Drive) o endereço traz um código de acesso de uso único; ele e outros valores sensíveis
+// saem do registro como "***".
+const PARAMS_SENSIVEIS = /^(code|state|credential|token|chave|id_token|access_token|refresh_token)$/i;
+export function urlSegura(url) {
+  const s = String(url || ''), i = s.indexOf('?');
+  if (i < 0) return s;
+  const q = s.slice(i + 1).split('&').map(p => {
+    const j = p.indexOf('='), nome = j < 0 ? p : p.slice(0, j);
+    let n = nome; try { n = decodeURIComponent(nome); } catch { /* fica como veio */ }
+    return j >= 0 && PARAMS_SENSIVEIS.test(n) ? `${nome}=***` : p;
+  });
+  return s.slice(0, i + 1) + q.join('&');
+}
+export const opcoesLog = () => ({
+  serializers: {
+    req: req => ({ method: req.method, url: urlSegura(req.url), host: req.host, remoteAddress: req.ip, remotePort: req.socket?.remotePort }),
+  },
+});
+
 export async function montarApp(opcoes = {}) {
-  const app = Fastify({ logger: opcoes.logger ?? false, bodyLimit: 5 * 1024 * 1024, trustProxy: config.ambiente !== 'local' });
+  const app = Fastify({ logger: opcoes.logger === true ? opcoesLog() : (opcoes.logger ?? false), bodyLimit: 5 * 1024 * 1024, trustProxy: config.ambiente !== 'local' });
   const banco = opcoes.banco ?? null;
   let agendados = null;
   const receptor = banco ? criarReceptor({ banco, buscar: opcoes.buscarReceptor, log: opcoes.logger ? undefined : { info() {}, warn() {} } }) : null;

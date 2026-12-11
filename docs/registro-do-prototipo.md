@@ -248,6 +248,13 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.48 · 10/12/2026 · Revisão de segurança
+- `server/src/app.js`: `urlSegura()` e `opcoesLog()`; com `logger: true` (index.js), o serializador do pedido troca por `***` os valores de code, state, credential, token, chave, id_token, access_token e refresh_token. Conferido na VPS antes da mudança: o registro guardava `url` com a consulta inteira (ex.: `/api/mudancas?desde=`), então a volta do OAuth do Gmail/Drive gravaria o `code`. Teste `server/test/log_seguro.test.js`.
+- `backend/apps-script/Code.gs`: `api_()` recusa quando TOKEN_PS está vazio ou tem menos de 20 caracteres (antes, propriedade apagada + `TOKEN_PADRAO=''` deixaria `?token=` vazio passar). Vale quando a Gabu republicar o script; até lá, o TOKEN_PS atual está definido (24 caracteres), então não há brecha aberta.
+- Conferido sem mudança: `trustProxy` ligado fora do ambiente local é seguro porque a porta 3000 só escuta em 127.0.0.1 (o Caddy repassa pela rede interna do Docker e sobrescreve o X-Forwarded-For); permissões por coleção e campos ocultos (`permissoes.js`, `rotas.js`), criação e exclusão de usuário só com Configurações, Gmail e Drive com estado (state) conferido em tempo constante e tokens cifrados (AES-256-GCM).
+- Varredura do repositório e do histórico (git log -S/-G): sem IP da VPS, rede do ZeroTier, link da pasta de backups, chaves do Google ou de IA, nenhum `.env` adicionado em commit algum.
+- Pendente (Gabu): novo TOKEN_PS no Apps Script antigo (Propriedades do script; não apagar) e token removido de Configurações › Integrações e API. Com o receptor (v0.44) e o Drive pelo servidor (v0.30), a plataforma não depende mais dele; os links antigos de inscrição continuam funcionando porque não usam a chave.
+
 ## v0.47.1 · 10/12/2026 · Botão "Vagas publicadas"
 - Módulo `v0.47_1_vagas_publicadas.js`: link (abre em aba nova) antes do botão da extensão no Pipeline de vagas. Endereço: o do modelo de link que o servidor informa (`/api/saude`), sem o `?v=`; sem servidor, https://trabalhe.pscontrata.com.br/.
 

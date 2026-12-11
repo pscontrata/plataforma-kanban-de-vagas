@@ -2,6 +2,14 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.48 · 10/12/2026 · Revisão de segurança
+- Conferido e em ordem: login só com conta Google @pscontrata cadastrada e ativa; perfis checados no servidor (quem não pode ver um dado nem recebe); sessão de 14 dias em cookie protegido, só o resumo (hash) no banco; "Ver como" só para Master; pedidos que gravam exigem o cabeçalho da plataforma; limite de tentativas no login e na inscrição.
+- VPS: a plataforma só atende na própria máquina (127.0.0.1) e o HTTPS só na rede privada; o banco não tem porta aberta; firewall ligado (só SSH pela rede privada e ZeroTier).
+- Repositório público, inclusive o histórico: nenhuma senha, chave, endereço da VPS, rede do ZeroTier ou link da pasta de backups.
+- Corrigido: o registro do servidor guardava o endereço completo de cada pedido, inclusive o código de uso único que o Google devolve ao conectar Gmail ou Drive. Agora esse código (e state, token, chave) sai como ***.
+- Corrigido: o Apps Script antigo aceitaria pedidos sem chave se a propriedade TOKEN_PS fosse apagada. Agora, sem chave (ou com chave curta), recusa tudo.
+- Falta (Gabu): trocar o TOKEN_PS do Apps Script antigo por um valor novo e tirar o token de Configurações › Integrações e API. A plataforma no servidor não usa mais essa chave.
+
 ## v0.47.1 · 10/12/2026 · Botão "Vagas publicadas"
 - Pedido da Gabu: no Pipeline de vagas, ao lado de "Extensão LinkedIn", o botão "Vagas publicadas" abre https://trabalhe.pscontrata.com.br/ numa aba nova, com a lista das vagas marcadas para aparecer.
 

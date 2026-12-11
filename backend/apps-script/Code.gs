@@ -121,7 +121,8 @@ const PASTA_PROMPTS = '1KlDvOlKOA0A1XpvE2CwmAUdNdaWMS-TZ';
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function api_(q) {
   const token = PropertiesService.getScriptProperties().getProperty('TOKEN_PS') || TOKEN_PADRAO;
-  if (q.token !== token) return json_({ ok: false, erro: 'token' });
+  // v0.48: sem TOKEN_PS definido (ou curto demais), a API fica fechada para todos. Antes, propriedade apagada = token vazio aceito.
+  if (!token || String(token).length < 20 || q.token !== token) return json_({ ok: false, erro: 'token' });
   try {
     if (q.acao === 'ping') return json_({ ok: true, versao: 'v0.6' });
     if (q.acao === 'statusVaga') return json_(statusVaga_(q));
