@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.52 · 11/12/2026 · EligIA responde "quem" numa vaga
+- Teste da Gabu: "quem foi o contratado da vaga de FP&A da <cliente>?" trazia uma busca com 132 pessoas. Agora a EligIA acha a vaga (código, cliente ou cargo) e a etapa citada (contratado, uma etapa do Kanban, hunting, rejeitados) e responde com os nomes, que abrem a ficha. Se ninguém estiver na etapa Contratado, procura nos comentários das entrevistas da vaga (contratado, aceitou a proposta, admitido) e mostra o trecho.
+- Lembra a última vaga da conversa: "mas quem foi o contratado?", "quem está na lista de contratados?" e "quantas no hunting?" usam a vaga citada antes (a resposta avisa).
+- "Quem já trabalhou com advocacia?" continua sendo busca: só vira pergunta sobre a vaga quando cita uma etapa ou a vaga com clareza (código ou cliente).
+- Pedido da Gabu: ao responder, o painel rola sozinho até a pergunta e o começo da resposta.
+
 ## v0.51 · 11/12/2026 · Filtros na Pesquisa, lista na EligIA e Gemini gratuito
 - Pedido da Gabu: a lista da Pesquisa ganha filtros de várias escolhas (termos atendidos, cidade, cargo, empresa, vaga, etapa), cada um com campo para escrever e achar a opção, e o número de pessoas em cada opção. A busca da página traz até 500 pessoas para os filtros valerem sobre o resultado inteiro.
 - Pedido da Gabu: no painel da EligIA, o resultado vem em lista (uma linha por pessoa: nome, cargo, cidade, vaga e etapa; clicar abre a ficha).

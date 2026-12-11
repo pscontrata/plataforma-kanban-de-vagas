@@ -248,6 +248,11 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.52 · 11/12/2026 · EligIA responde "quem" numa vaga
+- Módulo `v0.52_eligia_quem.js`: `quem52()` exige quem/quais/qual foi/lista/nome E (etapa citada, por palavra-chave ou nome de etapa de qualquer modelo de Kanban, OU `vagaForte52`: código ou palavra do cliente). Etapa: contratado = tipo "contratado" do modelo; nome inteiro; hunting = sem etapa; rejeitados = `c.rej`; palavra de 4+ letras; senão o Kanban todo. Até 15 nomes, em ordem alfabética. Etapa Contratado vazia: comentários (`anot`, que o servidor só manda a quem pode ver) com contratad/admitid/aceitou a proposta/fechou com.
+- `S.eliVaga52`: última vaga das respostas de "quem" e de contagem; usada quando a pergunta não cita vaga. `S.eliPend52`: "De qual vaga?" de uma pergunta "quem".
+- Rolagem: depois de cada render, se a última mensagem da EligIA mudou (nova ou "Buscando…" que virou resposta), o painel rola até a pergunta que a originou.
+
 ## v0.51 · 11/12/2026 · Filtros na Pesquisa, lista na EligIA e Gemini gratuito
 - `server/src/ia.js`: `limparTexto()` (e-mail, link, CPF, telefone viram marcadores); `POST /api/ia/chave` (Master real, testa com uma chamada antes de guardar; vazio apaga), `GET /api/ia/situacao` (nunca devolve a chave), `POST /api/ia/interpretar` (20 por minuto; limite diário `GEMINI_LIMITE_DIA`, padrão 200, contado no fuso do Pacífico como a cota do Google). Chamada REST `generateContent` com a chave no cabeçalho `x-goog-api-key`, resposta JSON com esquema (tipo, termos, vaga, etapa, atalho, resposta), temperatura 0,1. Modelo `GEMINI_MODELO` (padrão `gemini-flash-lite-latest`); se o Google responder 404, lista os modelos e escolhe o Flash-Lite estável mais novo. Chave cifrada com `cifrar()` do Drive na tabela integracoes (nome "gemini"). Testes em `server/test/ia.test.js` com Gemini falso.
 - `GET /api/busca` aceita `limite` (até 500).
