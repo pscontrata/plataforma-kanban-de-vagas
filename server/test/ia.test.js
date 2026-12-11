@@ -1,0 +1,61 @@
+// Gemini gratuito (v0.51): só a pergunta vai para o Google, sem e-mail, telefone, link nem CPF; chave cifrada e só Master configura.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { preparar, pular, URL_TESTE } from './ajuda.js';
+import { limparTexto } from '../src/ia.js';
+
+test('limparTexto tira o que identifica alguém', () => {
+  const t = limparTexto('liga pro (31) 99999-0000 ou ana@exemplo.com, cpf 123.456.789-09, https://www.linkedin.com/in/ana-exemplo/ e veja a PS 129.1');
+  assert.doesNotMatch(t, /99999|ana@|123\.456|linkedin\.com\/in/);
+  assert.match(t, /\[telefone\]/); assert.match(t, /\[e-mail\]/); assert.match(t, /\[documento\]/); assert.match(t, /\[link\]/);
+  assert.match(t, /PS 129\.1/);
+});
+
+const CHAVE = 'chaveFicticiaDeTeste_0123456789abcdefghij';   // fictícia (não começa com AIza para não parecer chave real)
+const enviados = [];
+let resposta = { tipo: 'busca', termos: ['financeiro', 'Goiânia'] };
+let status = 200;
+const geminiFalso = async (url, op = {}) => {
+  enviados.push({ url, headers: op.headers || {}, corpo: op.body ? JSON.parse(op.body) : null });
+  if (status !== 200) return { ok: false, status, json: async () => ({ error: { message: status === 400 ? 'API key not valid' : 'x' } }) };
+  return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(resposta) }] } }] }) };
+};
+
+let t;
+before(async () => { if (URL_TESTE) t = await preparar({ buscarGemini: geminiFalso }); });
+after(async () => { if (t) { await t.app.close(); await t.banco.end(); } });
+
+test('chave: só Master guarda; testa antes; fica cifrada; desligar apaga', pular, async () => {
+  const { como, banco } = t;
+  assert.equal((await como('bela').post('/api/ia/chave', { chave: CHAVE })).statusCode, 403);
+  assert.equal((await como('gabu').post('/api/ia/chave', { chave: 'curta' })).statusCode, 400);
+  status = 400;
+  assert.match((await como('gabu').post('/api/ia/chave', { chave: CHAVE })).json().erro, /não foi aceita/);
+  status = 200;
+  const r = await como('gabu').post('/api/ia/chave', { chave: CHAVE });
+  assert.equal(r.statusCode, 200); assert.equal(r.json().ligado, true);
+  assert.equal(enviados.at(-1).headers['x-goog-api-key'], CHAVE);          // a chave vai no cabeçalho, nunca no endereço
+  assert.doesNotMatch(enviados.at(-1).url, /key=/);
+  const guardado = (await banco.query("select segredo from integracoes where nome='gemini'")).rows[0].segredo;
+  assert.ok(guardado && !guardado.includes(CHAVE));
+  const sit = (await como('bela').get('/api/ia/situacao')).json();
+  assert.equal(sit.ligado, true); assert.equal(sit.podeConfigurar, false);
+  assert.ok(!JSON.stringify(sit).includes(CHAVE));
+});
+
+test('interpretar: manda só a pergunta limpa e devolve a intenção', pular, async () => {
+  const { como } = t;
+  resposta = { tipo: 'busca', termos: ['financeiro', 'coordenador', 'Goiânia'] };
+  const r = await como('bela').post('/api/ia/interpretar', { texto: 'quem de finanças já liderou equipe em Goiânia? fala com ana@exemplo.com', anteriores: ['oi'] });
+  assert.equal(r.statusCode, 200);
+  assert.deepEqual(r.json(), { tipo: 'busca', termos: ['financeiro', 'coordenador', 'Goiânia'], vaga: '', etapa: '', atalho: '', resposta: '' });
+  const corpo = enviados.at(-1).corpo;
+  assert.equal(corpo.contents.length, 2);
+  assert.doesNotMatch(JSON.stringify(corpo.contents), /ana@exemplo/);
+  assert.match(corpo.systemInstruction.parts[0].text, /NÃO tem acesso a dados de candidatos/);
+  status = 429;
+  assert.equal((await como('bela').post('/api/ia/interpretar', { texto: 'teste' })).statusCode, 429);
+  status = 200;
+  assert.equal((await como('gabu').post('/api/ia/chave', { chave: '' })).json().ligado, false);
+  assert.equal((await como('bela').post('/api/ia/interpretar', { texto: 'teste' })).statusCode, 409);
+});

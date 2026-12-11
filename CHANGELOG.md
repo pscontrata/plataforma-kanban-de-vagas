@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.51 · 11/12/2026 · Filtros na Pesquisa, lista na EligIA e Gemini gratuito
+- Pedido da Gabu: a lista da Pesquisa ganha filtros de várias escolhas (termos atendidos, cidade, cargo, empresa, vaga, etapa), cada um com campo para escrever e achar a opção, e o número de pessoas em cada opção. A busca da página traz até 500 pessoas para os filtros valerem sobre o resultado inteiro.
+- Pedido da Gabu: no painel da EligIA, o resultado vem em lista (uma linha por pessoa: nome, cargo, cidade, vaga e etapa; clicar abre a ficha).
+- Conversa: depois de "De qual vaga?", a resposta seguinte ("tagpro", "129.1", "PS 129") completa a pergunta em vez de virar uma busca nova.
+- Decisão da Gabu: Gemini gratuito na EligIA. Ele entende perguntas livres e devolve só a intenção (buscar com quais termos, contar em qual vaga e etapa, abrir um atalho ou responder uma dúvida de uso); a busca e a contagem rodam no nosso servidor. Regra fixa: o Gemini gratuito nunca recebe dado de candidato. Vai só a pergunta, sem e-mail, telefone, link e CPF; pergunta com nome de candidato nem sai daqui; embaixo do campo aparece o aviso. Limite de 200 perguntas por dia; sem chave, ou com o limite do Google esgotado, a EligIA busca do jeito simples.
+- A chave fica em Configurações › Integrações › EligIA · Gemini gratuito (só Master), testada antes de guardar e cifrada no servidor.
+
 ## v0.50 · 11/12/2026 · Pesquisa em lista e EligIA que busca e conta
 - Pedido da Gabu: na página Pesquisa (EligIA), o resultado vem em lista: nome, termos atendidos, cargo e empresa, cidade, onde achou (com os termos em negrito) e onde a pessoa está (botão para cada vaga).
 - Pedido da Gabu: a conversa da EligIA responde igual à página. Qualquer texto que não seja atalho (meu dia, resumo, parados, atenção) vira busca, e a resposta mostra as primeiras pessoas com "Ver todas".

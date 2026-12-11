@@ -211,7 +211,8 @@ export async function rotasBusca(app, { banco }) {
     const base = await atuais();
     const visiveis = [...(ctx.perms.candidatos ? base.cands.filter(c => !c.vagaId || vagas.has(c.vagaId)) : []),
       ...(ctx.perms.indicacoes ? base.inds : [])];
-    const r = buscar(visiveis, q, { comComentarios: !!ctx.perms.verComentarios });
+    const limite = Math.min(500, Math.max(1, Number(req.query.limite) || 100));   // a página pede 500 para filtrar na tela
+    const r = buscar(visiveis, q, { comComentarios: !!ctx.perms.verComentarios, limite });
     for (const p of r.pessoas) for (const a of p.aparicoes) {
       if (a.indId) continue;
       const v = a.vagaId ? vagas.get(a.vagaId) : null;
