@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.64 · 12/12/2026 · Hunting sem token dentro do ZeroTier
+- Quem chega pela rede privada (faixa em `HUNTING_REDE_LIVRE` no deploy/.env, fora do GitHub) usa `/api/hunting/*` sem token: qualquer máquina do time no ZeroTier roda o hunting sem colar nada. Fora da faixa, o token continua obrigatório. A faixa nunca passa de um /8.
+- Configurações › Integrações avisa quando a entrada sem token está ligada.
+
 ## v0.63 · 12/12/2026 · Master troca o código da vaga
 - No cabeçalho da vaga, a Master vê um lápis ao lado do código para trocar o número (ex.: vaga antiga cadastrada à mão que precisa manter o código da plataforma anterior). Aceita decimal (129.1), recusa número que já é de outra vaga e registra a troca no histórico da vaga.
 

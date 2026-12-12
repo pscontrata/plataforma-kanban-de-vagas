@@ -119,6 +119,25 @@ test('status de entrada "Hunting LinkedIn" e selecionados', pular, async () => {
   for (const id of j.ids.slice(0, 3)) { const y = await ler(id); await t.como('gabu').del(`/api/candidatos/${id}?versao=${y.versao}`); }
 });
 
+test('rede privada: entra sem token só de dentro da faixa', pular, async () => {
+  const { ipNaRede } = await import('../src/hunting.js');
+  assert.equal(ipNaRede('10.20.30.40', '10.20.30.0/24'), true);
+  assert.equal(ipNaRede('::ffff:10.20.30.40', '10.20.30.0/24'), true);
+  assert.equal(ipNaRede('10.20.31.40', '10.20.30.0/24'), false);
+  assert.equal(ipNaRede('10.20.31.40', '192.168.0.0/16, 10.20.31.40'), true);
+  assert.equal(ipNaRede('10.20.30.40', '0.0.0.0/0'), false, 'nunca abre a internet inteira');
+  assert.equal(ipNaRede('10.20.30.40', ''), false);
+  const sem = (ip) => t.app.inject({ method: 'GET', url: '/api/hunting/conversao', remoteAddress: ip });
+  const antes = process.env.HUNTING_REDE_LIVRE;
+  try {
+    delete process.env.HUNTING_REDE_LIVRE;
+    assert.equal((await sem('10.20.30.40')).statusCode, 401, 'sem a variável, só com token');
+    process.env.HUNTING_REDE_LIVRE = '10.20.30.0/24';
+    assert.equal((await sem('10.20.30.40')).statusCode, 200);
+    assert.equal((await sem('203.0.113.9')).statusCode, 401, 'fora da rede precisa do token');
+  } finally { if (antes === undefined) delete process.env.HUNTING_REDE_LIVRE; else process.env.HUNTING_REDE_LIVRE = antes; }
+});
+
 test('conversão por rodada e consolidada; trocar o token derruba o anterior', pular, async () => {
   const ids = (await t.banco.query("select id, versao, dados from candidatos where dados->>'rodada' = '1' order by id")).rows;
   await t.como('bela').put(`/api/candidatos/${ids[0].id}`, { dados: { ...ids[0].dados, status: 'Ok' }, versao: ids[0].versao });

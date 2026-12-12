@@ -52,6 +52,21 @@ export function acharVaga(vagas, ref) {
     || vagas.find(v => { const k = String(v.dados.samCodigo || '').match(/\d+/); return k && Number(k[0]) === n; }) || null;
 }
 
+// v0.64: na rede privada (ZeroTier) o hunting entra sem token. A Gabu assumiu o risco (12/12): qualquer máquina do
+// time na rede (dela, da máquina virtual, da Bela, da Mari, da Paola e de quem entrar) roda o hunting sem colar nada.
+// A faixa da rede vem de HUNTING_REDE_LIVRE no deploy/.env (ex.: 10.0.0.0/24; várias separadas por vírgula), nunca do
+// código. Sem a variável, vale só o token. Quem chega de fora da faixa (ex.: um dia pelo Cloudflare) continua precisando dele.
+// O IP é o que o porteiro (Caddy) repassa: ele troca o X-Forwarded-For que vier de fora pelo endereço real.
+const ipNum = ip => { const m = String(ip || '').replace(/^::ffff:/, '').match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/); return m && m.slice(1).every(x => +x < 256) ? m.slice(1).reduce((a, x) => a * 256 + Number(x), 0) : null; };
+export function ipNaRede(ip, redes) {
+  const n = ipNum(ip); if (n == null) return false;
+  return String(redes || '').split(',').map(x => x.trim()).filter(Boolean).some(cidr => {
+    const [base, bits] = cidr.split('/'), b = ipNum(base), k = bits === undefined ? 32 : Number(bits);
+    if (b == null || !Number.isInteger(k) || k < 8 || k > 32) return false;   // nunca abre mais que um /8
+    const div = 2 ** (32 - k); return Math.floor(n / div) === Math.floor(b / div);
+  });
+}
+
 async function tokenGuardado(banco) {
   return (await banco.query('select dados, segredo from integracoes where nome = $1', [NOME])).rows[0] || null;
 }
@@ -63,7 +78,7 @@ export async function rotasHunting(app, { banco }) {
     const token = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
     const reg = token && token.length <= 200 ? await tokenGuardado(banco) : null;
     const ok = reg?.segredo && crypto.timingSafeEqual(Buffer.from(hashDe(token)), Buffer.from(reg.segredo));
-    if (!ok) return resp.code(401).send({ erro: 'token do hunting ausente ou inválido' });
+    if (!ok && !ipNaRede(req.ip, process.env.HUNTING_REDE_LIVRE)) return resp.code(401).send({ erro: 'token do hunting ausente ou inválido' });
     req.servico = SERVICO;
   });
 
@@ -234,7 +249,7 @@ export async function rotasHuntingAdmin(app, { banco }) {
     const reg = await tokenGuardado(banco);
     const ult = (await banco.query('select lote_id, vaga_id, resultado, criado_em from hunting_lotes order by criado_em desc limit 5')).rows
       .map(r => ({ loteId: r.lote_id, vaga: r.resultado?.vaga || r.vaga_id, rodada: r.resultado?.rodada, criados: r.resultado?.criados, duplicados: r.resultado?.duplicados, quando: r.criado_em }));
-    return { ligado: !!reg?.segredo, desde: reg?.dados?.desde || null, por: reg?.dados?.por || null, final: reg?.dados?.final || null, ultimos: ult };
+    return { redeLivre: !!String(process.env.HUNTING_REDE_LIVRE || '').trim(), ligado: !!reg?.segredo, desde: reg?.dados?.desde || null, por: reg?.dados?.por || null, final: reg?.dados?.final || null, ultimos: ult };
   });
   // corpo { desligar: true } apaga; sem corpo gera um novo (o anterior para de funcionar na hora)
   app.post('/api/integracoes/hunting', { config: { rateLimit: { max: 10, timeWindow: '10 minutes' } } }, async (req, resp) => {
