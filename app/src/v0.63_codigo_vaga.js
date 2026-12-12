@@ -18,12 +18,4 @@ function trocarCodigo63(id){
   const antes=v.codigo;v.codigo=n;v.codigoProvisorio=false;
   logV(v,`Código trocado de PS ${antes} para PS ${n}`);toast(`Agora a vaga é PS ${n}`);render();
 }
-(function(){
-  const _vv=vVaga;
-  vVaga=function(){
-    const h=_vv.apply(this,arguments),v=vagaById(S.vagaId);
-    if(!v||!podeCodigo63())return h;
-    const btn=`<button class="btn sm" style="padding:0 6px;margin:0 2px" title="Trocar o código da vaga (só a Master)" onclick="trocarCodigo63('${v.id}')">✎</button>`;
-    return h.replace(/(<div class="meta"[^>]*>[^<]*?PS[^<]*?\d)(\s*(?:\(provisório\))?\s*·)/,(m,a,b)=>a+' '+btn+b);
-  };
-})();
+// v0.65: o lápis saiu do cabeçalho da vaga; o código agora se troca no próprio Cadastro da vaga (v0.65_codigo_cadastro).

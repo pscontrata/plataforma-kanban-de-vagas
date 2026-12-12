@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.65 · 12/12/2026 · Código da vaga no Cadastro da vaga
+- O código se troca no título do pop-up "Cadastro da vaga PS [114]" (só a Master). Na vaga nova, o pop-up já mostra o próximo número livre, que pode ser trocado pelo número da plataforma anterior antes de salvar. O lápis da v0.63 saiu do cabeçalho da vaga.
+
 ## v0.64 · 12/12/2026 · Hunting sem token dentro do ZeroTier
 - Quem chega pela rede privada (faixa em `HUNTING_REDE_LIVRE` no deploy/.env, fora do GitHub) usa `/api/hunting/*` sem token: qualquer máquina do time no ZeroTier roda o hunting sem colar nada. Fora da faixa, o token continua obrigatório. A faixa nunca passa de um /8.
 - Configurações › Integrações avisa quando a entrada sem token está ligada.
