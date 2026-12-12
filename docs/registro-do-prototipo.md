@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.61.1 · 11/12/2026 · Rede do hunting nas Fases
+Decisão da Gabu (11/12): a API do hunting não vai para a internet agora. A sessão de hunting roda numa máquina do ZeroTier (PCs do time ou a máquina virtual, que é a usada). Na migração para o Cloudflare, expor só /api/hunting pelo Tunnel.
+
 ## v0.61 · 11/12/2026 · Hunting pelo Claude: desfazer lote, revistos e duas taxas
 Retorno da sessão de hunting depois do teste na vaga de teste. Decisões: (1) desfazer apaga só quem o lote criou e continua intocado; "tocado" = tem status, está no Kanban ou tem no histórico alguma alteração feita por outra pessoa que não o hunting. O loteId desfeito continua usado (reenviar com loteId novo); a anotação de revisto em quem já estava na vaga fica. (2) Revisto x duplicado: revisto = já estava na vaga (de outra rodada ou de antes da integração) e reapareceu numa rodada nova; duplicado = repetido no mesmo lote ou na mesma rodada. O revisto não cria registro: ganha `revistas` (lista de rodadas) e uma linha no histórico. (3) `taxa` continua na resposta como sinônimo de `taxaAvaliados`, para não quebrar quem já lê. (4) Procedência x fonte (decisão do Claude, pedida pela sessão de hunting): a tela mostra um selo só; `fonte` é o selo (Hunting PS / Inscrição / Indicação) e `procedencia` + rodada aparecem dentro dele e na dica. Ninguém preenche nenhum dos dois à mão, então não há risco de preencher um e ler o outro.
 

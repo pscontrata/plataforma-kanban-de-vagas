@@ -54,7 +54,7 @@ const PROXIMOS42=[
  ['Fase 6: banco único','Recrutei, plataforma anterior e SAM no servidor, sem duplicar. Combinado com a Gabu: depois do retorno da Bela e da Mari.']];
 // Ficou para depois: pontos pequenos já conhecidos, sem data.
 const DEPOIS42=[
- 'Acesso pelo celular: por enquanto o ZeroTier gratuito (até 10 aparelhos: computadores, tablet da Paola e o celular da Gabu). Quando faltar aparelho, trocar o ZeroTier pelo Cloudflare Access (gratuito até 50 pessoas, nada instalado nos aparelhos; exige passar o DNS do pscontrata.com.br para a Cloudflare, copiando os registros do e-mail). Decisão da Gabu, 11/12.',
+ 'Acesso pelo celular: por enquanto o ZeroTier gratuito (até 10 aparelhos: computadores, tablet da Paola e o celular da Gabu). Quando faltar aparelho, trocar o ZeroTier pelo Cloudflare Access (gratuito até 50 pessoas, nada instalado nos aparelhos; exige passar o DNS do pscontrata.com.br para a Cloudflare, copiando os registros do e-mail). Decisão da Gabu, 11/12. Na mesma troca, abrir só a entrada do hunting (/api/hunting) pelo Cloudflare Tunnel; até lá, a sessão de hunting roda numa máquina que está no ZeroTier (hoje a máquina virtual).',
  'Com duas abas da plataforma abertas, a extensão do LinkedIn pode criar a mesma pessoa duas vezes (a confirmar no uso).',
  'Vagas antigas sem SLA real aparecem como atrasadas.'];
 

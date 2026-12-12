@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.61.1 · 11/12/2026 · Rede do hunting nas Fases
+- Ficou para depois: a entrada do hunting continua só pelo ZeroTier (a sessão de hunting roda na máquina virtual, que está na rede); abrir só /api/hunting pelo Cloudflare Tunnel junto com a troca para o Cloudflare.
+
 ## v0.61 · 11/12/2026 · Hunting pelo Claude: desfazer lote, revistos e duas taxas
 - `DELETE /api/hunting/lote/<loteId>` desfaz um lote: apaga só quem o lote criou e ninguém da PS tocou (sem status, fora do Kanban e sem alteração de outra pessoa). Devolve apagados, mantidos e o motivo de cada um que ficou. Apagar continua sendo só marcar.
 - Revistos: quem já estava na vaga e reaparece numa rodada nova não é criado de novo; ganha no histórico "Apareceu também na rodada N" e conta como revisto da rodada (sinal de recorte esgotado). Duplicado fica só para repetido no próprio lote ou na mesma rodada.
