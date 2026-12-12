@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.66 · 12/12/2026 · Vagas importadas da plataforma anterior voltam a abrir
+- Candidatos importados com uma fonte que a tela não conhece travavam a vaga ao abrir o Kanban. Agora a fonte desconhecida é lida pelo critério de sempre (origem, observação, histórico) e o selo aparece como Hunting PS, Inscrição ou Indicação. Nenhum dado foi alterado.
+
 ## v0.65 · 12/12/2026 · Código da vaga no Cadastro da vaga
 - O código se troca no título do pop-up "Cadastro da vaga PS [114]" (só a Master). Na vaga nova, o pop-up já mostra o próximo número livre, que pode ser trocado pelo número da plataforma anterior antes de salvar. O lápis da v0.63 saiu do cabeçalho da vaga.
 

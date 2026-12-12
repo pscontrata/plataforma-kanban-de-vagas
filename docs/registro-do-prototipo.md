@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.66 · 12/12/2026 · Vagas importadas da plataforma anterior voltam a abrir
+Relato da Gabu (12/12): durante a importação das vagas finalizadas, as vagas importadas não abriam. Causa: o selo de fonte do card (badgeFonte) não tratava fonte fora da lista FONTE, e a importação gravou outra fonte. Decisão: corrigir só a leitura na tela (fonteC), sem mexer nos dados nem na importação em andamento.
+
 ## v0.65 · 12/12/2026 · Código da vaga no Cadastro da vaga
 Pedido da Gabu (12/12): o código se edita sempre no mesmo lugar, o Cadastro da vaga, e não no pipeline. Decisões: (1) o campo fica no título do pop-up, onde o código já aparecia, ligado ao formulário (form="fv"), sem mexer nas seções; (2) na vaga nova ele já vem com o próximo número livre, então a vaga antiga nasce com o código certo e não precisa de troca depois; (3) número inválido ou de outra vaga avisa e não salva, com o formulário aberto e o que foi digitado intacto; (4) a troca fica no histórico da vaga.
 
