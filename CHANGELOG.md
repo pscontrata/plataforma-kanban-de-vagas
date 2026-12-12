@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.63 · 12/12/2026 · Master troca o código da vaga
+- No cabeçalho da vaga, a Master vê um lápis ao lado do código para trocar o número (ex.: vaga antiga cadastrada à mão que precisa manter o código da plataforma anterior). Aceita decimal (129.1), recusa número que já é de outra vaga e registra a troca no histórico da vaga.
+
 ## v0.62 · 12/12/2026 · Hunting chega como "Hunting LinkedIn" e ganha "Selecionados"
 - Quem a sessão de hunting entrega chega com o status "Hunting LinkedIn" (o nome que estiver em Configurações; se ele não existir, chega sem status). Esse status quer dizer "ainda não analisado": não conta como avaliado e não impede desfazer o lote. A resposta do lote traz `status`.
 - Subaba Hunting: quadradinho novo "Selecionados" logo depois do total (status "Selecionado", escolhidos para pedir contato antes do Kanban). "Hunting LinkedIn" e "Sem retorno" contam em "Sem resposta ou sem status". O filtro por rodada também vale para os quadradinhos.
