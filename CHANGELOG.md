@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.62 · 12/12/2026 · Hunting chega como "Hunting LinkedIn" e ganha "Selecionados"
+- Quem a sessão de hunting entrega chega com o status "Hunting LinkedIn" (o nome que estiver em Configurações; se ele não existir, chega sem status). Esse status quer dizer "ainda não analisado": não conta como avaliado e não impede desfazer o lote. A resposta do lote traz `status`.
+- Subaba Hunting: quadradinho novo "Selecionados" logo depois do total (status "Selecionado", escolhidos para pedir contato antes do Kanban). "Hunting LinkedIn" e "Sem retorno" contam em "Sem resposta ou sem status". O filtro por rodada também vale para os quadradinhos.
+- Conversão por rodada: coluna "Selecionados" (contando quem já foi para o Kanban), "Verdes" passa a se chamar "No Kanban", e as taxas são "Selecionados ÷ avaliados" e "Kanban ÷ entregues". A API devolve `selecionados` a mais; os outros campos continuam iguais.
+
 ## v0.61.1 · 11/12/2026 · Rede do hunting nas Fases
 - Ficou para depois: a entrada do hunting continua só pelo ZeroTier (a sessão de hunting roda na máquina virtual, que está na rede); abrir só /api/hunting pelo Cloudflare Tunnel junto com a troca para o Cloudflare.
 

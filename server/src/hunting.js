@@ -17,6 +17,12 @@ const FONTES = { 'hunting linkedin': 'hunting', 'banco de talentos': 'hunting', 
 const STATUS_PADRAO = [{ nome: 'Ok', cor: 'verde' }];
 const ENCERRADAS = new Set(['finalizada', 'cancelada']);
 export const ROTULO_SEM_RODADA = 'Entrou antes da integração';
+// v0.62: quem chega do hunting entra com o status "Hunting LinkedIn" (se ele existir em Configurações), que quer dizer
+// "ainda não analisado": não conta como avaliado e não impede desfazer o lote. "Selecionado" é quem a recrutadora
+// escolheu para pedir contato; conta junto quem já seguiu (status verde ou no Kanban), porque passou por essa etapa.
+const ehEntrada = st => semAcento(st) === 'hunting linkedin';
+const avaliado = d => !!d.etapa || (!!String(d.status || '').trim() && !ehEntrada(d.status));
+const statusCfg = async c => { const d = (await c.query("select dados from configuracoes where chave = 'statusRascunho'")).rows[0]?.dados; return Array.isArray(d) ? d : STATUS_PADRAO; };
 
 // LinkedIn comparável: minúsculas, sem protocolo/www/subdomínio de país, sem parâmetros e sem barra no fim
 export function normLinkedin(u) {
@@ -105,6 +111,7 @@ export async function rotasHunting(app, { banco }) {
           const l = normLinkedin(x.dados.linkedin); if (l) porLi.set(l, x);
           porNome.set(chaveNomeEmpresa(x.dados.nome, x.dados.empresa), x);
         }
+        const stEntrada = (await statusCfg(c)).find(s => s && ehEntrada(s.nome))?.nome || '';
         const ordMax = Number((await c.query(`select coalesce(max((dados->>'ord')::numeric), 0) as m from candidatos where dados->>'ord' ~ '^[0-9.]+$'`)).rows[0].m) || 0;
         const agora = new Date(), base = agora.getTime().toString(36) + crypto.randomBytes(2).toString('hex');
         const logLote = `Rodada ${rodada} · entregue pelo hunting (Claude) em ${dataBR(agora)}` + (texto(b.obs, 500) ? ` · ${texto(b.obs, 500)}` : '');
@@ -132,7 +139,7 @@ export async function rotasHunting(app, { banco }) {
             email: texto(it.email, 200), telefone: texto(it.telefone, 60), perfil: texto(it.perfil, 6000), obs: texto(it.obs, 2000),
             salario: '', pretensao: '', origem: 'rascunho', fonte, procedencia, rodada, loteId,
             capturadoEm: it.capturadoEm ? new Date(it.capturadoEm).toISOString() : agora.toISOString(),
-            status: '', matriz: '', etapa: null, anexos: [], anot: [], ord: ordMax + n,
+            status: stEntrada, matriz: '', etapa: null, anexos: [], anot: [], ord: ordMax + n,
             log: [{ data: agoraBR(agora), txt: logLote }],
           };
           await gravarEm(c, 'candidatos', id, dados, 0, SERVICO.id);
@@ -140,7 +147,7 @@ export async function rotasHunting(app, { banco }) {
           const reg = { id, versao: 1, dados }; nesteLote.add(id);
           if (nl) porLi.set(nl, reg); porNome.set(chaveNomeEmpresa(nome, empresa), reg);   // repetido dentro do próprio lote
         }
-        const resultado = { vagaId: vaga.id, vaga: codigoTxt(vaga.dados), rodada, criados: ids.length, revistos: revistos.length, duplicados: duplicados.length,
+        const resultado = { vagaId: vaga.id, vaga: codigoTxt(vaga.dados), rodada, status: stEntrada, criados: ids.length, revistos: revistos.length, duplicados: duplicados.length,
           ids, revistos_detalhe: revistos, duplicados_detalhe: duplicados };
         await c.query('insert into hunting_lotes (lote_id, vaga_id, resultado, criado_por) values ($1,$2,$3,$4)', [loteId, vaga.id, resultado, SERVICO.id]);
         return resultado;
@@ -166,7 +173,7 @@ export async function rotasHunting(app, { banco }) {
         if (!x || x.excluido_em) { mantidos.push({ id, nome: x?.dados?.nome || '', motivo: 'já tinha sido apagado' }); continue; }
         const d = x.dados;
         if (d.etapa) { mantidos.push({ id, nome: d.nome, motivo: 'já no Kanban' }); continue; }
-        if (String(d.status || '').trim()) { mantidos.push({ id, nome: d.nome, motivo: `já avaliado (${d.status})` }); continue; }
+        if (avaliado(d)) { mantidos.push({ id, nome: d.nome, motivo: `já avaliado (${d.status})` }); continue; }
         const outro = (await c.query('select 1 from historico where colecao = $1 and registro_id = $2 and quem <> $3 limit 1', ['candidatos', id, SERVICO.id])).rows[0];
         if (outro) { mantidos.push({ id, nome: d.nome, motivo: 'alterado por alguém da PS' }); continue; }
         await excluirEm(c, 'candidatos', id, x.versao, SERVICO.id);
@@ -180,19 +187,20 @@ export async function rotasHunting(app, { banco }) {
     return r;
   });
 
-  // Conversão por rodada: entregues, avaliados (status preenchido ou já no Kanban), verdes (status verde ou já no Kanban)
+  // Conversão por rodada: entregues, avaliados (status preenchido, menos Hunting LinkedIn, ou já no Kanban), selecionados, verdes (status verde ou já no Kanban)
   app.get('/api/hunting/conversao', async (req, resp) => {
     const vagas = await vagasAtivas(banco);
-    const cfg = (await banco.query("select dados from configuracoes where chave = 'statusRascunho'")).rows[0]?.dados;
-    const verdes = new Set((Array.isArray(cfg) ? cfg : STATUS_PADRAO).filter(s => s && s.cor === 'verde').map(s => semAcento(s.nome)));
+    const verdes = new Set((await statusCfg(banco)).filter(s => s && s.cor === 'verde').map(s => semAcento(s.nome)));
     const tx = (a, b) => (b ? Math.round(a / b * 1000) / 1000 : null);
     // taxaAvaliados = verdes / avaliados (qualidade do recorte); taxaEntregues = verdes / entregues.
     // A diferença vem de semVeredito (entregues ainda sem status): é o passivo da recrutadora. "taxa" = taxaAvaliados (compatibilidade).
     const conta = (lista, revistos = 0) => {
       const entregues = lista.length;
-      const avaliados = lista.filter(d => d.etapa || String(d.status || '').trim()).length;
-      const v = lista.filter(d => d.etapa || verdes.has(semAcento(d.status))).length;
-      return { entregues, avaliados, semVeredito: entregues - avaliados, verdes: v, revistos,
+      const avaliados = lista.filter(avaliado).length;
+      const ehVerde = d => d.etapa || verdes.has(semAcento(d.status));
+      const v = lista.filter(ehVerde).length;
+      const selecionados = lista.filter(d => ehVerde(d) || /^selecionad/.test(semAcento(d.status))).length;
+      return { entregues, avaliados, semVeredito: entregues - avaliados, selecionados, verdes: v, revistos,
         taxaAvaliados: tx(v, avaliados), taxaEntregues: tx(v, entregues), taxa: tx(v, avaliados) };
     };
     const huntingDa = async vagaId => (await banco.query(`select dados from candidatos where vaga_id = $1 and excluido_em is null and dados->>'origem' = 'rascunho'`, [vagaId])).rows.map(r => r.dados);

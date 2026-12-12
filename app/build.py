@@ -12,9 +12,9 @@ import pathlib, sys
 import urllib.parse
 
 AQUI = pathlib.Path(__file__).resolve().parent
-VERSAO = 'v0.61.1'
+VERSAO = 'v0.62'
 # Módulos aplicados por cima da base, em ordem (cada um tem um .js e, se precisar, um .css com o mesmo nome).
-MODULOS = ['v0.20_plataforma', 'v0.21_lote_a', 'v0.22_cadastro', 'v0.23_formulario', 'v0.24_extensao', 'v0.25_servidor', 'v0.26_lote_a3', 'v0.27_ficha', 'v0.28_banco_dash', 'v0.29_eligia_prompts', 'v0.29_1_ajustes', 'v0.29_2_prompts', 'v0.30_drive', 'v0.30_1_rolagem', 'v0.30_2_menu', 'v0.30_3_versao', 'v0.31_extensao_servidor', 'v0.32_inscricao', 'v0.33_feedback', 'v0.34_meu_cadastro', 'v0.35_gmail', 'v0.36_agenda', 'v0.36_1_comentarios', 'v0.37_avisos', 'v0.38_1_campos', 'v0.38_2_extensao', 'v0.39_retorno_agendado', 'v0.40_retorno_tags', 'v0.41_historico_retorno', 'v0.42_fases', 'v0.43_inscricoes', 'v0.44_inscricao_publica', 'v0.45_status_card', 'v0.46_lista_backup', 'v0.47_1_vagas_publicadas', 'v0.49_busca', 'v0.50_eligia_lista', 'v0.51_eligia_gemini', 'v0.52_eligia_quem', 'v0.53_vaga_certa', 'v0.54_eligia_contador', 'v0.55_hunting_aba', 'v0.56_eligia_ajustes', 'v0.57_feedback_filtro', 'v0.58_inscritos', 'v0.59_relatorio_final', 'v0.60_hunting_claude', 'v0.61_hunting_ajustes']
+MODULOS = ['v0.20_plataforma', 'v0.21_lote_a', 'v0.22_cadastro', 'v0.23_formulario', 'v0.24_extensao', 'v0.25_servidor', 'v0.26_lote_a3', 'v0.27_ficha', 'v0.28_banco_dash', 'v0.29_eligia_prompts', 'v0.29_1_ajustes', 'v0.29_2_prompts', 'v0.30_drive', 'v0.30_1_rolagem', 'v0.30_2_menu', 'v0.30_3_versao', 'v0.31_extensao_servidor', 'v0.32_inscricao', 'v0.33_feedback', 'v0.34_meu_cadastro', 'v0.35_gmail', 'v0.36_agenda', 'v0.36_1_comentarios', 'v0.37_avisos', 'v0.38_1_campos', 'v0.38_2_extensao', 'v0.39_retorno_agendado', 'v0.40_retorno_tags', 'v0.41_historico_retorno', 'v0.42_fases', 'v0.43_inscricoes', 'v0.44_inscricao_publica', 'v0.45_status_card', 'v0.46_lista_backup', 'v0.47_1_vagas_publicadas', 'v0.49_busca', 'v0.50_eligia_lista', 'v0.51_eligia_gemini', 'v0.52_eligia_quem', 'v0.53_vaga_certa', 'v0.54_eligia_contador', 'v0.55_hunting_aba', 'v0.56_eligia_ajustes', 'v0.57_feedback_filtro', 'v0.58_inscritos', 'v0.59_relatorio_final', 'v0.60_hunting_claude', 'v0.61_hunting_ajustes', 'v0.62_hunting_selecionados']
 
 s = (AQUI / 'src' / 'legado_v0.19.html').read_text(encoding='utf-8')
 

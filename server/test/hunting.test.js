@@ -99,15 +99,35 @@ test('desfazer lote: apaga só quem ninguém tocou', pular, async () => {
   for (const id of [a, b, c]) { const y = await ler(id); await t.como('gabu').del(`/api/candidatos/${id}?versao=${y.versao}`); }   // limpa para o próximo teste
 });
 
+test('status de entrada "Hunting LinkedIn" e selecionados', pular, async () => {
+  const cfg = [{ nome: 'Ok · movido para o Kanban', cor: 'verde', move: true }, { nome: 'Hunting Linkedin', cor: '' }, { nome: 'Selecionado', cor: 'amarelo' }, { nome: 'Acima da faixa', cor: 'vermelho' }];
+  await t.banco.query("insert into configuracoes (chave, dados) values ('statusRascunho', $1) on conflict (chave) do update set dados = excluded.dados", [JSON.stringify(cfg)]);
+  await t.como('gabu').put('/api/vagas/v132', { dados: { titulo: 'Outra vaga', codigo: 132, etapa: 'abertura' }, versao: 0 });
+  const j = (await comToken(token, 'POST', '/api/hunting/lote', lote({ vaga: 'PS 132', loteId: 'ps132-r1', itens: [
+    { nome: 'Ent A', linkedin: 'https://linkedin.com/in/ent-a' }, { nome: 'Ent B', linkedin: 'https://linkedin.com/in/ent-b' },
+    { nome: 'Ent C', linkedin: 'https://linkedin.com/in/ent-c' }, { nome: 'Ent D', linkedin: 'https://linkedin.com/in/ent-d' }] }))).json();
+  assert.equal(j.status, 'Hunting Linkedin');
+  const ler = async id => (await t.como('bela').get(`/api/candidatos/${id}`)).json();
+  const pos = async (id, status) => { const x = await ler(id); await t.como('bela').put(`/api/candidatos/${id}`, { dados: { ...x.dados, status }, versao: x.versao }); };
+  assert.equal((await ler(j.ids[0])).dados.status, 'Hunting Linkedin');
+  await pos(j.ids[0], 'Selecionado'); await pos(j.ids[1], 'Ok · movido para o Kanban'); await pos(j.ids[2], 'Acima da faixa');
+  const [r] = (await comToken(token, 'GET', '/api/hunting/conversao?vaga=PS%20132')).json();
+  assert.deepEqual([r.entregues, r.avaliados, r.semVeredito, r.selecionados, r.verdes], [4, 3, 1, 2, 1]);
+  const d = (await comToken(token, 'DELETE', '/api/hunting/lote/ps132-r1')).json();
+  assert.equal(d.apagados, 1, 'só o que continua Hunting Linkedin sai'); assert.equal(d.mantidos, 3);
+  await t.banco.query("delete from configuracoes where chave = 'statusRascunho'");
+  for (const id of j.ids.slice(0, 3)) { const y = await ler(id); await t.como('gabu').del(`/api/candidatos/${id}?versao=${y.versao}`); }
+});
+
 test('conversão por rodada e consolidada; trocar o token derruba o anterior', pular, async () => {
   const ids = (await t.banco.query("select id, versao, dados from candidatos where dados->>'rodada' = '1' order by id")).rows;
   await t.como('bela').put(`/api/candidatos/${ids[0].id}`, { dados: { ...ids[0].dados, status: 'Ok' }, versao: ids[0].versao });
   await t.como('bela').put(`/api/candidatos/${ids[1].id}`, { dados: { ...ids[1].dados, status: 'Acima da faixa' }, versao: ids[1].versao });
   const r = (await comToken(token, 'GET', '/api/hunting/conversao?vaga=PS%20131')).json();
   assert.deepEqual(r, [
-    { rodada: null, rotulo: 'Entrou antes da integração', entregues: 1, avaliados: 1, semVeredito: 0, verdes: 1, revistos: 0, taxaAvaliados: 1, taxaEntregues: 1, taxa: 1 },
-    { rodada: 1, rotulo: 'Rodada 1', entregues: 2, avaliados: 2, semVeredito: 0, verdes: 1, revistos: 1, taxaAvaliados: 0.5, taxaEntregues: 0.5, taxa: 0.5 },
-    { rodada: 2, rotulo: 'Rodada 2', entregues: 0, avaliados: 0, semVeredito: 0, verdes: 0, revistos: 3, taxaAvaliados: null, taxaEntregues: null, taxa: null }]);
+    { rodada: null, rotulo: 'Entrou antes da integração', entregues: 1, avaliados: 1, semVeredito: 0, selecionados: 1, verdes: 1, revistos: 0, taxaAvaliados: 1, taxaEntregues: 1, taxa: 1 },
+    { rodada: 1, rotulo: 'Rodada 1', entregues: 2, avaliados: 2, semVeredito: 0, selecionados: 1, verdes: 1, revistos: 1, taxaAvaliados: 0.5, taxaEntregues: 0.5, taxa: 0.5 },
+    { rodada: 2, rotulo: 'Rodada 2', entregues: 0, avaliados: 0, semVeredito: 0, selecionados: 0, verdes: 0, revistos: 3, taxaAvaliados: null, taxaEntregues: null, taxa: null }]);
   const tudo = (await comToken(token, 'GET', '/api/hunting/conversao')).json();
   assert.equal(tudo[0].vaga, 'PS 131'); assert.equal(tudo[0].entregues, 3); assert.equal(tudo[0].integracao.entregues, 2);
   const novo = (await t.como('gabu').post('/api/integracoes/hunting', {})).json().token;
