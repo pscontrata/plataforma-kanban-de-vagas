@@ -116,3 +116,19 @@ test('Google ocupado (503): tenta de novo uma vez; se continuar, avisa sem erro 
   assert.match(r2.json().erro, /ocupado/);
   ocupado = 0;
 });
+
+test('gerar (v0.68): parecer com o material, em texto livre, pela chave do servidor', pular, async () => {
+  const { como } = t;
+  status = 200; resposta = 'Parecer de teste';
+  assert.equal((await como('bela').post('/api/ia/gerar', { instrucao: '', conversa: [] })).statusCode, 400);
+  const r = await como('bela').post('/api/ia/gerar', { instrucao: 'Prompt do parecer (fictício)', conversa: ['Material fictício', 'Perguntas', 'pode seguir'] });
+  assert.equal(r.statusCode, 200, r.body); assert.equal(r.json().texto, JSON.stringify('Parecer de teste'));
+  const env = enviados.at(-1);
+  assert.equal(env.headers['x-goog-api-key'], CHAVE); assert.doesNotMatch(env.url, /key=/);
+  assert.deepEqual(env.corpo.contents.map(c => c.role), ['user', 'model', 'user']);
+  assert.equal(env.corpo.systemInstruction.parts[0].text, 'Prompt do parecer (fictício)');
+  assert.equal(env.corpo.generationConfig.responseMimeType, undefined, 'texto livre, não JSON');
+  status = 400;
+  assert.match((await como('bela').post('/api/ia/gerar', { instrucao: 'x', conversa: ['y'] })).json().erro, /não foi aceita/);
+  status = 200;
+});

@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.68 · 14/12/2026 · Parecer volta a ser gerado na plataforma
+Decisão da Gabu (14/12): revoga a regra de 11/12 (Gemini gratuito sem dado de candidato) para o parecer; o material são anotações do time e o perfil público do LinkedIn, e ela quer o parecer dentro da plataforma, sem copiar para o Claude. Decisões técnicas: (1) a chamada sai do navegador e vai pelo servidor, com a chave cifrada da EligIA (a chave antiga ficava nas configurações da tela, que vão para todos os navegadores, e estava inválida); (2) a resposta é texto livre, até 8192 tokens, temperatura 0,3; (3) conta no mesmo limite diário do Gemini da EligIA; (4) a leitura de perfil e currículo pelo Gemini da versão antiga continua usando a chave da tela (hoje inválida, cai na leitura simples): passar para o servidor se a Gabu pedir.
+
 ## v0.67 · 14/12/2026 · Gemini gratuito sem dado de candidato
 Relato da Gabu (14/12): o Parecer de uma candidata deu "Gemini falhou: API key not valid". Causa: o Parecer da versão antiga chama o Gemini direto do navegador com a chave guardada nas configurações da tela (inválida). Decisão: em vez de consertar a chave, desligar esse caminho, porque ele mandaria entrevistas, testes e dados da pessoa ao Gemini gratuito, contra a regra de 11/12. O bloqueio é no próprio navegador (nenhum pedido sai para o Gemini); volta quando houver a versão paga.
 

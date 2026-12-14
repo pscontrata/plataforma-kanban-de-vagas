@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.68 · 14/12/2026 · Parecer volta a ser gerado na plataforma
+- A Gabu tirou a regra de 11/12: o parecer pode mandar o material da pessoa ao Gemini. A v0.67 saiu.
+- O parecer passa pelo servidor (`POST /api/ia/gerar`), com a chave do Gemini guardada cifrada em Configurações › Integrações (a mesma da EligIA). O fluxo é o de antes: conferir material e perguntas, gerar o briefing, salvar na ficha.
+
 ## v0.67 · 14/12/2026 · Gemini gratuito sem dado de candidato
 - O navegador não chama mais o Gemini direto. O Parecer e a leitura de perfil e currículo da versão antiga mandavam o material da pessoa para o Gemini, o que a regra do Gemini gratuito proíbe. No Parecer, o caminho é "Copiar para o projeto Briefing no Claude"; a leitura de perfil e currículo usa a leitura simples (sem IA). A EligIA continua igual (passa pelo servidor e só leva a pergunta).
 

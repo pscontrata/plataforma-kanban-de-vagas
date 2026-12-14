@@ -69,9 +69,12 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
   const ehMaster = ctx => ctx.real.perfil === 'Master' && ctx.real.id === ctx.usuario.id;
   const registro = async () => (await banco.query('select dados, segredo from integracoes where nome = $1', [NOME])).rows[0] || null;
 
-  async function chamar(chave, conteudos) {
-    const corpo = { systemInstruction: { parts: [{ text: INSTRUCAO }] }, contents: conteudos,
-      generationConfig: { responseMimeType: 'application/json', responseSchema: ESQUEMA, temperature: 0.1, maxOutputTokens: 400 } };
+  // texto: { instrucao } devolve texto livre (parecer); sem ele, a resposta em JSON da EligIA
+  async function chamar(chave, conteudos, texto = null) {
+    const corpo = texto
+      ? { systemInstruction: { parts: [{ text: texto.instrucao }] }, contents: conteudos, generationConfig: { temperature: 0.3, maxOutputTokens: 8192 } }
+      : { systemInstruction: { parts: [{ text: INSTRUCAO }] }, contents: conteudos,
+        generationConfig: { responseMimeType: 'application/json', responseSchema: ESQUEMA, temperature: 0.1, maxOutputTokens: 400 } };
     for (let tentativa = 1; ; tentativa++) {
       let r;
       try { r = await buscar(`${URL_API}/models/${modelo}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': chave }, body: JSON.stringify(corpo) }); }
@@ -91,6 +94,7 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
       if (!r.ok) throw erroIa(502, `O Gemini respondeu com erro (${r.status}).`);
       const j = await r.json();
       const txt = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+      if (texto) { if (!txt.trim()) throw erroIa(502, 'O Gemini não devolveu texto (pode ter bloqueado o conteúdo). Tente de novo.'); return txt; }
       try { return JSON.parse(txt); } catch { throw erroIa(502, 'O Gemini respondeu num formato inesperado.'); }
     }
   }
@@ -155,6 +159,23 @@ export async function rotasIa(app, { banco, buscar = fetch }) {
       return { tipo: ['busca', 'contagem', 'atalho', 'ajuda'].includes(r.tipo) ? r.tipo : 'busca', termos,
         vaga: String(r.vaga || '').slice(0, 80), etapa: String(r.etapa || '').slice(0, 60),
         atalho: String(r.atalho || ''), resposta: String(r.resposta || '').slice(0, 800), usoHoje: usoHoje(), limiteDia: limiteDia() };
+    } catch (e) { if (e.publico) return resp.code(e.statusCode).send({ erro: e.message }); throw e; }
+  });
+
+  // v0.68: parecer do candidato pelo Gemini, com a chave guardada no servidor (a Gabu liberou o envio do material, 14/12).
+  // Corpo: { instrucao: prompt do parecer, conversa: [textos alternando pessoa e IA, começando pela pessoa] }
+  app.post('/api/ia/gerar', { bodyLimit: 2 * 1024 * 1024, config: { rateLimit: { max: 10, timeWindow: '1 minute' } } }, async (req, resp) => {
+    const chave = await chaveGuardada();
+    if (!chave) return resp.code(409).send({ erro: 'O Gemini não está ligado. A Master cola a chave em Configurações › Integrações.' });
+    if (usoHoje() >= limiteDia()) return resp.code(429).send({ erro: 'O limite de uso do Gemini de hoje acabou. Tente amanhã.' });
+    const instrucao = String(req.body?.instrucao || '').slice(0, 200000);
+    const conversa = (Array.isArray(req.body?.conversa) ? req.body.conversa : []).map(t => String(t || '').slice(0, 400000)).filter(Boolean).slice(0, 8);
+    if (!instrucao.trim() || !conversa.length) return resp.code(400).send({ erro: 'Faltou o prompt ou o material.' });
+    if (uso.dia !== hoje()) { uso.dia = hoje(); uso.n = 0; }
+    uso.n++;
+    try {
+      const txt = await chamar(chave, conversa.map((t, i) => ({ role: i % 2 ? 'model' : 'user', parts: [{ text: t }] })), { instrucao });
+      return { texto: txt, modelo };
     } catch (e) { if (e.publico) return resp.code(e.statusCode).send({ erro: e.message }); throw e; }
   });
 }
