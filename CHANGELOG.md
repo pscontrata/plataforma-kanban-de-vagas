@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.67 · 14/12/2026 · Gemini gratuito sem dado de candidato
+- O navegador não chama mais o Gemini direto. O Parecer e a leitura de perfil e currículo da versão antiga mandavam o material da pessoa para o Gemini, o que a regra do Gemini gratuito proíbe. No Parecer, o caminho é "Copiar para o projeto Briefing no Claude"; a leitura de perfil e currículo usa a leitura simples (sem IA). A EligIA continua igual (passa pelo servidor e só leva a pergunta).
+
 ## v0.66 · 12/12/2026 · Vagas importadas da plataforma anterior voltam a abrir
 - Candidatos importados com uma fonte que a tela não conhece travavam a vaga ao abrir o Kanban. Agora a fonte desconhecida é lida pelo critério de sempre (origem, observação, histórico) e o selo aparece como Hunting PS, Inscrição ou Indicação. Nenhum dado foi alterado.
 

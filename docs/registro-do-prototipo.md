@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.67 · 14/12/2026 · Gemini gratuito sem dado de candidato
+Relato da Gabu (14/12): o Parecer de uma candidata deu "Gemini falhou: API key not valid". Causa: o Parecer da versão antiga chama o Gemini direto do navegador com a chave guardada nas configurações da tela (inválida). Decisão: em vez de consertar a chave, desligar esse caminho, porque ele mandaria entrevistas, testes e dados da pessoa ao Gemini gratuito, contra a regra de 11/12. O bloqueio é no próprio navegador (nenhum pedido sai para o Gemini); volta quando houver a versão paga.
+
 ## v0.66 · 12/12/2026 · Vagas importadas da plataforma anterior voltam a abrir
 Relato da Gabu (12/12): durante a importação das vagas finalizadas, as vagas importadas não abriam. Causa: o selo de fonte do card (badgeFonte) não tratava fonte fora da lista FONTE, e a importação gravou outra fonte. Decisão: corrigir só a leitura na tela (fonteC), sem mexer nos dados nem na importação em andamento.
 
