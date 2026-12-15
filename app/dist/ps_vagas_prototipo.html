@@ -2259,7 +2259,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.68';
+const APP_VERSAO='v0.69';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -5863,7 +5863,7 @@ FASES.splice(0,FASES.length,
   'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador. Depois: status do hunting no card em todas as etapas do Kanban, separando desistência do candidato (tag vermelha, sem retorno) de reprovação da PS (rejeição com retorno) (v0.45).',
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
-  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); hunting entregue direto pela sessão de hunting (Claude), por token gerado pela Master em Integrações, com rodada, procedência e conversão por rodada na subaba Hunting (v0.60, 11/12); desfazer lote, revistos e as duas taxas (v0.61, 11/12); hunting chega como "Hunting LinkedIn" e a subaba ganha "Selecionados" (v0.62, 12/12); Master troca o código da vaga para manter o da plataforma anterior (v0.63, 12/12; na v0.65 passou para o Cadastro da vaga, também na vaga nova); hunting sem token dentro do ZeroTier, em qualquer máquina do time (v0.64, 12/12); vagas importadas da plataforma anterior voltam a abrir (v0.66, 12/12); parecer gerado de novo na plataforma, pelo Gemini com a chave do servidor (v0.68, 14/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
+  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); hunting entregue direto pela sessão de hunting (Claude), por token gerado pela Master em Integrações, com rodada, procedência e conversão por rodada na subaba Hunting (v0.60, 11/12); desfazer lote, revistos e as duas taxas (v0.61, 11/12); hunting chega como "Hunting LinkedIn" e a subaba ganha "Selecionados" (v0.62, 12/12); Master troca o código da vaga para manter o da plataforma anterior (v0.63, 12/12; na v0.65 passou para o Cadastro da vaga, também na vaga nova); hunting sem token dentro do ZeroTier, em qualquer máquina do time (v0.64, 12/12); vagas importadas da plataforma anterior voltam a abrir (v0.66, 12/12); parecer gerado de novo na plataforma, pelo Gemini com a chave do servidor (v0.68, 14/12), com o prompt de Pareceres de Candidatos (v0.69, 15/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44); contador de inscritos da vaga contando também as inscrições do servidor (v0.58, 11/12).'+
   ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46, com o botão Vagas publicadas no Pipeline (v0.47.1).'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
@@ -7439,6 +7439,49 @@ gemini=async function(sistema,usuario){
     // o botão dependia da chave antiga da tela; agora quem decide é o servidor (se a chave não estiver lá, ele avisa)
     return h.replace(/<button class="btn pri" disabled onclick="parecerPasso1\(\)">/,'<button class="btn pri" onclick="parecerPasso1()">')
      .replace(/<div class="mini" style="margin-top:6px">Sem chave do Gemini[^]*?<\/div>/,'');
+  };
+})();
+
+// ===================== v0.69: o parecer usa o prompt "Pareceres de Candidatos" (pedido da Gabu, 15/12/2026) =====================
+// O botão "Gerar parecer" usava o Prompt Mestre de Briefing de Candidato. O certo é o Prompt Mestre de Pareceres de
+// Candidatos (Drive, pasta PROMPTS PS), que já está na biblioteca de prompts da plataforma (Configurações): o texto vem
+// de lá, nunca do código, então uma versão nova no Drive vale aqui assim que a biblioteca for atualizada.
+// - Vai ao Gemini só a Parte B (o prompt em si), como manda a Parte A.
+// - Esse prompt entrega o parecer direto, sem prévia e sem perguntas: o fluxo é um passo só (gerar, revisar, salvar).
+// - A opinião da headhunter pode ir no campo de cima: volta separada como "Comentário interno".
+const promptParecer69=()=>(Array.isArray(CONFIG.bibPrompts)?CONFIG.bibPrompts:[]).find(p=>/pareceres? de candidatos?/.test(semAc(String(p.nome||p.drive||'')).toLowerCase())&&String(p.texto||'').trim())||null;
+function parteB69(t){t=String(t||'');const i=t.search(/PARTE B/i),f=t.search(/Fim do prompt\.?/i);return i>=0?t.slice(i,f>i?f+'Fim do prompt.'.length:undefined):t;}
+const ADAPT69=`\n\n---\nADAPTAÇÃO DE ENTREGA (só a forma; as regras acima continuam valendo): você está rodando dentro da Plataforma de Vagas da PS Contrata. O material vem da ficha do candidato (dados, perfil, LinkedIn, anotações das entrevistas, checklist e testes); as anotações das entrevistas são a fonte principal. O bloco [ANOTAÇÕES DA HEADHUNTER], quando houver, também é anotação dela (a opinião dela vai para o Comentário interno). Entregue só o parecer, em texto, usando **negrito** como no modelo.`;
+parecerPasso1=async function(){
+  const p=S.par,c=cand(p.id),pr=promptParecer69();
+  if(!pr){toast('Não achei o prompt "Pareceres de Candidatos" na biblioteca de prompts. Atualize a biblioteca em Configurações.');return;}
+  p.extra=($('#par_extra')||{}).value||'';
+  p.msg1=materialCand(c)+(p.extra?'\n\n[ANOTAÇÕES DA HEADHUNTER]\n'+p.extra:'');
+  p.carregando=true;render();
+  try{p.saida=await gemini(parteB69(pr.texto)+ADAPT69,[p.msg1]);p.etapa='final';p.pr69=pr;}catch(e){toast('Gemini falhou: '+e.message);}
+  p.carregando=false;render();
+};
+(function(){
+  const _m=mParecer;
+  mParecer=function(){
+    const pr=promptParecer69(),ver=pr?pr.versao||'':'';
+    let h=_m.apply(this,arguments);
+    h=h.replace(/<span class="badge b-neu">prompt [^<]*<\/span>/,`<span class="badge b-neu">Pareceres ${esc(ver)}</span>`);
+    if(S.par.etapa==='inicio'){
+      h=h.replace(/<div class="note" style="margin-top:0">Usa o <b>Prompt Mestre[^]*?<\/div>/,`<div class="note" style="margin-top:0">Usa o <b>Prompt Mestre de Pareceres de Candidatos ${esc(ver)}</b> (pasta PROMPTS PS) com tudo o que está na ficha: dados, perfil, LinkedIn, anotações das entrevistas, checklist e testes. O parecer sai pronto, sem perguntas; você revisa e salva na ficha.${pr?'':' <b>Atenção: o prompt não está na biblioteca de prompts.</b>'}</div>`)
+       .replace(/<label>Algo a acrescentar desde já\?[^<]*<\/label>/,'<label>Algo a acrescentar? (opcional: anotação que não está na ficha ou sua opinião sobre a pessoa, que volta separada como Comentário interno)</label>')
+       .replace(/(<button class="btn pri"[^>]*onclick="parecerPasso1\(\)">)1\. Conferir material \(Gemini\)/,'$1Gerar parecer (Gemini)')
+       .replace(/<button class="btn" onclick="copiarParaClaude\(\)">Copiar para o projeto Briefing no Claude<\/button>/,'');
+    }
+    if(S.par.etapa==='final')h=h.replace(/<div class="note" style="margin-top:0">Os blocos 09 e 10[^<]*<\/div>/,'<div class="note" style="margin-top:0">Revise antes de enviar ao cliente: apague o Comentário interno e confira se não sobrou campo entre colchetes, como [Nome].</div>');
+    return h;
+  };
+  const _s=salvarParecer;
+  salvarParecer=function(){
+    const pr=S.par.pr69,ant=CONFIG.prompts.parecer;
+    if(!pr)return _s.apply(this,arguments);
+    CONFIG.prompts.parecer=Object.assign({},ant,{versao:'Pareceres '+(pr.versao||'')});
+    try{return _s.apply(this,arguments);}finally{CONFIG.prompts.parecer=ant;}
   };
 })();
 

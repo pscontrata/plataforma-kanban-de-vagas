@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.69 · 15/12/2026 · Parecer com o prompt de Pareceres de Candidatos
+Correção da Gabu (15/12): o parecer usava o prompt de Briefing; o certo é o de Pareceres de Candidatos (v1.1, da Isabela). Decisões: (1) o texto vem da biblioteca de prompts da plataforma (sincronizada com o Drive), não do código, para valer a versão vigente; (2) só a Parte B vai ao Gemini, com uma nota curta de adaptação (fonte = ficha; o campo opcional vira anotação da headhunter e a opinião dela sai no Comentário interno); (3) um passo só, porque o prompt manda entregar sem prévia e sem perguntas; (4) a versão salva na ficha fica "Pareceres vX".
+
 ## v0.68 · 14/12/2026 · Parecer volta a ser gerado na plataforma
 Decisão da Gabu (14/12): revoga a regra de 11/12 (Gemini gratuito sem dado de candidato) para o parecer; o material são anotações do time e o perfil público do LinkedIn, e ela quer o parecer dentro da plataforma, sem copiar para o Claude. Decisões técnicas: (1) a chamada sai do navegador e vai pelo servidor, com a chave cifrada da EligIA (a chave antiga ficava nas configurações da tela, que vão para todos os navegadores, e estava inválida); (2) a resposta é texto livre, até 8192 tokens, temperatura 0,3; (3) conta no mesmo limite diário do Gemini da EligIA; (4) a leitura de perfil e currículo pelo Gemini da versão antiga continua usando a chave da tela (hoje inválida, cai na leitura simples): passar para o servidor se a Gabu pedir.
 

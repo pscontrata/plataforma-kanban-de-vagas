@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.69 · 15/12/2026 · Parecer com o prompt de Pareceres de Candidatos
+- O botão "Gerar parecer" passa a usar o Prompt Mestre de Pareceres de Candidatos (lido da biblioteca de prompts, que vem do Drive), no lugar do Briefing de Candidato. Vai só a Parte B. O parecer sai direto, sem perguntas: gerar, revisar e salvar na ficha. O botão de copiar para o Claude saiu.
+
 ## v0.68 · 14/12/2026 · Parecer volta a ser gerado na plataforma
 - A Gabu tirou a regra de 11/12: o parecer pode mandar o material da pessoa ao Gemini. A v0.67 saiu.
 - O parecer passa pelo servidor (`POST /api/ia/gerar`), com a chave do Gemini guardada cifrada em Configurações › Integrações (a mesma da EligIA). O fluxo é o de antes: conferir material e perguntas, gerar o briefing, salvar na ficha.
