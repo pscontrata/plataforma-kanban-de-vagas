@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.71 · 15/12/2026 · Painel de vagas por código
+- Os cards do Painel de vagas (quadro e lista) passam a vir pelo código, do maior para o menor. Código decimal (129.1) fica logo acima do inteiro; vaga sem código vai para o fim.
+
 ## v0.70 · 15/12/2026 · Parecer salvo aparece na ficha
 - O parecer salvo passa a aparecer na aba Entrevistas da ficha, na mesma lista das anotações e na ordem das datas, como "Parecer emitido por Fulana · data/hora · versão do prompt", com botão Copiar. Ao salvar, a plataforma volta para a ficha na aba Entrevistas com o parecer aberto.
 

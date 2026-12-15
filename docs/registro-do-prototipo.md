@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.71 · 15/12/2026 · Painel de vagas por código
+Pedido da Gabu (15/12): os cards do Painel de vagas não tinham ordem definida (vinham na ordem do servidor). Decisão: ordenar pelo código, decrescente, em todas as colunas e na lista, porque o código maior é a vaga mais nova; empate (não deveria ocorrer) pelo título. Só a exibição muda.
+
 ## v0.70 · 15/12/2026 · Parecer salvo aparece na ficha
 Pedido da Gabu (15/12): depois de salvar o parecer, ela não achou onde ficou (ficava só na lista dentro de "Gerar parecer"). Decisões: (1) mostrar o parecer na lista de anotações da aba Entrevistas, encaixado pela data, com selo azul "Parecer" e "Parecer emitido por [primeiro nome]"; (2) só leitura e Copiar, sem Excluir (nada apaga sem perguntar); (3) ao salvar, voltar para a ficha na aba Entrevistas com o parecer aberto. Nenhum dado muda: é só a leitura de `pareceres` que já existia.
 
