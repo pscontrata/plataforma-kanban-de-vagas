@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.73 · 15/12/2026 · Master exclui vaga
+Pedido da Gabu (15/12): não havia como excluir vaga (ex.: vaga de teste). Decisões: (1) só a Master, dentro do Cadastro da vaga (não na lista, para não clicar sem querer); (2) confirmação digitando o código, porque a exclusão leva junto todas as pessoas da vaga; (3) usa a exclusão que o servidor já tinha (marca `excluido_em` e grava o antes no histórico), então nada se perde e dá para recuperar; (4) fica registrado na auditoria.
+
 ## v0.72 · 15/12/2026 · Resumo no Cadastro de vagas
 Pedido da Gabu (15/12). Decisões: (1) os números usam as mesmas regras das colunas Status SLA2 e Status final da tabela, para nunca divergirem; (2) "Em aberto" soma status final Em andamento, Abrindo e Aguardando cliente (todas as vagas que não acabaram nem pararam); (3) "SLA2 em atraso" é o status SLA2 Atrasado, que inclui vaga concluída depois do prazo, igual à coluna; (4) o filtro Situação não muda os quadros, para o resumo não zerar; (5) ano vigente marcado na primeira abertura do Cadastro na sessão; no Pipeline ele não filtra, para não esconder vaga ativa aberta em ano anterior; (6) quadro clicável filtra só a tabela.
 

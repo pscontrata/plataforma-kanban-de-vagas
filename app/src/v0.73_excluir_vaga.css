@@ -1,0 +1,4 @@
+/* v0.73: botão de excluir vaga */
+.btn.red73{color:#C0392B;border-color:#E8B4AE}
+.btn.pri.red73{background:#C0392B;color:#fff;border-color:#C0392B}
+.btn.pri.red73:disabled{opacity:.45;cursor:not-allowed}

@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.73 · 15/12/2026 · Master exclui vaga
+- Botão "Excluir vaga" no Cadastro da vaga (só a Master). A confirmação mostra quantas pessoas saem junto e pede para digitar o código da vaga. No servidor a vaga e as pessoas só ficam marcadas como excluídas: continuam no histórico e podem ser recuperadas.
+
 ## v0.72 · 15/12/2026 · Resumo no Cadastro de vagas
 - Retângulo de resumo no Cadastro de vagas com seis quadros: total de vagas, em aberto (status final em andamento, abrindo ou aguardando cliente), SLA2 em andamento, SLA2 em atraso, canceladas e/ou paralisadas e perdidas. Segue os filtros (menos Situação); clicar num quadro filtra a tabela.
 - O filtro Ano já abre com o ano vigente no Cadastro (dá para marcar outros anos ou nenhum, que é todos). Esse ano automático não vale no Pipeline.
