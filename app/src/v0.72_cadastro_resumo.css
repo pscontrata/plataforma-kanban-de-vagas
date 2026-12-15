@@ -1,0 +1,6 @@
+/* v0.72: resumo do Cadastro de vagas */
+.res72{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.res72 .row{gap:8px;align-items:baseline}
+.res72 .kpis{margin:8px 0 2px;grid-template-columns:repeat(6,minmax(120px,1fr))}
+.res72 .kpi{background:#F9F8F4}
+@media (max-width:900px){.res72 .kpis{grid-template-columns:repeat(3,1fr)}}

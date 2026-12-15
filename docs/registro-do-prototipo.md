@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.72 · 15/12/2026 · Resumo no Cadastro de vagas
+Pedido da Gabu (15/12). Decisões: (1) os números usam as mesmas regras das colunas Status SLA2 e Status final da tabela, para nunca divergirem; (2) "Em aberto" soma status final Em andamento, Abrindo e Aguardando cliente (todas as vagas que não acabaram nem pararam); (3) "SLA2 em atraso" é o status SLA2 Atrasado, que inclui vaga concluída depois do prazo, igual à coluna; (4) o filtro Situação não muda os quadros, para o resumo não zerar; (5) ano vigente marcado na primeira abertura do Cadastro na sessão; no Pipeline ele não filtra, para não esconder vaga ativa aberta em ano anterior; (6) quadro clicável filtra só a tabela.
+
 ## v0.71 · 15/12/2026 · Painel de vagas por código
 Pedido da Gabu (15/12): os cards do Painel de vagas não tinham ordem definida (vinham na ordem do servidor). Decisão: ordenar pelo código, decrescente, em todas as colunas e na lista, porque o código maior é a vaga mais nova; empate (não deveria ocorrer) pelo título. Só a exibição muda.
 

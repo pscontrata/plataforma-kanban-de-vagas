@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.72 · 15/12/2026 · Resumo no Cadastro de vagas
+- Retângulo de resumo no Cadastro de vagas com seis quadros: total de vagas, em aberto (status final em andamento, abrindo ou aguardando cliente), SLA2 em andamento, SLA2 em atraso, canceladas e/ou paralisadas e perdidas. Segue os filtros (menos Situação); clicar num quadro filtra a tabela.
+- O filtro Ano já abre com o ano vigente no Cadastro (dá para marcar outros anos ou nenhum, que é todos). Esse ano automático não vale no Pipeline.
+
 ## v0.71 · 15/12/2026 · Painel de vagas por código
 - Os cards do Painel de vagas (quadro e lista) passam a vir pelo código, do maior para o menor. Código decimal (129.1) fica logo acima do inteiro; vaga sem código vai para o fim.
 
