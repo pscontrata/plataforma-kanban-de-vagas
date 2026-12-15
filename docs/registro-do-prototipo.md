@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.70 · 15/12/2026 · Parecer salvo aparece na ficha
+Pedido da Gabu (15/12): depois de salvar o parecer, ela não achou onde ficou (ficava só na lista dentro de "Gerar parecer"). Decisões: (1) mostrar o parecer na lista de anotações da aba Entrevistas, encaixado pela data, com selo azul "Parecer" e "Parecer emitido por [primeiro nome]"; (2) só leitura e Copiar, sem Excluir (nada apaga sem perguntar); (3) ao salvar, voltar para a ficha na aba Entrevistas com o parecer aberto. Nenhum dado muda: é só a leitura de `pareceres` que já existia.
+
 ## v0.69 · 15/12/2026 · Parecer com o prompt de Pareceres de Candidatos
 Correção da Gabu (15/12): o parecer usava o prompt de Briefing; o certo é o de Pareceres de Candidatos (v1.1, da Isabela). Decisões: (1) o texto vem da biblioteca de prompts da plataforma (sincronizada com o Drive), não do código, para valer a versão vigente; (2) só a Parte B vai ao Gemini, com uma nota curta de adaptação (fonte = ficha; o campo opcional vira anotação da headhunter e a opinião dela sai no Comentário interno); (3) um passo só, porque o prompt manda entregar sem prévia e sem perguntas; (4) a versão salva na ficha fica "Pareceres vX".
 

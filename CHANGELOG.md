@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.70 · 15/12/2026 · Parecer salvo aparece na ficha
+- O parecer salvo passa a aparecer na aba Entrevistas da ficha, na mesma lista das anotações e na ordem das datas, como "Parecer emitido por Fulana · data/hora · versão do prompt", com botão Copiar. Ao salvar, a plataforma volta para a ficha na aba Entrevistas com o parecer aberto.
+
 ## v0.69 · 15/12/2026 · Parecer com o prompt de Pareceres de Candidatos
 - O botão "Gerar parecer" passa a usar o Prompt Mestre de Pareceres de Candidatos (lido da biblioteca de prompts, que vem do Drive), no lugar do Briefing de Candidato. Vai só a Parte B. O parecer sai direto, sem perguntas: gerar, revisar e salvar na ficha. O botão de copiar para o Claude saiu.
 
