@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.77 · 16/12/2026 · Clientes: nova vaga × reposição
+- Resumo da ficha do cliente ganha "Novas vagas" e "Reposição" logo depois do total; o resumo geral ganha "Reposição". A tabela de vagas do cliente ganha a coluna Tipo.
+
 ## v0.76 · 16/12/2026 · Cliente sempre em caixa alta
 - Regra nova: nome de cliente em caixa alta. O campo Cliente da vaga e o "Nome usado" em Clientes viram caixa alta enquanto se digita e ao salvar (espaços sobrando saem).
 - No servidor (ajuste único, com backup antes): nomes do mesmo cliente que só mudavam em maiúscula e minúscula foram unificados (22 vagas) e todos os clientes passaram para caixa alta (115 vagas); cada vaga registra a troca no histórico.

@@ -1,0 +1,4 @@
+/* v0.77: mais quadros no resumo de Clientes */
+.res72 .kpis.k8{grid-template-columns:repeat(8,minmax(100px,1fr))}
+.res72 .kpis.k9{grid-template-columns:repeat(9,minmax(96px,1fr))}
+@media (max-width:1200px){.res72 .kpis.k8,.res72 .kpis.k9{grid-template-columns:repeat(5,1fr)}}
