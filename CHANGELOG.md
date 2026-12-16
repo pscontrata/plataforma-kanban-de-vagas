@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.79 · 16/12/2026 · Fechamento da vaga e controle de monitoramento
+- Ao mover um card para Contratado, a plataforma pergunta "Essa vaga foi fechada?". Sim abre o registro do fechamento: data de fechamento (vira o SLA2 real), candidato, telefone, admissão, garantia, headhunter, remuneração e benefícios e "Saiu?" (começa em Não).
+- Nova seção "5. Controle e monitoramento de vagas" no Cadastro da vaga, editável, com as datas de contato calculadas a partir da admissão (D0, D+15, D+45, D+60, D+90, D+120, D+150, D+180) limitadas pelo prazo de garantia. "Saiu?" = Sim encerra o monitoramento.
+- Cobrança e comissão passa a ser a seção 6. Toda mudança vai para o histórico da vaga.
+
 ## v0.78 · 16/12/2026 · Lista de clientes com novas × reposição
 - A tabela de Clientes ganha as colunas "Novas" e "Reposição", logo depois de "Vagas no período".
 
