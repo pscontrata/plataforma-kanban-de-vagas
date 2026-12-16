@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.75 · 16/12/2026 · Subaba Clientes no Cadastro de vagas
+- Cadastro de vagas ganha as subabas Vagas e Clientes. A lista de clientes nasce das vagas (não precisa cadastrar antes) e usa os mesmos filtros, com o ano vigente marcado.
+- Resumo: clientes com vaga, clientes com vaga em aberto, vagas em aberto, SLA2 em andamento e em atraso, canceladas e/ou paralisadas, perdidas. Tabela com nome usado, nome real, vagas no período por situação, anos com vaga e unidades; nomes escritos de jeitos diferentes aparecem como "parecido com".
+- Ficha do cliente: quadros só dele, dados (nome usado, nome real, contato, unidades e endereços, observação, com histórico) e as vagas em Todas, Em aberto, Concluídas, Canceladas/paralisadas, Perdidas e Reposição. Só a Master edita. Trocar o nome usado troca o cliente em todas as vagas dele; se o nome já existe, os dois viram um só (com confirmação).
+
 ## v0.74 · 16/12/2026 · Faturamento na Identificação da vaga
 - O campo Faturamento (R$) sai da seção 5 e vem para Identificação, logo depois de Gestor: preenche na abertura (previsto) e ajusta no fechamento. A seção 5 vira "Cobrança e comissão".
 - Calculadora opcional embaixo do campo: salário mensal + bônus do ano ÷ 12, vezes o % que o cliente paga (ex.: 80%); "Usar no faturamento" preenche o campo. Só o faturamento é gravado.

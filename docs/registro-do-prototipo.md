@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.75 · 16/12/2026 · Subaba Clientes no Cadastro de vagas
+Pedido da Gabu (16/12): clientes escritos de jeitos diferentes (maiúscula, "PS" e "PS Contrata") só se corrigiam vaga por vaga, e não havia visão por cliente. Decisões: (1) a lista vem das vagas, sem cadastro obrigatório, e os dados extras ficam na configuração `clientes` (gravada no servidor, com histórico; todos leem, só quem acessa Configurações grava); (2) o nome usado continua sendo o texto do campo Cliente da vaga, então nada muda em filtros, Dashboard e planilha; trocar o nome atualiza as vagas e cada uma registra a troca; (3) juntar dois nomes é trocar um pelo outro, com confirmação; (4) o dossiê do cliente fica para depois (campo de vínculo quando a Gabu quiser).
+
 ## v0.74 · 16/12/2026 · Faturamento na Identificação da vaga
 Pedido da Gabu (16/12): o faturamento (base da comissão de 2,5%) precisa estar no cadastro desde a entrada da vaga. Ele já existia, mas ficava na seção 5, depois de Classificação, e passava despercebido. Decisões: (1) o mesmo campo muda de lugar (nada muda em salvar, comissão, planilha e Dashboard); (2) continua visível só para quem tem a permissão de ver faturamento; (3) calculadora com a regra da Gabu (bônus anual ÷ 12 somado ao salário; clientes com acordo pagam 80%), que só preenche o campo e não grava os valores dela.
 
