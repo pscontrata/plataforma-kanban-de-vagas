@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.78 · 16/12/2026 · Lista de clientes com novas × reposição
+- A tabela de Clientes ganha as colunas "Novas" e "Reposição", logo depois de "Vagas no período".
+
 ## v0.77 · 16/12/2026 · Clientes: nova vaga × reposição
 - Resumo da ficha do cliente ganha "Novas vagas" e "Reposição" logo depois do total; o resumo geral ganha "Reposição". A tabela de vagas do cliente ganha a coluna Tipo.
 
