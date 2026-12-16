@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.76 · 16/12/2026 · Cliente sempre em caixa alta
+Pedido da Gabu (16/12), depois de ver a subaba Clientes: os pares que só diferiam em maiúscula e minúscula são o mesmo cliente, e a regra passa a ser caixa alta para todos. Feito direto no servidor (script único, quem = ajuste-claude, histórico em cada vaga e na configuração `clientes`), com backup antes de cada etapa. Na tela, o campo passa a converter sozinho. Nomes diferentes de verdade (ex.: sigla e nome completo do mesmo cliente) ficam para a Gabu juntar pela tela.
+
 ## v0.75 · 16/12/2026 · Subaba Clientes no Cadastro de vagas
 Pedido da Gabu (16/12): clientes escritos de jeitos diferentes (maiúscula, "PS" e "PS Contrata") só se corrigiam vaga por vaga, e não havia visão por cliente. Decisões: (1) a lista vem das vagas, sem cadastro obrigatório, e os dados extras ficam na configuração `clientes` (gravada no servidor, com histórico; todos leem, só quem acessa Configurações grava); (2) o nome usado continua sendo o texto do campo Cliente da vaga, então nada muda em filtros, Dashboard e planilha; trocar o nome atualiza as vagas e cada uma registra a troca; (3) juntar dois nomes é trocar um pelo outro, com confirmação; (4) o dossiê do cliente fica para depois (campo de vínculo quando a Gabu quiser).
 

@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.76 · 16/12/2026 · Cliente sempre em caixa alta
+- Regra nova: nome de cliente em caixa alta. O campo Cliente da vaga e o "Nome usado" em Clientes viram caixa alta enquanto se digita e ao salvar (espaços sobrando saem).
+- No servidor (ajuste único, com backup antes): nomes do mesmo cliente que só mudavam em maiúscula e minúscula foram unificados (22 vagas) e todos os clientes passaram para caixa alta (115 vagas); cada vaga registra a troca no histórico.
+
 ## v0.75 · 16/12/2026 · Subaba Clientes no Cadastro de vagas
 - Cadastro de vagas ganha as subabas Vagas e Clientes. A lista de clientes nasce das vagas (não precisa cadastrar antes) e usa os mesmos filtros, com o ano vigente marcado.
 - Resumo: clientes com vaga, clientes com vaga em aberto, vagas em aberto, SLA2 em andamento e em atraso, canceladas e/ou paralisadas, perdidas. Tabela com nome usado, nome real, vagas no período por situação, anos com vaga e unidades; nomes escritos de jeitos diferentes aparecem como "parecido com".
