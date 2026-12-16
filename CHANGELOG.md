@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.82 · 16/12/2026 · Seções do cadastro abrem e fecham
+- No Cadastro da vaga, clicar no título de uma seção abre ou fecha a seção. Botões "Abrir tudo" e "Recolher tudo" no topo. A escolha fica guardada no navegador.
+- Campo obrigatório vazio numa seção fechada: a seção abre sozinha ao salvar. Nada é apagado ao fechar uma seção.
+
 ## v0.81 · 16/12/2026 · Motivo da saída no monitoramento
 - Na seção 5 do Cadastro da vaga, quando "Saiu?" = Sim, aparece o campo opcional "Motivo da saída / observação". A mudança vai para o histórico da vaga.
 

@@ -1,0 +1,9 @@
+/* v0.82: seções do Cadastro da vaga abrem e fecham */
+#fv > h3{cursor:pointer;user-select:none;border-radius:8px;padding:6px 8px;margin-left:-8px;margin-right:-8px}
+#fv > h3:hover{background:rgba(0,109,199,.06)}
+#fv > h3::before{content:'▾';display:inline-block;width:16px;color:#006DC7;transition:transform .15s}
+#fv > h3.fech82::before{transform:rotate(-90deg)}
+#fv > h3.fech82{background:rgba(0,109,199,.04);margin-bottom:4px}
+#fv > .esc82{display:none !important}
+.bar82{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:-4px 0 6px}
+.bar82 .mini{margin-right:auto}
