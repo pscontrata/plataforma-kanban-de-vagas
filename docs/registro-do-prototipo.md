@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.80 · 16/12/2026 · Retorno manual (WhatsApp, telefone)
+Pedido da Gabu (16/12): retornos dados pelo WhatsApp ficavam como "Rejeitada · sem retorno". Agora o retorno manual é registrado na rejeição ou depois, pela ficha, em `retorno` do candidato (situação "manual", canal, data, quem registrou e observação).
+
 ## v0.79 · 16/12/2026 · Fechamento da vaga e controle de monitoramento
 Pedido da Gabu (16/12): registrar o fechamento no momento em que o card vai de Proposta para Contratado e gerar sozinho o calendário de contatos pós-admissão. Os contatos que aparecem dependem da garantia: 45 dias = 3; 60 = 4; 90 ou 100 = 5; 180 = 8. A janela antiga (SLA2 real + observação) foi substituída; a observação de fechamento continua no cadastro. Os dados ficam em `fechamento` dentro da vaga (candidato, telefone, admissão, remuneração, saiu, quem registrou e quando). A ligação com a aba Monitoramento fica para depois.
 

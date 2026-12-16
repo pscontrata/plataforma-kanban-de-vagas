@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.80 · 16/12/2026 · Retorno manual (WhatsApp, telefone)
+- Na janela de Rejeitar, nova opção "Retorno dado manualmente" com canal (WhatsApp, Telefone, Pessoalmente, Outro), data e o que foi dito. Não envia e-mail e não mostra o aviso de e-mail não marcado.
+- Na ficha, botão "Retorno manual" para registrar depois, inclusive em quem já foi rejeitado.
+- O card mostra "Rejeitada · retorno via WhatsApp 16/12" (ou a tag amarela, se a pessoa não foi rejeitada). Tudo vai para o histórico do candidato.
+
 ## v0.79 · 16/12/2026 · Fechamento da vaga e controle de monitoramento
 - Ao mover um card para Contratado, a plataforma pergunta "Essa vaga foi fechada?". Sim abre o registro do fechamento: data de fechamento (vira o SLA2 real), candidato, telefone, admissão, garantia, headhunter, remuneração e benefícios e "Saiu?" (começa em Não).
 - Nova seção "5. Controle e monitoramento de vagas" no Cadastro da vaga, editável, com as datas de contato calculadas a partir da admissão (D0, D+15, D+45, D+60, D+90, D+120, D+150, D+180) limitadas pelo prazo de garantia. "Saiu?" = Sim encerra o monitoramento.
