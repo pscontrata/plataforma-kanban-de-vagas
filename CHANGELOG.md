@@ -2,6 +2,9 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.81 · 16/12/2026 · Motivo da saída no monitoramento
+- Na seção 5 do Cadastro da vaga, quando "Saiu?" = Sim, aparece o campo opcional "Motivo da saída / observação". A mudança vai para o histórico da vaga.
+
 ## v0.80 · 16/12/2026 · Retorno manual (WhatsApp, telefone)
 - Na janela de Rejeitar, nova opção "Retorno dado manualmente" com canal (WhatsApp, Telefone, Pessoalmente, Outro), data e o que foi dito. Não envia e-mail e não mostra o aviso de e-mail não marcado.
 - Na ficha, botão "Retorno manual" para registrar depois, inclusive em quem já foi rejeitado.

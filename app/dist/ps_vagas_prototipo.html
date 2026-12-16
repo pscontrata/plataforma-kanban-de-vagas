@@ -2294,7 +2294,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.80';
+const APP_VERSAO='v0.81';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -5898,7 +5898,7 @@ FASES.splice(0,FASES.length,
   'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador. Depois: status do hunting no card em todas as etapas do Kanban, separando desistência do candidato (tag vermelha, sem retorno) de reprovação da PS (rejeição com retorno) (v0.45).',
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
-  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); hunting entregue direto pela sessão de hunting (Claude), por token gerado pela Master em Integrações, com rodada, procedência e conversão por rodada na subaba Hunting (v0.60, 11/12); desfazer lote, revistos e as duas taxas (v0.61, 11/12); hunting chega como "Hunting LinkedIn" e a subaba ganha "Selecionados" (v0.62, 12/12); Master troca o código da vaga para manter o da plataforma anterior (v0.63, 12/12; na v0.65 passou para o Cadastro da vaga, também na vaga nova); hunting sem token dentro do ZeroTier, em qualquer máquina do time (v0.64, 12/12); vagas importadas da plataforma anterior voltam a abrir (v0.66, 12/12); parecer gerado de novo na plataforma, pelo Gemini com a chave do servidor (v0.68, 14/12), com o prompt de Pareceres de Candidatos (v0.69, 15/12); parecer salvo aparece na aba Entrevistas, junto das anotações, como "Parecer emitido por Fulana" com data e hora (v0.70, 15/12); Painel de vagas ordenado pelo código, do maior para o menor (v0.71, 15/12); resumo no Cadastro de vagas (total, em aberto, SLA2 em andamento e em atraso, canceladas/paralisadas, perdidas), com o ano vigente no filtro (v0.72, 15/12); a Master exclui vaga pelo Cadastro da vaga, confirmando com o código (v0.73, 15/12); faturamento na Identificação da vaga, com calculadora de salário + bônus e % que o cliente paga (v0.74, 16/12); subaba Clientes no Cadastro de vagas, com resumo, ficha do cliente e troca do nome em todas as vagas (v0.75, 16/12); nome de cliente sempre em caixa alta, com os nomes repetidos unificados (v0.76, 16/12); Clientes separam nova vaga e reposição nos quadros e na tabela (v0.77, 16/12); lista de clientes com colunas Novas e Reposição (v0.78, 16/12); fechamento da vaga ao ir para Contratado e seção 5 Controle e monitoramento com datas de contato por garantia (v0.79, 16/12); retorno manual ao candidato por WhatsApp ou telefone, na rejeição e na ficha (v0.80, 16/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
+  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); hunting entregue direto pela sessão de hunting (Claude), por token gerado pela Master em Integrações, com rodada, procedência e conversão por rodada na subaba Hunting (v0.60, 11/12); desfazer lote, revistos e as duas taxas (v0.61, 11/12); hunting chega como "Hunting LinkedIn" e a subaba ganha "Selecionados" (v0.62, 12/12); Master troca o código da vaga para manter o da plataforma anterior (v0.63, 12/12; na v0.65 passou para o Cadastro da vaga, também na vaga nova); hunting sem token dentro do ZeroTier, em qualquer máquina do time (v0.64, 12/12); vagas importadas da plataforma anterior voltam a abrir (v0.66, 12/12); parecer gerado de novo na plataforma, pelo Gemini com a chave do servidor (v0.68, 14/12), com o prompt de Pareceres de Candidatos (v0.69, 15/12); parecer salvo aparece na aba Entrevistas, junto das anotações, como "Parecer emitido por Fulana" com data e hora (v0.70, 15/12); Painel de vagas ordenado pelo código, do maior para o menor (v0.71, 15/12); resumo no Cadastro de vagas (total, em aberto, SLA2 em andamento e em atraso, canceladas/paralisadas, perdidas), com o ano vigente no filtro (v0.72, 15/12); a Master exclui vaga pelo Cadastro da vaga, confirmando com o código (v0.73, 15/12); faturamento na Identificação da vaga, com calculadora de salário + bônus e % que o cliente paga (v0.74, 16/12); subaba Clientes no Cadastro de vagas, com resumo, ficha do cliente e troca do nome em todas as vagas (v0.75, 16/12); nome de cliente sempre em caixa alta, com os nomes repetidos unificados (v0.76, 16/12); Clientes separam nova vaga e reposição nos quadros e na tabela (v0.77, 16/12); lista de clientes com colunas Novas e Reposição (v0.78, 16/12); fechamento da vaga ao ir para Contratado e seção 5 Controle e monitoramento com datas de contato por garantia (v0.79, 16/12); retorno manual ao candidato por WhatsApp ou telefone, na rejeição e na ficha (v0.80, 16/12); motivo da saída opcional quando a pessoa sai na garantia (v0.81, 16/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44); contador de inscritos da vaga contando também as inscrições do servidor (v0.58, 11/12).'+
   ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46, com o botão Vagas publicadas no Pipeline (v0.47.1).'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
@@ -8056,6 +8056,25 @@ function retornoManual80(id){const c=cand(id);if(!c)return;const volta=S.candId?
   if(h.includes(alvo))return h.replace(alvo,alvo+bt);
   const rj=`<button class="btn red" onclick="rejeitarCand('${c.id}')">`;if(h.includes(rj))return h.replace(rj,bt+rj);
   return h.replace(/(onclick="desfazerRej\('[^']*'\)">[^<]*<\/button>)/,'$1'+bt);};})();
+
+// ===================== v0.81: motivo da saída no Controle e monitoramento =====================
+// Pedido da Gabu (16/12): quando "Saiu?" = Sim, ter ao lado um campo para o motivo da saída. Não é obrigatório.
+// Fica em v.fechamento.saiuObs e vai para o histórico da vaga quando muda.
+
+(function(){const _s=secao79;secao79=function(v){const h=_s.apply(this,arguments),f=v.fechamento||{},sim=(f.saiu||'Não')==='Sim';
+  const marca='o monitoramento para.</div></div>';if(!h.includes(marca))return h;
+  return h.replace(marca,marca+`<div class="fld" id="f81box" style="grid-column:span 2;${sim?'':'display:none'}"><label>Motivo da saída / observação <span class="mini">(opcional)</span></label>
+    <textarea class="in" name="f81obs" rows="2" placeholder="Ex.: pediu desligamento por proposta de outra empresa; não se adaptou à cultura">${esc(f.saiuObs||'')}</textarea></div>`);};})();
+
+(function(){const _c=cont79;cont79=function(){const r=_c.apply(this,arguments);
+  const fv=document.getElementById('fv'),s=fv&&fv.querySelector('[name=f79saiu]'),b=fv&&fv.querySelector('#f81box');
+  if(s&&b)b.style.display=s.value==='Sim'?'':'none';return r;};})();
+
+(function(){const _s=salvarVaga9;salvarVaga9=function(e,id){const fd=new FormData(e.target),tem=fd.has('f81obs'),o=String(fd.get('f81obs')||'').trim();
+  const r=_s.apply(this,arguments);
+  try{const v=id&&vagaById(id);if(v&&tem&&!S.modal){const f=v.fechamento||{};
+    if((f.saiuObs||'')!==o){v.fechamento=Object.assign(f,{saiuObs:o});logV(v,o?`Controle e monitoramento: motivo da saída "${o}"`:'Controle e monitoramento: motivo da saída apagado');}}}catch(err){}
+  return r;};})();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial
 if(!carregar())semear();

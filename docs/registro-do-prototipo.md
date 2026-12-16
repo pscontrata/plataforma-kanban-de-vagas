@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.81 · 16/12/2026 · Motivo da saída no monitoramento
+Pedido da Gabu (16/12): registrar o motivo quando a pessoa sai dentro da garantia, sem ser obrigatório. Fica em `fechamento.saiuObs`.
+
 ## v0.80 · 16/12/2026 · Retorno manual (WhatsApp, telefone)
 Pedido da Gabu (16/12): retornos dados pelo WhatsApp ficavam como "Rejeitada · sem retorno". Agora o retorno manual é registrado na rejeição ou depois, pela ficha, em `retorno` do candidato (situação "manual", canal, data, quem registrou e observação).
 
