@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.74 · 16/12/2026 · Faturamento na Identificação da vaga
+Pedido da Gabu (16/12): o faturamento (base da comissão de 2,5%) precisa estar no cadastro desde a entrada da vaga. Ele já existia, mas ficava na seção 5, depois de Classificação, e passava despercebido. Decisões: (1) o mesmo campo muda de lugar (nada muda em salvar, comissão, planilha e Dashboard); (2) continua visível só para quem tem a permissão de ver faturamento; (3) calculadora com a regra da Gabu (bônus anual ÷ 12 somado ao salário; clientes com acordo pagam 80%), que só preenche o campo e não grava os valores dela.
+
 ## v0.73 · 15/12/2026 · Master exclui vaga
 Pedido da Gabu (15/12): não havia como excluir vaga (ex.: vaga de teste). Decisões: (1) só a Master, dentro do Cadastro da vaga (não na lista, para não clicar sem querer); (2) confirmação digitando o código, porque a exclusão leva junto todas as pessoas da vaga; (3) usa a exclusão que o servidor já tinha (marca `excluido_em` e grava o antes no histórico), então nada se perde e dá para recuperar; (4) fica registrado na auditoria.
 

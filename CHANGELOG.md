@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.74 · 16/12/2026 · Faturamento na Identificação da vaga
+- O campo Faturamento (R$) sai da seção 5 e vem para Identificação, logo depois de Gestor: preenche na abertura (previsto) e ajusta no fechamento. A seção 5 vira "Cobrança e comissão".
+- Calculadora opcional embaixo do campo: salário mensal + bônus do ano ÷ 12, vezes o % que o cliente paga (ex.: 80%); "Usar no faturamento" preenche o campo. Só o faturamento é gravado.
+
 ## v0.73 · 15/12/2026 · Master exclui vaga
 - Botão "Excluir vaga" no Cadastro da vaga (só a Master). A confirmação mostra quantas pessoas saem junto e pede para digitar o código da vaga. No servidor a vaga e as pessoas só ficam marcadas como excluídas: continuam no histórico e podem ser recuperadas.
 
