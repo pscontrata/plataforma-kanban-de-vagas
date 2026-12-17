@@ -248,6 +248,11 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.87 · 17/12/2026 · Fim da garantia no monitoramento
+
+- Coluna "Fim da garantia" logo depois de Admissão: data de admissão + dias de garantia (ex.: 14/12 + 100 dias = 24/03).
+- Garantia já terminada aparece apagada; terminando nos próximos 15 dias, em azul. Passar o mouse mostra a conta.
+
 ## v0.86 · 17/12/2026 · Cancelado, Perdido e Paralisado no status do cadastro
 
 - Campo "Status do SLA2" do cadastro ganha Cancelado, Perdido e Paralisado, além de Automático, Atingido e Atrasado.

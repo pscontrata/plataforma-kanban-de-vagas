@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.87 · 17/12/2026 · Fim da garantia no monitoramento
+
+- Coluna "Fim da garantia" logo depois de Admissão: data de admissão + dias de garantia (ex.: 14/12 + 100 dias = 24/03).
+- Garantia já terminada aparece apagada; terminando nos próximos 15 dias, em azul. Passar o mouse mostra a conta.
+
 ## v0.86 · 17/12/2026 · Cancelado, Perdido e Paralisado no status do cadastro
 
 - Campo "Status do SLA2" do cadastro ganha Cancelado, Perdido e Paralisado, além de Automático, Atingido e Atrasado.
