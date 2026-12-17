@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.84 · 16/12/2026 · Monitoramento pós-admissão
+- A aba Monitoramento vira uma planilha: atualização do financeiro, empresa, vaga, candidato, contato, fechamento, admissão, garantia, dupla de headhunter, remuneração e benefícios, saiu?, contatos 1º a 8º (só os que cabem na garantia) e motivo da saída.
+- Filtros por ano da admissão, empresa, vaga, atualização, candidato, saiu?, headhunter e situação dos contatos; quadros-resumo clicáveis (em garantia, contato atrasado, próximos 7 dias, saíram).
+- Ficha de cada pessoa com os contatos (feito?, data, quem fez, comentário do candidato e do cliente) e histórico. Vagas fechadas pela plataforma entram sozinhas.
+- A coluna Atualização é só do financeiro (e da Master); a lista de status fica em Monitoramento › Controle financeiro.
+- Servidor: coleção nova "monitoramentos" (migração 008), com versão e histórico; lê e grava quem vê candidatos ou o financeiro.
+
 ## v0.83 · 16/12/2026 · Resumo de Clientes clicável e observação ao lado do "Saiu?"
 - Cadastro de vagas › Clientes: clicar num quadro do resumo (em aberto, SLA2 em andamento, SLA2 em atraso, canceladas/paralisadas, perdidas, reposição) mostra só os clientes com vaga naquela situação. Clicar de novo, em "Clientes com vaga" ou em "Mostrar todos" volta à lista completa.
 - Seção 5 do cadastro: a caixa de observação fica sempre ao lado do "Saiu?".

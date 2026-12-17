@@ -248,6 +248,9 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.84 · 16/12/2026 · Monitoramento pós-admissão
+Pedido da Gabu (16/12): trazer a planilha de monitoramento (aba geral, base desde 2020) para a plataforma e passar a fazer os contatos por ela. A base histórica fica na coleção `monitoramentos` (uma linha por pessoa, com `contatos` 1 a 8); quem é fechado pela plataforma vem de `fechamento` da vaga (v0.79) e as mudanças dessa linha vão para o histórico da vaga. As datas previstas são calculadas (admissão + 0, 15, 45, 60, 90, 120, 150, 180 dias). A lista de status do financeiro fica num registro de configuração da própria coleção, para o financeiro poder mudar sem ter acesso a Configurações.
+
 ## v0.83 · 16/12/2026 · Resumo de Clientes clicável e observação ao lado do "Saiu?"
 Pedidos da Gabu (16/12). O filtro do resumo escolhe os clientes que têm pelo menos uma vaga na situação; as colunas da lista continuam contando todas as vagas do cliente no período. A observação ao lado do "Saiu?" usa o mesmo campo da v0.81 (`fechamento.saiuObs`).
 

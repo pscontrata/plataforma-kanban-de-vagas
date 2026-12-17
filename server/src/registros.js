@@ -6,6 +6,7 @@ export const COLECOES = {
   vagas: { tabela: 'vagas', extras: {} },
   candidatos: { tabela: 'candidatos', extras: { vaga_id: d => d.vagaId ?? null } },
   indicacoes: { tabela: 'indicacoes', extras: {} },
+  monitoramentos: { tabela: 'monitoramentos', extras: {} },
   // só e-mail de verdade vai para a coluna de login ("(a confirmar)" ou vazio ficam de fora)
   usuarios: { tabela: 'usuarios', extras: { email: d => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim()) ? String(d.email).trim() : null) } },
 };

@@ -66,5 +66,7 @@ export const REGRAS = {
   vagas: { ler: p => p.pipeline, gravar: p => p.candidatos || p.financeiro || p.config },
   candidatos: { ler: p => p.candidatos, gravar: p => p.candidatos },
   indicacoes: { ler: p => p.indicacoes, gravar: p => p.indicacoes },
+  // monitoramento pós-admissão: recrutadoras fazem os contatos; o financeiro atualiza a coluna dele
+  monitoramentos: { ler: p => p.candidatos || p.financeiro, gravar: p => p.candidatos || p.financeiro },
   usuarios: { ler: () => true, gravar: p => p.config || p.candidatos },   // recrutadoras ajustam a jornada no planejamento
 };

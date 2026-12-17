@@ -1,0 +1,24 @@
+/* v0.84: Monitoramento pós-admissão */
+.f84{padding:10px 12px}
+.g84{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;align-items:center}
+.chip84{border:1px solid #d8dde3;background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:#24272B}
+.chip84.on{background:#006DC7;border-color:#006DC7;color:#fff}
+.kpis.k84{grid-template-columns:repeat(5,minmax(0,1fr))}
+.t84w{max-height:68vh;overflow:auto}
+.t84{font-size:12.5px;white-space:nowrap}
+.t84 thead th{position:sticky;top:0;background:#F9F8F4;z-index:1;vertical-align:bottom}
+.t84 td{vertical-align:top}
+.t84 .rem84{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.c84h{text-align:center}
+.c84{text-align:center;border-radius:6px;padding:2px 6px;font-size:11.5px;display:inline-block}
+td.c84{display:table-cell}
+.c84.feito{background:#e3f3e8;color:#1d6b38}
+.c84.atr{background:#fde8e6;color:#a8322a;font-weight:600}
+.c84.prox{background:#fff4d6;color:#8a5a00;font-weight:600}
+.c84.fut{background:#eef2f6;color:#5b6570}
+.c84.nao{background:#f6e9e9;color:#8a4a4a}
+.c84.enc{background:#efefef;color:#8a8a8a}
+.c84.na{color:#c3c8ce}
+.leg84{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ct84 td{vertical-align:top}
+.ct84 textarea{min-width:200px}
