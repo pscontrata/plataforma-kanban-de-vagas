@@ -2,6 +2,10 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.83 · 16/12/2026 · Resumo de Clientes clicável e observação ao lado do "Saiu?"
+- Cadastro de vagas › Clientes: clicar num quadro do resumo (em aberto, SLA2 em andamento, SLA2 em atraso, canceladas/paralisadas, perdidas, reposição) mostra só os clientes com vaga naquela situação. Clicar de novo, em "Clientes com vaga" ou em "Mostrar todos" volta à lista completa.
+- Seção 5 do cadastro: a caixa de observação fica sempre ao lado do "Saiu?".
+
 ## v0.82 · 16/12/2026 · Seções do cadastro abrem e fecham
 - No Cadastro da vaga, clicar no título de uma seção abre ou fecha a seção. Botões "Abrir tudo" e "Recolher tudo" no topo. A escolha fica guardada no navegador.
 - Campo obrigatório vazio numa seção fechada: a seção abre sozinha ao salvar. Nada é apagado ao fechar uma seção.
