@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.86 · 17/12/2026 · Cancelado, Perdido e Paralisado no status do cadastro
+
+- Campo "Status do SLA2" do cadastro ganha Cancelado, Perdido e Paralisado, além de Automático, Atingido e Atrasado.
+- Escolher uma delas leva a vaga para a etapa Cancelada ou Paralisada pelo mesmo caminho do Pipeline: pede o motivo, registra no histórico e encerra o link de inscrição. Perdido é Cancelada com situação Perda.
+- Vaga já cancelada ou paralisada abre com a opção certa marcada; trocar Cancelado por Perdido (e o contrário) acerta a situação e fica no histórico.
+- Desistir do motivo no meio não muda nada na vaga.
+
 ## v0.85 · 16/12/2026 · Monitoramento com cara de planilha
 
 - Atualização do financeiro editável direto na tabela (financeiro e Master), com registro no histórico.
