@@ -2,6 +2,14 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.85 · 16/12/2026 · Monitoramento com cara de planilha
+
+- Atualização do financeiro editável direto na tabela (financeiro e Master), com registro no histórico.
+- Filtros numa linha só, em lista suspensa de múltipla escolha, como no Cadastro: Ano (ano vigente já marcado), Mês, Empresa, Vaga, Atualização, Saiu?, Headhunter, Contatos e busca por candidato.
+- Cabeçalho da tabela fixo ao rolar e barra de rolagem horizontal sempre visível.
+- Colunas mais estreitas; arrastar a borda do título muda a largura, guardada no navegador.
+- Linhas mais compactas.
+
 ## v0.84 · 16/12/2026 · Monitoramento pós-admissão
 - A aba Monitoramento vira uma planilha: atualização do financeiro, empresa, vaga, candidato, contato, fechamento, admissão, garantia, dupla de headhunter, remuneração e benefícios, saiu?, contatos 1º a 8º (só os que cabem na garantia) e motivo da saída.
 - Filtros por ano da admissão, empresa, vaga, atualização, candidato, saiu?, headhunter e situação dos contatos; quadros-resumo clicáveis (em garantia, contato atrasado, próximos 7 dias, saíram).

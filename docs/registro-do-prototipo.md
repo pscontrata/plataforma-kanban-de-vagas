@@ -248,6 +248,14 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.85 · 16/12/2026 · Monitoramento com cara de planilha
+
+- Atualização do financeiro editável direto na tabela (financeiro e Master), com registro no histórico.
+- Filtros numa linha só, em lista suspensa de múltipla escolha, como no Cadastro: Ano (ano vigente já marcado), Mês, Empresa, Vaga, Atualização, Saiu?, Headhunter, Contatos e busca por candidato.
+- Cabeçalho da tabela fixo ao rolar e barra de rolagem horizontal sempre visível.
+- Colunas mais estreitas; arrastar a borda do título muda a largura, guardada no navegador.
+- Linhas mais compactas.
+
 ## v0.84 · 16/12/2026 · Monitoramento pós-admissão
 Pedido da Gabu (16/12): trazer a planilha de monitoramento (aba geral, base desde 2020) para a plataforma e passar a fazer os contatos por ela. A base histórica fica na coleção `monitoramentos` (uma linha por pessoa, com `contatos` 1 a 8); quem é fechado pela plataforma vem de `fechamento` da vaga (v0.79) e as mudanças dessa linha vão para o histórico da vaga. As datas previstas são calculadas (admissão + 0, 15, 45, 60, 90, 120, 150, 180 dias). A lista de status do financeiro fica num registro de configuração da própria coleção, para o financeiro poder mudar sem ter acesso a Configurações.
 

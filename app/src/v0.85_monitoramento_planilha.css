@@ -1,0 +1,16 @@
+/* v0.85: Monitoramento com cara de planilha */
+.filters.f85{gap:6px;margin-bottom:10px}
+.filters.f85 .mselb{white-space:nowrap}
+.filters.f85 .mselp{max-height:320px;overflow:auto;z-index:20}
+.cand85{width:150px;flex:0 0 auto}
+.t84w{max-height:none;overflow:scroll}
+.t85{table-layout:fixed;overflow:visible !important}
+.t85 th{position:sticky;top:0;z-index:2;background:#F9F8F4;padding-right:10px}
+.t85 th,.t85 td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t85 td.c84{white-space:nowrap}
+.rz85{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize}
+.rz85:hover{background:rgba(0,109,199,.25)}
+.t85 th{position:sticky}
+.fin85{padding:0 2px;font-size:12px;height:24px;min-height:0;width:100%;border-color:transparent;background-color:transparent}
+.fin85:hover,.fin85:focus{border-color:#d8dde3;background-color:#fff}
+.t85 td{padding:5px 8px}
