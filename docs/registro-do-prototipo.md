@@ -248,6 +248,15 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.89 · 18/12/2026 · Dashboard › Resumo executivo, metas anuais e vagas para entrar
+
+- Nova subaba Dashboard › Resumo executivo (Master e financeiro), com o fechamento de resultados que antes saía do BI: resumo do ano (fechadas com reposição separada, ticket médio, abertas, em atraso, para entrar, perdidas), faturamento por mês com o potencial do mês, indicador de faturamento (meta x realizado, desvio acumulado, trimestres), atingimento do SLA2 acumulado, fechamento do mês (mês atual já marcado), fechamentos de cada mês, vagas abertas (em andamento e em atraso), vagas para entrar, carga por headhunter e resultado por headhunter (potencial x realizado, status das vagas, comissão com e sem).
+- Botão Apresentar: uma seção por tela, setas do teclado para passar, Esc para sair.
+- Regras do BI: faturamento no mês do SLA2 real; cancelada só entra com "cobrar? Sim"; o status ajustado à mão no cadastro vale também para vaga cancelada no atingimento do SLA2; potencial do mês pela data meta do SLA2; vagas de teste e internas ficam fora.
+- Configurações › Metas anuais: meta de faturamento por mês, meta do SLA2 e outros indicadores por ano (com cópia do ano anterior e histórico).
+- Lista de vagas para entrar (Sim, Aguardando, Não), editada pela Master no próprio resumo, com histórico.
+- Metas e vagas para entrar ficam só no servidor e só para quem acessa Configurações.
+
 ## v0.88 · 18/12/2026 · Monitoramento: data prevista editável, duplicados e excluir
 
 - Na ficha, a data "Previsto" de cada contato pode ser mudada à mão (ex.: fazer no dia 15 em vez do 14). A calculada continua sendo o padrão; a mudada fica em azul e entra no histórico. Voltar para a calculada desfaz.

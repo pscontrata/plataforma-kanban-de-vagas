@@ -6,7 +6,7 @@ import { CHAVE_FB, feedbacksVisiveis } from './feedbacks.js';
 
 const ehObjeto = v => v && typeof v === 'object' && !Array.isArray(v);
 const CHAVE_CONFIG = /^[a-zA-Z0-9_]{1,60}$/;
-const CONFIG_RESTRITA = new Set(['integr']);   // integrações (endereços e chaves): só quem acessa Configurações
+const CONFIG_RESTRITA = new Set(['integr', 'metas89', 'paraEntrar89']);   // integrações (endereços e chaves), metas e vagas para entrar: só quem acessa Configurações
 const proibido = resp => resp.code(403).send({ erro: 'Seu perfil não tem acesso a isto.' });
 // configurações como a pessoa pode ver: sem as restritas e só com os próprios feedbacks
 function cfgParaPerfil(cfg, ctx) {
