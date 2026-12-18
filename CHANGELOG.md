@@ -2,6 +2,13 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.88 · 18/12/2026 · Monitoramento: data prevista editável, duplicados e excluir
+
+- Na ficha, a data "Previsto" de cada contato pode ser mudada à mão (ex.: fazer no dia 15 em vez do 14). A calculada continua sendo o padrão; a mudada fica em azul e entra no histórico. Voltar para a calculada desfaz.
+- Status do contato (atrasado, próximos 7 dias) passa a contar pela data mudada, quando houver.
+- Linha da planilha que repete uma pessoa já fechada pela plataforma (mesmo candidato e empresa) ganha o selo "duplicado" e um aviso na ficha, para a Master excluir.
+- Linha que vem do fechamento de uma vaga pode ser tirada do monitoramento (Master), sem mudar a vaga; volta pelo aviso no fim da tabela. Tudo fica no histórico da vaga.
+
 ## v0.87 · 17/12/2026 · Fim da garantia no monitoramento
 
 - Coluna "Fim da garantia" logo depois de Admissão: data de admissão + dias de garantia (ex.: 14/12 + 100 dias = 24/03).
