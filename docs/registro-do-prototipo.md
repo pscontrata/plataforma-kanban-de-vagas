@@ -248,6 +248,11 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.90 · 18/12/2026 · Master sempre vê o financeiro
+
+- O perfil Master (e o Financeiro) passa a ter sempre a permissão financeiro na tela, igual ao servidor. Uma importação de 02/12 tinha regravado os perfis sem essa chave, o que escondia o Resumo executivo e os campos de faturamento e comissão da Master.
+- A permissão também foi devolvida nos perfis salvos no servidor, com histórico.
+
 ## v0.89 · 18/12/2026 · Dashboard › Resumo executivo, metas anuais e vagas para entrar
 
 - Nova subaba Dashboard › Resumo executivo (Master e financeiro), com o fechamento de resultados que antes saía do BI: resumo do ano (fechadas com reposição separada, ticket médio, abertas, em atraso, para entrar, perdidas), faturamento por mês com o potencial do mês, indicador de faturamento (meta x realizado, desvio acumulado, trimestres), atingimento do SLA2 acumulado, fechamento do mês (mês atual já marcado), fechamentos de cada mês, vagas abertas (em andamento e em atraso), vagas para entrar, carga por headhunter e resultado por headhunter (potencial x realizado, status das vagas, comissão com e sem).
