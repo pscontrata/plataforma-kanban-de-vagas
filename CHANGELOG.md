@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.91 · 31/12/2026 · Cadastro de vagas: concluídas por data de conclusão
+
+- Quadro "Concluídas" no resumo do Cadastro de vagas, clicável como os outros.
+- Filtro "Concluída entre" (mês inicial e final, com atalho "Este mês") pela data do SLA2 real; vaga finalizada sem SLA2 real usa a data de fim. Com ele marcado, Ano e Mês de abertura ficam de lado, porque a vaga pode abrir num ano e fechar em outro.
+- Com o filtro marcado, a tabela vem da conclusão mais recente para a mais antiga e mostra o total: vagas, reposições e, para quem vê o financeiro, faturamento e comissão a pagar.
+
 ## v0.90 · 18/12/2026 · Master sempre vê o financeiro
 
 - O perfil Master (e o Financeiro) passa a ter sempre a permissão financeiro na tela, igual ao servidor. Uma importação de 02/12 tinha regravado os perfis sem essa chave, o que escondia o Resumo executivo e os campos de faturamento e comissão da Master.

@@ -675,6 +675,14 @@ td.c84{display:table-cell}
 .prh89 .btn:disabled{opacity:.35}
 @media (max-width:700px){.s89{padding:14px}.meses89,.cap89{grid-template-columns:1fr}.k89{flex-basis:46%}.prb89{padding:14px}}
 @media print{.nav89,.topo89,.tb89 summary{display:none}.s89{break-inside:avoid;border:none}}
+/* v0.91 · filtro de conclusão no Cadastro de vagas */
+.conc91{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
+.conc91.on{border-color:#006DC7;background:#eef5fc}
+.conc91 input.in{width:auto;min-width:130px}
+.tot91{margin:4px 0 10px;padding:8px 12px;border-left:3px solid #006DC7;background:#eef5fc;border-radius:8px;color:#24272B;font-size:14px}
+@media (max-width:700px){.conc91{flex-wrap:wrap}.conc91 input.in{min-width:0;flex:1}}
+/* Ano e Mês (abertura) ficam de lado enquanto o filtro de conclusão vale */
+.conc91f > .msel:nth-of-type(1) .mselb.on,.conc91f > .msel:nth-of-type(2) .mselb.on{opacity:.45;text-decoration:line-through;background:#fff;border-color:#d9dde3;color:#24272B}
 </style></head><body><script>
 // ===== DADOS DO PROTÓTIPO (em memória; recarregar a página volta ao estado inicial) =====
 const HOJE = new Date(); HOJE.setHours(12,0,0,0);
@@ -2424,7 +2432,7 @@ dadosFunil=function(v){
 };
 ROT_CLIENTE.reserva=ROT_RES;
 // ===================== v0.7: grava, migra kanban, encerra link, prompt do Drive =====================
-const APP_VERSAO='v0.90';
+const APP_VERSAO='v0.91';
 CONFIG.integr.tokenPS=''; // token fora do código: preencher em Configurações › Integrações (fica só no navegador)
 CONFIG.motivosEncerramento={paralisada:['Cliente pediu pausa','Orçamento do cliente','Reestruturação no cliente','Aguardando definição do perfil','Outro'],
   cancelada:['Cliente desistiu da contratação','Cliente contratou por conta própria','Vaga preenchida internamente no cliente','Encerramento do contrato','Outro']};
@@ -6028,7 +6036,7 @@ FASES.splice(0,FASES.length,
   'Pipeline, vaga, hunting, inscrições, Kanban, ficha, testes, relatório da vaga, dashboard, configurações e perfis, gravando no navegador. Depois: status do hunting no card em todas as etapas do Kanban, separando desistência do candidato (tag vermelha, sem retorno) de reprovação da PS (rejeição com retorno) (v0.45).',
   'Feito (v0.9, 21/10)','b-sim'],
  ['Fase 2','Captura de candidatos',
-  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); hunting entregue direto pela sessão de hunting (Claude), por token gerado pela Master em Integrações, com rodada, procedência e conversão por rodada na subaba Hunting (v0.60, 11/12); desfazer lote, revistos e as duas taxas (v0.61, 11/12); hunting chega como "Hunting LinkedIn" e a subaba ganha "Selecionados" (v0.62, 12/12); Master troca o código da vaga para manter o da plataforma anterior (v0.63, 12/12; na v0.65 passou para o Cadastro da vaga, também na vaga nova); hunting sem token dentro do ZeroTier, em qualquer máquina do time (v0.64, 12/12); vagas importadas da plataforma anterior voltam a abrir (v0.66, 12/12); parecer gerado de novo na plataforma, pelo Gemini com a chave do servidor (v0.68, 14/12), com o prompt de Pareceres de Candidatos (v0.69, 15/12); parecer salvo aparece na aba Entrevistas, junto das anotações, como "Parecer emitido por Fulana" com data e hora (v0.70, 15/12); Painel de vagas ordenado pelo código, do maior para o menor (v0.71, 15/12); resumo no Cadastro de vagas (total, em aberto, SLA2 em andamento e em atraso, canceladas/paralisadas, perdidas), com o ano vigente no filtro (v0.72, 15/12); a Master exclui vaga pelo Cadastro da vaga, confirmando com o código (v0.73, 15/12); faturamento na Identificação da vaga, com calculadora de salário + bônus e % que o cliente paga (v0.74, 16/12); subaba Clientes no Cadastro de vagas, com resumo, ficha do cliente e troca do nome em todas as vagas (v0.75, 16/12); nome de cliente sempre em caixa alta, com os nomes repetidos unificados (v0.76, 16/12); Clientes separam nova vaga e reposição nos quadros e na tabela (v0.77, 16/12); lista de clientes com colunas Novas e Reposição (v0.78, 16/12); fechamento da vaga ao ir para Contratado e seção 5 Controle e monitoramento com datas de contato por garantia (v0.79, 16/12); retorno manual ao candidato por WhatsApp ou telefone, na rejeição e na ficha (v0.80, 16/12); motivo da saída opcional quando a pessoa sai na garantia (v0.81, 16/12); seções do cadastro da vaga recolhíveis (v0.82, 16/12); resumo de Clientes clicável e observação sempre visível no monitoramento (v0.83, 16/12); monitoramento pós-admissão como planilha, com a base desde 2020 (v0.84, 16/12); monitoramento com filtros em lista, ano vigente, cabeçalho e barra fixos, colunas ajustáveis e atualização na tabela (v0.85, 16/12); Cancelado, Perdido e Paralisado no status do cadastro (v0.86, 17/12); fim da garantia no monitoramento (v0.87, 17/12); data prevista editável, duplicados e excluir no monitoramento (v0.88, 18/12); resumo executivo no Dashboard, metas anuais e vagas para entrar (v0.89, 18/12); Master sempre vê o financeiro (v0.90, 18/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
+  '<b>Feito:</b> extensão do LinkedIn gravando direto na vaga do servidor (v0.31; versão 0.4.1 e passo a passo novo na v0.38.2, instalação validada em 09/12); página de inscrição no servidor (v0.32); subaba "Inscrições da vaga", antes do Kanban, com o Kanban só com o Hunting (v0.43); subaba "Hunting" de volta, em lista editável na linha, com mini dash (total, passados para o Kanban, sem resposta, declinaram) e card achatado na lista Hunting do Kanban (v0.55, 11/12); hunting entregue direto pela sessão de hunting (Claude), por token gerado pela Master em Integrações, com rodada, procedência e conversão por rodada na subaba Hunting (v0.60, 11/12); desfazer lote, revistos e as duas taxas (v0.61, 11/12); hunting chega como "Hunting LinkedIn" e a subaba ganha "Selecionados" (v0.62, 12/12); Master troca o código da vaga para manter o da plataforma anterior (v0.63, 12/12; na v0.65 passou para o Cadastro da vaga, também na vaga nova); hunting sem token dentro do ZeroTier, em qualquer máquina do time (v0.64, 12/12); vagas importadas da plataforma anterior voltam a abrir (v0.66, 12/12); parecer gerado de novo na plataforma, pelo Gemini com a chave do servidor (v0.68, 14/12), com o prompt de Pareceres de Candidatos (v0.69, 15/12); parecer salvo aparece na aba Entrevistas, junto das anotações, como "Parecer emitido por Fulana" com data e hora (v0.70, 15/12); Painel de vagas ordenado pelo código, do maior para o menor (v0.71, 15/12); resumo no Cadastro de vagas (total, em aberto, SLA2 em andamento e em atraso, canceladas/paralisadas, perdidas), com o ano vigente no filtro (v0.72, 15/12); a Master exclui vaga pelo Cadastro da vaga, confirmando com o código (v0.73, 15/12); faturamento na Identificação da vaga, com calculadora de salário + bônus e % que o cliente paga (v0.74, 16/12); subaba Clientes no Cadastro de vagas, com resumo, ficha do cliente e troca do nome em todas as vagas (v0.75, 16/12); nome de cliente sempre em caixa alta, com os nomes repetidos unificados (v0.76, 16/12); Clientes separam nova vaga e reposição nos quadros e na tabela (v0.77, 16/12); lista de clientes com colunas Novas e Reposição (v0.78, 16/12); fechamento da vaga ao ir para Contratado e seção 5 Controle e monitoramento com datas de contato por garantia (v0.79, 16/12); retorno manual ao candidato por WhatsApp ou telefone, na rejeição e na ficha (v0.80, 16/12); motivo da saída opcional quando a pessoa sai na garantia (v0.81, 16/12); seções do cadastro da vaga recolhíveis (v0.82, 16/12); resumo de Clientes clicável e observação sempre visível no monitoramento (v0.83, 16/12); monitoramento pós-admissão como planilha, com a base desde 2020 (v0.84, 16/12); monitoramento com filtros em lista, ano vigente, cabeçalho e barra fixos, colunas ajustáveis e atualização na tabela (v0.85, 16/12); Cancelado, Perdido e Paralisado no status do cadastro (v0.86, 17/12); fim da garantia no monitoramento (v0.87, 17/12); data prevista editável, duplicados e excluir no monitoramento (v0.88, 18/12); resumo executivo no Dashboard, metas anuais e vagas para entrar (v0.89, 18/12); Master sempre vê o financeiro (v0.90, 18/12); concluídas por data de conclusão no Cadastro de vagas (v0.91, 31/12); prompts lidos do Google Drive pelo servidor (v0.30).'+
   '; página pública de inscrição para candidatos de fora da PS, em trabalhe.pscontrata.com.br, com o servidor buscando as inscrições a cada 5 minutos (v0.44); contador de inscritos da vaga contando também as inscrições do servidor (v0.58, 11/12).'+
   ' No ar desde 10/12, testada de ponta a ponta (receptor na conta pscontrata-meet); visual da arte de vaga da PS na v0.45; lista de vagas abertas com filtro por área e cargo na v0.46, com o botão Vagas publicadas no Pipeline (v0.47.1).'+
   '<br><b>Falta:</b> definir qual prompt o botão "Gerar parecer" usa.',
@@ -9061,6 +9069,71 @@ function metaTirar89(a,i){const m=CONFIG.metas89[a],o=m.outros[i];confirmar(`Tir
   Object.defineProperty(CONFIG,'perfis',{configurable:true,enumerable:true,
     get(){return garante(atual);},
     set(v){atual=v;}});
+})();
+
+// ===================== v0.91: vagas concluídas por data de conclusão, no Cadastro de vagas =====================
+// Pedido da Gabu (31/12): ver as vagas fechadas no mês (para conferir o comissionamento).
+// 1) quadro "Concluídas" no resumo do Cadastro, clicável como os outros;
+// 2) filtro "Concluída entre" (mês inicial e final) pela data de conclusão: o SLA2 real; vaga finalizada sem SLA2 real usa a data de fim.
+//    Com esse filtro marcado, Ano e Mês (que são pela abertura) ficam de lado, porque a vaga pode ter aberto num ano e fechado em outro;
+// 3) com o filtro marcado, a tabela vem ordenada pela conclusão e mostra o total de faturamento e de comissão (só para quem vê o financeiro).
+
+KPI72.concl={l:'Concluídas',f:v=>statusFinal(v)==='Concluído'};
+(function(){const o={};['total','aberto','concl'].forEach(k=>o[k]=KPI72[k]);Object.keys(KPI72).forEach(k=>{if(!o[k])o[k]=KPI72[k];});
+  Object.keys(KPI72).forEach(k=>delete KPI72[k]);Object.assign(KPI72,o);})();
+
+const dConc91=v=>v.sla2Real||(etapaV(v.etapa).tipo==='finalizada'?(v.dataFim||''):'');
+const conc91On=()=>S.view==='cadastro'&&!!(S.f.concDe||S.f.concAte);
+const mesTxt91=ym=>ym?MESES[+ym.slice(5,7)-1]+'/'+ym.slice(0,4):'';
+function concPer91(){const a=S.f.concDe,b=S.f.concAte;
+  return a&&b?(a===b?mesTxt91(a):mesTxt91(a)+' a '+mesTxt91(b)):a?'a partir de '+mesTxt91(a):'até '+mesTxt91(b);}
+function setConc91(k,val){S.f[k]=val;if(k==='concDe'&&val&&!S.f.concAte)S.f.concAte=val;render();}
+function concMes91(){const m=hojeISO().slice(0,7);S.f.concDe=m;S.f.concAte=m;render();}
+function concLimpa91(){delete S.f.concDe;delete S.f.concAte;render();}
+
+(function(){
+  const _pf=passaFiltro;
+  passaFiltro=function(v){
+    if(!conc91On())return _pf.apply(this,arguments);
+    const d=dConc91(v).slice(0,7);
+    if(!d||statusFinal(v)!=='Concluído')return false;
+    if(S.f.concDe&&d<S.f.concDe)return false;
+    if(S.f.concAte&&d>S.f.concAte)return false;
+    const f=S.f;S.f=Object.assign({},f);delete S.f.ano;delete S.f.mes;
+    try{return _pf.apply(this,arguments);}finally{S.f=f;}
+  };
+  const _vf=vagasFiltradas;
+  vagasFiltradas=function(){const l=_vf.apply(this,arguments);
+    return conc91On()?l.slice().sort((a,b)=>dConc91(b).localeCompare(dConc91(a))||String(b.codigo).localeCompare(String(a.codigo),undefined,{numeric:true})):l;};
+
+  const _bf=barraFiltros;
+  barraFiltros=function(extra){const h=_bf.apply(this,arguments);
+    if(S.view!=='cadastro')return h;
+    const on=conc91On();
+    const campo=`<span class="conc91 ${on?'on':''}" title="Pela data do SLA2 real (vaga finalizada sem SLA2 real usa a data de fim)">
+      <span class="mini">Concluída entre</span>
+      <input class="in" type="month" value="${esc(S.f.concDe||'')}" onchange="setConc91('concDe',this.value)" aria-label="Concluída a partir do mês">
+      <span class="mini">e</span>
+      <input class="in" type="month" value="${esc(S.f.concAte||'')}" onchange="setConc91('concAte',this.value)" aria-label="Concluída até o mês">
+      ${on?`<button class="btn sm" onclick="concLimpa91()" title="Tirar o filtro de conclusão">×</button>`:`<button class="btn sm" onclick="concMes91()">Este mês</button>`}
+    </span>`;
+    let r=h.replace(/(\s*(?:<span class="chip blue"|<button class="btn sm" onclick="S\.f=\{\})|\s*<\/div><div class="mini")/,campo+'$1');
+    if(on)r=r.replace(/(<div class="mini" style="margin:-6px 0 10px">)([^<]*)/,'$1<b>Concluídas '+esc(concPer91())+'</b>, pela data do SLA2 real. Ano e mês de abertura ficam de lado enquanto esse filtro estiver marcado.');
+    return on?r.replace('<div class="filters">','<div class="filters conc91f">'):r;};
+
+  const _ra=rotAno72;
+  rotAno72=function(){return conc91On()?'concluídas '+concPer91():_ra.apply(this,arguments);};
+
+  const _vc=vCadastro;
+  vCadastro=function(){let h=_vc.apply(this,arguments);
+    if(!conc91On()||S.cadTab==='clientes')return h;
+    const vs=vagasFiltradas(),fin=P('financeiro');
+    const fat=vs.reduce((s,v)=>s+num(v.faturamento),0);
+    const pag=vs.filter(v=>num(v.faturamento)&&comissaoFinal(v)==='Sim'),com=pag.reduce((s,v)=>s+valorComissao(v),0),sem=vs.length-pag.length;
+    const rep=vs.filter(v=>v.tipoVaga==='Reposição').length;
+    const tot=`<div class="tot91"><b>${vs.length}</b> vaga${vs.length===1?'':'s'} concluída${vs.length===1?'':'s'} ${esc(concPer91())}${rep?` · ${rep} reposição`:''}
+      ${fin?` · faturamento <b>${brl(fat)}</b> · comissão a pagar <b>${brl(com)}</b> (${pag.length} vaga${pag.length===1?'':'s'})${sem?` · ${sem} sem comissão`:''}`:''}</div>`;
+    return h.replace('<div class="tablewrap rasc">',tot+'<div class="tablewrap rasc">');};
 })();
 
 // Partida: carrega o que estava gravado; se não houver nada, monta a base inicial

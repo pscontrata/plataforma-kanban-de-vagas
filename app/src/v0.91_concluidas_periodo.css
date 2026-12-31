@@ -1,0 +1,8 @@
+/* v0.91 · filtro de conclusão no Cadastro de vagas */
+.conc91{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid #d9dde3;border-radius:10px;background:#fff}
+.conc91.on{border-color:#006DC7;background:#eef5fc}
+.conc91 input.in{width:auto;min-width:130px}
+.tot91{margin:4px 0 10px;padding:8px 12px;border-left:3px solid #006DC7;background:#eef5fc;border-radius:8px;color:#24272B;font-size:14px}
+@media (max-width:700px){.conc91{flex-wrap:wrap}.conc91 input.in{min-width:0;flex:1}}
+/* Ano e Mês (abertura) ficam de lado enquanto o filtro de conclusão vale */
+.conc91f > .msel:nth-of-type(1) .mselb.on,.conc91f > .msel:nth-of-type(2) .mselb.on{opacity:.45;text-decoration:line-through;background:#fff;border-color:#d9dde3;color:#24272B}
