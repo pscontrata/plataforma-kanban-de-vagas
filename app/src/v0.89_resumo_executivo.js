@@ -45,6 +45,8 @@ function sla89(vs,ano){
 const soma89=l=>l.reduce((s,v)=>s+fat89(v),0);
 const daHH89=(v,id)=>v.recrutador===id||(v.apoio||[]).includes(id);
 const hhs89=()=>USERS.filter(u=>u.ativo&&['Recrutador','Master'].includes(u.perfil)&&base89().some(v=>daHH89(v,u.id))).sort((a,b)=>primeiroNome(a.nome).localeCompare(primeiroNome(b.nome),'pt'));
+// quem aparece em Carga e em Resultado por headhunter (a v0.92 troca por um filtro de pessoas)
+function hhsSec89(sec){return hhs89();}
 const potencial89=(vs,ym)=>soma89(vs.filter(v=>!rep89(v)&&(metaSLA2(v)||'').startsWith(ym)));
 const metaAno89=ano=>CONFIG.metas89[ano]||null;
 
@@ -159,7 +161,7 @@ function secoes89(){
    ${tabE(ent)}${ag.length?`<details class="tb89"><summary class="mini">Mapeadas, ainda sem previsão de entrar (${ag.length})</summary>${tabE(ag)}</details>`:''}
    <div class="mini">A lista muda muito: a Master mantém em "Editar a lista". "Sim" entra aqui e na conta; "Aguardando" fica só mapeada; "Não" sai da apresentação.</div>`;
   // 8. carga por headhunter
-  const hs=hhs89().filter(u=>vs.some(v=>daHH89(v,u.id)&&aberta89(v))||CONFIG.paraEntrar89.some(e=>e.colocar!=='Não'&&semAc(e.hh||'').includes(semAc(primeiroNome(u.nome)))));
+  const hs=hhsSec89('carga').filter(u=>vs.some(v=>daHH89(v,u.id)&&aberta89(v))||CONFIG.paraEntrar89.some(e=>e.colocar!=='Não'&&semAc(e.hh||'').includes(semAc(primeiroNome(u.nome)))));
   const S8=hs.length?`<div class="cap89">${hs.map(u=>{const pn=primeiroNome(u.nome),ab=vs.filter(v=>daHH89(v,u.id)&&aberta89(v)),at=ab.filter(atraso89),an=ab.filter(v=>!atraso89(v));
      const en=CONFIG.paraEntrar89.filter(e=>e.colocar!=='Não'&&semAc(e.hh||'').includes(semAc(pn)));
      return `<div class="hc89"><div class="hn89">${esc(pn)}</div>${kpis89([kpi89('Em andamento',an.length,r89(soma89(an))),kpi89('Em atraso',at.length,r89(soma89(at)),at.length?'alerta':''),kpi89('Para entrar',en.length,en.filter(e=>e.colocar==='Sim').length+' confirmada(s)')])}
@@ -167,7 +169,7 @@ function secoes89(){
        ${en.length?`<div class="mini" style="margin-top:6px"><b>Para entrar:</b> ${en.map(e=>esc(e.vaga)+(e.colocar==='Aguardando'?' (aguardando)':'')).join(' · ')}</div>`:''}</div>`;}).join('')}</div>
      <div class="mini">Vagas abertas de cada headhunter (titular ou apoio) e as que estão para entrar com o nome dela, para ver a carga antes de distribuir.</div>`:'<div class="mini vz89">Nenhuma vaga aberta.</div>';
   // 9. resultado por headhunter
-  const lista=hhs89();if(!lista.some(u=>u.id===S.ex89.hh))S.ex89.hh='';const fin=P('financeiro');
+  const lista=hhsSec89('res');if(!lista.some(u=>u.id===S.ex89.hh))S.ex89.hh='';const fin=P('financeiro');
   const linhaHH=(rot,l)=>{const fe=l.filter(v=>dFat89(v).startsWith(ano)),ab=l.filter(aberta89),at=ab.filter(atraso89),s=sla89(l,ano),com=fe.filter(v=>comissaoFinal(v)==='Sim'&&!rep89(v)).reduce((a,v)=>a+valorComissao(v),0);
     return `<tr class="${rot.cls||''}" ${rot.id?`onclick="S.ex89.hh='${rot.id}';render()" style="cursor:pointer"`:''}><td><b>${esc(rot.n)}</b></td><td class="n">${r89(soma89(fe))}<div class="mini">${fe.length} fechada(s)</div></td><td class="n">${r89(soma89(ab.filter(v=>!atraso89(v))))}<div class="mini">${ab.length-at.length} em andamento</div></td><td class="n">${r89(soma89(at))}<div class="mini">${at.length} em atraso</div></td><td class="n">${pct89(s.pct)}<div class="mini">${s.at} de ${s.den}</div></td>${fin?`<td class="n">${r89(com)}</td>`:''}</tr>`;};
   const geral=`<div class="tablewrap"><table class="t t89 hh89"><tr><th></th><th class="n">Fechadas no ano</th><th class="n">Em andamento</th><th class="n">Em atraso</th><th class="n">Atingimento SLA2</th>${fin?'<th class="n">Comissão (sim)</th>':''}</tr>

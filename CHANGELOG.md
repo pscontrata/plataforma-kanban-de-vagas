@@ -2,6 +2,12 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.92 · 31/12/2026 · Resumo executivo: filtro de pessoas por headhunter
+
+- Carga por headhunter e Resultado por headhunter ganham, cada um, um filtro de pessoas: clique no nome para tirar ou mostrar, com atalhos Todas, Só as ativas e Nenhuma.
+- Entram também as pessoas que já saíram do time (marcadas como inativas): na Carga, quem tem vaga aberta ou para entrar; no Resultado, quem teve vaga no ano escolhido no topo.
+- A escolha fica guardada no navegador: quem foi tirado continua fora; pessoa nova aparece marcada. A linha Geral continua com todas as vagas.
+
 ## v0.91 · 31/12/2026 · Cadastro de vagas: concluídas por data de conclusão
 
 - Quadro "Concluídas" no resumo do Cadastro de vagas, clicável como os outros.

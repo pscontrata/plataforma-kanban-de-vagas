@@ -1,0 +1,9 @@
+/* v0.92 · filtro de pessoas nas seções por headhunter */
+.hf92{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;padding:8px 10px;background:#F9F8F4;border:1px solid #e6e3da;border-radius:10px}
+.hc92{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid #cfd5dd;background:#fff;color:#24272B;cursor:pointer;opacity:.6}
+.hc92.on{opacity:1;border-color:#006DC7;background:#eef5fc;color:#0a4f8f;font-weight:600}
+.hc92 i{font-style:normal;font-size:11px;color:#6b7280;font-weight:400}
+.hc92:hover{opacity:1}
+.hc92:focus-visible{outline:2px solid #006DC7;outline-offset:2px}
+.hl92{display:inline-flex;gap:4px;margin-left:4px}
+@media print{.hf92 .hl92,.hf92 .hc92:not(.on){display:none}}

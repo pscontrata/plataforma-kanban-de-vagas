@@ -248,6 +248,12 @@ Módulo `app/src/v0.29_eligia_prompts.js` + `.css`.
 - A15: `CONFIG.feedbacks` com texto, até 3 prints reduzidos (máx. 1280 px, JPEG) e situação (Recebido, Em avaliação, Feito, Não vamos fazer). Cada envio entra na auditoria. No modo servidor só quem pode mudar configurações grava; vale rever quando o time entrar (S7).
 - Testado no Chrome (Playwright): conversa, rascunho, cards, voltar, biblioteca (filtro, adicionar, excluir, busca no Drive simulada), feedback com print. Testes da v0.21 a v0.28 repetidos sem erro.
 
+## v0.92 · 31/12/2026 · Resumo executivo: filtro de pessoas por headhunter
+
+- Carga por headhunter e Resultado por headhunter ganham, cada um, um filtro de pessoas: clique no nome para tirar ou mostrar, com atalhos Todas, Só as ativas e Nenhuma.
+- Entram também as pessoas que já saíram do time (marcadas como inativas): na Carga, quem tem vaga aberta ou para entrar; no Resultado, quem teve vaga no ano escolhido no topo.
+- A escolha fica guardada no navegador: quem foi tirado continua fora; pessoa nova aparece marcada. A linha Geral continua com todas as vagas.
+
 ## v0.91 · 31/12/2026 · Cadastro de vagas: concluídas por data de conclusão
 
 - Quadro "Concluídas" no resumo do Cadastro de vagas, clicável como os outros.
