@@ -2,6 +2,11 @@
 
 Resumo por versão. Detalhes, motivos e decisões em `docs/registro-do-prototipo.md`.
 
+## v0.93 · 31/12/2026 · Cadastro de vagas: coluna Publicada
+
+- Coluna "Publicada" (Sim/Não) entre Tipo e Classificação, na tabela e na planilha baixada do Cadastro de vagas: diz se a vaga está na página pública de vagas.
+- Mesma regra do servidor: marcada em "Aparece na lista de vagas da página?", ativa, não sigilosa e com inscrições abertas. Marcada mas fora da página mostra "Não" com o motivo (vaga fechada, sigilosa ou inscrições fechadas).
+
 ## v0.92 · 31/12/2026 · Resumo executivo: filtro de pessoas por headhunter
 
 - Carga por headhunter e Resultado por headhunter ganham, cada um, um filtro de pessoas: clique no nome para tirar ou mostrar, com atalhos Todas, Só as ativas e Nenhuma.
